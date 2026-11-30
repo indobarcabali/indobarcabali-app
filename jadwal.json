@@ -1,26 +1,6 @@
 {
   "pertandingan": [
     {
-      "utc": "2026-11-29T15:15:00Z",
-      "home": {
-        "nama": "Deportivo",
-        "tla": "DEP",
-        "crest": "crest/560.png"
-      },
-      "away": {
-        "nama": "Barça",
-        "tla": "FCB",
-        "crest": "crest/81.png"
-      },
-      "kandang": false,
-      "lawan": "Deportivo",
-      "matchday": 14,
-      "babak": "Jornada 14",
-      "venue": "",
-      "kompetisi": "LaLiga",
-      "liga_lambang": "crest/liga-PD.png"
-    },
-    {
       "utc": "2026-12-02T20:30:00Z",
       "home": {
         "nama": "Barça",
@@ -99,6 +79,26 @@
       "venue": "",
       "kompetisi": "LaLiga",
       "liga_lambang": "crest/liga-PD.png"
+    },
+    {
+      "utc": "2026-12-20T00:00:00Z",
+      "home": {
+        "nama": "Barça",
+        "tla": "FCB",
+        "crest": "crest/81.png"
+      },
+      "away": {
+        "nama": "Real Sociedad",
+        "tla": "RSO",
+        "crest": "crest/92.png"
+      },
+      "kandang": true,
+      "lawan": "Real Sociedad",
+      "matchday": 17,
+      "babak": "Jornada 17",
+      "venue": "",
+      "kompetisi": "LaLiga",
+      "liga_lambang": "crest/liga-PD.png"
     }
   ],
   "klasemen": [
@@ -106,12 +106,12 @@
       "pos": 1,
       "tim": "Barça",
       "crest": "crest/81.png",
-      "main": 13,
-      "menang": 12,
+      "main": 14,
+      "menang": 13,
       "seri": 0,
       "kalah": 1,
-      "sg": 36,
-      "poin": 36,
+      "sg": 40,
+      "poin": 39,
       "kami": true
     },
     {
@@ -152,18 +152,30 @@
     },
     {
       "pos": 5,
-      "tim": "Real Sociedad",
-      "crest": "crest/92.png",
-      "main": 13,
-      "menang": 7,
-      "seri": 1,
-      "kalah": 5,
+      "tim": "Sevilla FC",
+      "crest": "crest/559.png",
+      "main": 14,
+      "menang": 6,
+      "seri": 4,
+      "kalah": 4,
       "sg": 0,
       "poin": 22,
       "kami": false
     },
     {
       "pos": 6,
+      "tim": "Real Sociedad",
+      "crest": "crest/92.png",
+      "main": 14,
+      "menang": 7,
+      "seri": 1,
+      "kalah": 6,
+      "sg": -2,
+      "poin": 22,
+      "kami": false
+    },
+    {
+      "pos": 7,
       "tim": "Santander",
       "crest": "crest/5335.png",
       "main": 14,
@@ -175,7 +187,7 @@
       "kami": false
     },
     {
-      "pos": 7,
+      "pos": 8,
       "tim": "Athletic",
       "crest": "crest/77.png",
       "main": 13,
@@ -187,7 +199,7 @@
       "kami": false
     },
     {
-      "pos": 8,
+      "pos": 9,
       "tim": "Alavés",
       "crest": "crest/263.png",
       "main": 14,
@@ -199,31 +211,31 @@
       "kami": false
     },
     {
-      "pos": 9,
-      "tim": "Sevilla FC",
-      "crest": "crest/559.png",
-      "main": 13,
-      "menang": 5,
-      "seri": 4,
-      "kalah": 4,
-      "sg": -2,
-      "poin": 19,
-      "kami": false
-    },
-    {
       "pos": 10,
       "tim": "Villarreal",
       "crest": "crest/94.png",
-      "main": 13,
-      "menang": 4,
+      "main": 14,
+      "menang": 5,
       "seri": 3,
       "kalah": 6,
-      "sg": 1,
-      "poin": 15,
+      "sg": 2,
+      "poin": 18,
       "kami": false
     },
     {
       "pos": 11,
+      "tim": "Osasuna",
+      "crest": "crest/79.png",
+      "main": 14,
+      "menang": 4,
+      "seri": 4,
+      "kalah": 6,
+      "sg": -10,
+      "poin": 16,
+      "kami": false
+    },
+    {
+      "pos": 12,
       "tim": "Espanyol",
       "crest": "crest/80.png",
       "main": 13,
@@ -235,19 +247,19 @@
       "kami": false
     },
     {
-      "pos": 12,
+      "pos": 13,
       "tim": "Deportivo",
       "crest": "crest/560.png",
-      "main": 13,
+      "main": 14,
       "menang": 3,
       "seri": 6,
-      "kalah": 4,
-      "sg": -1,
+      "kalah": 5,
+      "sg": -5,
       "poin": 15,
       "kami": false
     },
     {
-      "pos": 13,
+      "pos": 14,
       "tim": "Rayo Vallecano",
       "crest": "crest/87.png",
       "main": 13,
@@ -259,31 +271,31 @@
       "kami": false
     },
     {
-      "pos": 14,
-      "tim": "Osasuna",
-      "crest": "crest/79.png",
-      "main": 13,
-      "menang": 4,
-      "seri": 3,
-      "kalah": 6,
-      "sg": -10,
-      "poin": 15,
-      "kami": false
-    },
-    {
       "pos": 15,
       "tim": "Celta",
       "crest": "crest/558.png",
-      "main": 13,
+      "main": 14,
       "menang": 2,
       "seri": 7,
-      "kalah": 4,
-      "sg": -1,
+      "kalah": 5,
+      "sg": -2,
       "poin": 13,
       "kami": false
     },
     {
       "pos": 16,
+      "tim": "Valencia",
+      "crest": "crest/95.png",
+      "main": 14,
+      "menang": 3,
+      "seri": 4,
+      "kalah": 7,
+      "sg": -11,
+      "poin": 13,
+      "kami": false
+    },
+    {
+      "pos": 17,
       "tim": "Levante",
       "crest": "crest/88.png",
       "main": 14,
@@ -291,18 +303,6 @@
       "seri": 6,
       "kalah": 6,
       "sg": -7,
-      "poin": 12,
-      "kami": false
-    },
-    {
-      "pos": 17,
-      "tim": "Valencia",
-      "crest": "crest/95.png",
-      "main": 13,
-      "menang": 3,
-      "seri": 3,
-      "kalah": 7,
-      "sg": -11,
       "poin": 12,
       "kami": false
     },
