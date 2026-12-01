@@ -81,7 +81,7 @@
       "liga_lambang": "crest/liga-PD.png"
     },
     {
-      "utc": "2026-12-20T00:00:00Z",
+      "utc": "2026-12-19T20:00:00Z",
       "home": {
         "nama": "Barça",
         "tla": "FCB",
@@ -224,6 +224,18 @@
     },
     {
       "pos": 11,
+      "tim": "Espanyol",
+      "crest": "crest/80.png",
+      "main": 14,
+      "menang": 4,
+      "seri": 4,
+      "kalah": 6,
+      "sg": 0,
+      "poin": 16,
+      "kami": false
+    },
+    {
+      "pos": 12,
       "tim": "Osasuna",
       "crest": "crest/79.png",
       "main": 14,
@@ -232,18 +244,6 @@
       "kalah": 6,
       "sg": -10,
       "poin": 16,
-      "kami": false
-    },
-    {
-      "pos": 12,
-      "tim": "Espanyol",
-      "crest": "crest/80.png",
-      "main": 13,
-      "menang": 4,
-      "seri": 3,
-      "kalah": 6,
-      "sg": 0,
-      "poin": 15,
       "kami": false
     },
     {
@@ -296,6 +296,18 @@
     },
     {
       "pos": 17,
+      "tim": "Getafe",
+      "crest": "crest/82.png",
+      "main": 14,
+      "menang": 3,
+      "seri": 4,
+      "kalah": 7,
+      "sg": -13,
+      "poin": 13,
+      "kami": false
+    },
+    {
+      "pos": 18,
       "tim": "Levante",
       "crest": "crest/88.png",
       "main": 14,
@@ -303,18 +315,6 @@
       "seri": 6,
       "kalah": 6,
       "sg": -7,
-      "poin": 12,
-      "kami": false
-    },
-    {
-      "pos": 18,
-      "tim": "Getafe",
-      "crest": "crest/82.png",
-      "main": 13,
-      "menang": 3,
-      "seri": 3,
-      "kalah": 7,
-      "sg": -13,
       "poin": 12,
       "kami": false
     },
