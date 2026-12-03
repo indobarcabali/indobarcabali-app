@@ -1,4 +1,31 @@
 {
- "diperbarui": "2026-12-02T10:01:59",
- "agenda": []
+ "diperbarui": "2026-12-03T09:59:49",
+ "agenda": [
+  {
+   "judul": "Friendly Futsal (Sparing)",
+   "kategori": "Futsal",
+   "status": "Open",
+   "tanggal": "2026-12-08",
+   "jamMulai": "18:45",
+   "jamSelesai": "21:00",
+   "lokasi": "My Stadium Futsal Arena",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 0,
+   "sisaKuota": null
+  },
+  {
+   "judul": "Nobar UCL – Barça vs Man City",
+   "kategori": "Nonton Bareng",
+   "status": "Open",
+   "tanggal": "2026-12-09",
+   "jamMulai": "03:00",
+   "jamSelesai": "05:00",
+   "lokasi": "Kedai Opa Tjinra",
+   "biaya": 25000,
+   "kuota": 40,
+   "terdaftar": 0,
+   "sisaKuota": 40
+  }
+ ]
 }
