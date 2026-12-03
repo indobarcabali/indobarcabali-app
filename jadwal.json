@@ -1,26 +1,6 @@
 {
   "pertandingan": [
     {
-      "utc": "2026-12-02T20:30:00Z",
-      "home": {
-        "nama": "Barça",
-        "tla": "FCB",
-        "crest": "crest/81.png"
-      },
-      "away": {
-        "nama": "Atleti",
-        "tla": "ATL",
-        "crest": "crest/78.png"
-      },
-      "kandang": true,
-      "lawan": "Atleti",
-      "matchday": 23,
-      "babak": "Jornada 23",
-      "venue": "",
-      "kompetisi": "LaLiga",
-      "liga_lambang": "crest/liga-PD.png"
-    },
-    {
       "utc": "2026-12-05T20:00:00Z",
       "home": {
         "nama": "Barça",
@@ -99,6 +79,26 @@
       "venue": "",
       "kompetisi": "LaLiga",
       "liga_lambang": "crest/liga-PD.png"
+    },
+    {
+      "utc": "2027-01-03T00:00:00Z",
+      "home": {
+        "nama": "Espanyol",
+        "tla": "ESP",
+        "crest": "crest/80.png"
+      },
+      "away": {
+        "nama": "Barça",
+        "tla": "FCB",
+        "crest": "crest/81.png"
+      },
+      "kandang": false,
+      "lawan": "Espanyol",
+      "matchday": 18,
+      "babak": "Jornada 18",
+      "venue": "",
+      "kompetisi": "LaLiga",
+      "liga_lambang": "crest/liga-PD.png"
     }
   ],
   "klasemen": [
@@ -106,36 +106,36 @@
       "pos": 1,
       "tim": "Barça",
       "crest": "crest/81.png",
-      "main": 14,
-      "menang": 13,
+      "main": 15,
+      "menang": 14,
       "seri": 0,
       "kalah": 1,
-      "sg": 40,
-      "poin": 39,
+      "sg": 41,
+      "poin": 42,
       "kami": true
     },
     {
       "pos": 2,
-      "tim": "Atleti",
-      "crest": "crest/78.png",
-      "main": 14,
-      "menang": 11,
-      "seri": 1,
-      "kalah": 2,
-      "sg": 17,
-      "poin": 34,
+      "tim": "Real Madrid",
+      "crest": "crest/86.png",
+      "main": 15,
+      "menang": 12,
+      "seri": 0,
+      "kalah": 3,
+      "sg": 25,
+      "poin": 36,
       "kami": false
     },
     {
       "pos": 3,
-      "tim": "Real Madrid",
-      "crest": "crest/86.png",
-      "main": 14,
+      "tim": "Atleti",
+      "crest": "crest/78.png",
+      "main": 15,
       "menang": 11,
-      "seri": 0,
+      "seri": 1,
       "kalah": 3,
-      "sg": 21,
-      "poin": 33,
+      "sg": 16,
+      "poin": 34,
       "kami": false
     },
     {
@@ -166,11 +166,11 @@
       "pos": 6,
       "tim": "Real Sociedad",
       "crest": "crest/92.png",
-      "main": 14,
+      "main": 15,
       "menang": 7,
       "seri": 1,
-      "kalah": 6,
-      "sg": -2,
+      "kalah": 7,
+      "sg": -6,
       "poin": 22,
       "kami": false
     },
