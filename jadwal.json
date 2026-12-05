@@ -176,6 +176,18 @@
     },
     {
       "pos": 7,
+      "tim": "Alavés",
+      "crest": "crest/263.png",
+      "main": 15,
+      "menang": 5,
+      "seri": 5,
+      "kalah": 5,
+      "sg": 1,
+      "poin": 20,
+      "kami": false
+    },
+    {
+      "pos": 8,
       "tim": "Santander",
       "crest": "crest/5335.png",
       "main": 14,
@@ -187,7 +199,7 @@
       "kami": false
     },
     {
-      "pos": 8,
+      "pos": 9,
       "tim": "Athletic",
       "crest": "crest/77.png",
       "main": 13,
@@ -195,18 +207,6 @@
       "seri": 4,
       "kalah": 4,
       "sg": 4,
-      "poin": 19,
-      "kami": false
-    },
-    {
-      "pos": 9,
-      "tim": "Alavés",
-      "crest": "crest/263.png",
-      "main": 14,
-      "menang": 5,
-      "seri": 4,
-      "kalah": 5,
-      "sg": 1,
       "poin": 19,
       "kami": false
     },
@@ -226,12 +226,12 @@
       "pos": 11,
       "tim": "Espanyol",
       "crest": "crest/80.png",
-      "main": 14,
+      "main": 15,
       "menang": 4,
-      "seri": 4,
+      "seri": 5,
       "kalah": 6,
       "sg": 0,
-      "poin": 16,
+      "poin": 17,
       "kami": false
     },
     {
