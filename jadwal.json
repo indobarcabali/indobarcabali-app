@@ -154,12 +154,12 @@
       "pos": 5,
       "tim": "Sevilla FC",
       "crest": "crest/559.png",
-      "main": 14,
-      "menang": 6,
+      "main": 15,
+      "menang": 7,
       "seri": 4,
       "kalah": 4,
-      "sg": 0,
-      "poin": 22,
+      "sg": 5,
+      "poin": 25,
       "kami": false
     },
     {
@@ -334,11 +334,11 @@
       "pos": 20,
       "tim": "Málaga",
       "crest": "crest/84.png",
-      "main": 14,
+      "main": 15,
       "menang": 0,
       "seri": 5,
-      "kalah": 9,
-      "sg": -16,
+      "kalah": 10,
+      "sg": -21,
       "poin": 5,
       "kami": false
     }
