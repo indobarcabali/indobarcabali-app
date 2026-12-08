@@ -1,19 +1,6 @@
 {
- "diperbarui": "2026-12-08T18:46:57",
+ "diperbarui": "2026-12-09T07:27:37",
  "agenda": [
-  {
-   "judul": "Friendly Futsal (Sparing)",
-   "kategori": "Futsal",
-   "status": "Open",
-   "tanggal": "2026-12-08",
-   "jamMulai": "18:45",
-   "jamSelesai": "21:00",
-   "lokasi": "My Stadium Futsal Arena",
-   "biaya": 0,
-   "kuota": 0,
-   "terdaftar": 0,
-   "sisaKuota": null
-  },
   {
    "judul": "Nobar UCL – Barça vs Man City",
    "kategori": "Nonton Bareng",
@@ -26,6 +13,19 @@
    "kuota": 30,
    "terdaftar": 0,
    "sisaKuota": 30
+  },
+  {
+   "judul": "Internal Minisoccer IB Bali",
+   "kategori": "Minisoccer",
+   "status": "Open",
+   "tanggal": "2026-12-17",
+   "jamMulai": "20:45",
+   "jamSelesai": "23:00",
+   "lokasi": "Lap. Bali Mini Soccer (BMS)",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 1,
+   "sisaKuota": null
   }
  ]
 }
