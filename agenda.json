@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-03T09:59:49",
+ "diperbarui": "2026-12-08T18:46:57",
  "agenda": [
   {
    "judul": "Friendly Futsal (Sparing)",
@@ -22,10 +22,10 @@
    "jamMulai": "03:00",
    "jamSelesai": "05:00",
    "lokasi": "Kedai Opa Tjinra",
-   "biaya": 25000,
-   "kuota": 40,
+   "biaya": 0,
+   "kuota": 30,
    "terdaftar": 0,
-   "sisaKuota": 40
+   "sisaKuota": 30
   }
  ]
 }
