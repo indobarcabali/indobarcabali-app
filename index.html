@@ -921,7 +921,7 @@ if ('serviceWorker' in navigator) {
   .store-foto.s6{background-image:url(foto/store6.jpg);}
   /* .btn itu inline-flex, dan margin auto tidak memusatkan elemen inline —
      makanya dipaksa flex + fit-content. */
-  .store-cta{display:flex; width:fit-content; margin:16px auto 0;}
+  .store-aksi{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;}
   @media (max-width:820px){ .store-grid{grid-template-columns:1fr;} }
 
   /* ================= APLIKASI ANGGOTA ================= */
@@ -1098,7 +1098,7 @@ if ('serviceWorker' in navigator) {
         <div class="navlinks">
           <a href="#tentang" data-en="About">Tentang</a>
           <a href="#kegiatan" data-en="Activities">Kegiatan</a>
-          <a href="#store">Store</a>
+          <a href="/store">Store</a>
           <a href="#agenda">Agenda</a>
         </div>
         <div class="nav-aksi">
@@ -1310,7 +1310,7 @@ if ('serviceWorker' in navigator) {
       <div class="eyebrow">IB Bali Official Store</div>
       <h2 data-en="More Than an Identity">Lebih dari sebuah Identitas</h2>
       <p data-en="The official IB Bali Store merchandise collection is part of our identity and pride in the community we love — jerseys, T-shirts, scarves, and official Indobarça Bali jackets.">Koleksi merchandise resmi IB Bali Store hadir sebagai bagian dari identitas dan kebanggaan kita terhadap komunitas yang kita cintai seperti Jersey, T-shirt, syal, hingga jaket resmi Indobarça Bali.</p>
-      <p data-en="Browse the full catalogue on the official IB Bali / IB Bali Store Instagram. Grab yours now, wear your identity, and show that we're more than a community.">Cek semua katalognya melalui Instagram resmi IB Bali / IB Bali Store. Koleksi sekarang, kenakan identitasmu, dan tunjukkan bahwa kita lebih dari sebuah Komunitas.</p>
+      <p data-en="Browse the full catalogue and order online at the IB Bali Store, or follow @ibbali.store on Instagram for new drops. Grab yours now, wear your identity, and show that we're more than a community.">Lihat katalog lengkapnya dan pesan langsung di IB Bali Store online, atau ikuti Instagram @ibbali.store untuk koleksi terbaru. Koleksi sekarang, kenakan identitasmu, dan tunjukkan bahwa kita lebih dari sebuah Komunitas.</p>
     </div>
     <div>
       <div class="store-feed">
@@ -1321,11 +1321,17 @@ if ('serviceWorker' in navigator) {
         <div class="store-foto s5" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
         <div class="store-foto s6" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
       </div>
-      <a class="btn btn-primary store-cta" href="https://www.instagram.com/ibbali.store"
+      <div class="store-aksi">
+      <a class="btn btn-primary" href="/store">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span data-en="Browse &amp; order">Lihat Katalog &amp; Pesan</span>
+      </a>
+      <a class="btn btn-outline" href="https://www.instagram.com/ibbali.store"
          target="_blank" rel="noopener" aria-label="Instagram IB Bali Store, @ibbali.store">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
         @ibbali.store
       </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1483,7 +1489,7 @@ if ('serviceWorker' in navigator) {
         <div class="foot-links">
           <a href="#tentang" data-en="About">Tentang</a>
           <a href="#kegiatan" data-en="Activities">Kegiatan</a>
-          <a href="#store">Store</a>
+          <a href="/store">Store</a>
           <a href="#agenda">Agenda</a>
         </div>
       </div>
