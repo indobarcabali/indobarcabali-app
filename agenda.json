@@ -1,19 +1,6 @@
 {
- "diperbarui": "2026-12-09T07:27:37",
+ "diperbarui": "2026-12-10T10:51:58",
  "agenda": [
-  {
-   "judul": "Nobar UCL – Barça vs Man City",
-   "kategori": "Nonton Bareng",
-   "status": "Open",
-   "tanggal": "2026-12-09",
-   "jamMulai": "03:00",
-   "jamSelesai": "05:00",
-   "lokasi": "Kedai Opa Tjinra",
-   "biaya": 0,
-   "kuota": 30,
-   "terdaftar": 0,
-   "sisaKuota": 30
-  },
   {
    "judul": "Internal Minisoccer IB Bali",
    "kategori": "Minisoccer",
@@ -24,7 +11,7 @@
    "lokasi": "Lap. Bali Mini Soccer (BMS)",
    "biaya": 0,
    "kuota": 0,
-   "terdaftar": 1,
+   "terdaftar": 2,
    "sisaKuota": null
   }
  ]
