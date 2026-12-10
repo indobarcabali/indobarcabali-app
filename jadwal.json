@@ -164,6 +164,18 @@
     },
     {
       "pos": 6,
+      "tim": "Athletic",
+      "crest": "crest/77.png",
+      "main": 15,
+      "menang": 6,
+      "seri": 5,
+      "kalah": 4,
+      "sg": 9,
+      "poin": 23,
+      "kami": false
+    },
+    {
+      "pos": 7,
       "tim": "Real Sociedad",
       "crest": "crest/92.png",
       "main": 16,
@@ -175,7 +187,7 @@
       "kami": false
     },
     {
-      "pos": 7,
+      "pos": 8,
       "tim": "Villarreal",
       "crest": "crest/94.png",
       "main": 15,
@@ -184,18 +196,6 @@
       "kalah": 6,
       "sg": 4,
       "poin": 21,
-      "kami": false
-    },
-    {
-      "pos": 8,
-      "tim": "Athletic",
-      "crest": "crest/77.png",
-      "main": 14,
-      "menang": 5,
-      "seri": 5,
-      "kalah": 4,
-      "sg": 4,
-      "poin": 20,
       "kami": false
     },
     {
@@ -250,11 +250,11 @@
       "pos": 13,
       "tim": "Rayo Vallecano",
       "crest": "crest/87.png",
-      "main": 14,
+      "main": 15,
       "menang": 5,
       "seri": 3,
-      "kalah": 6,
-      "sg": -5,
+      "kalah": 7,
+      "sg": -10,
       "poin": 18,
       "kami": false
     },
@@ -346,6 +346,18 @@
   "klasemen_ucl": [
     {
       "pos": 1,
+      "tim": "Real Madrid",
+      "crest": "crest/86.png",
+      "main": 6,
+      "menang": 6,
+      "seri": 0,
+      "kalah": 0,
+      "sg": 12,
+      "poin": 18,
+      "kami": false
+    },
+    {
+      "pos": 2,
       "tim": "Barça",
       "crest": "crest/81.png",
       "main": 6,
@@ -355,18 +367,6 @@
       "sg": 12,
       "poin": 15,
       "kami": true
-    },
-    {
-      "pos": 2,
-      "tim": "Real Madrid",
-      "crest": "crest/86.png",
-      "main": 5,
-      "menang": 5,
-      "seri": 0,
-      "kalah": 0,
-      "sg": 10,
-      "poin": 15,
-      "kami": false
     },
     {
       "pos": 3,
@@ -384,48 +384,48 @@
       "pos": 4,
       "tim": "Como 1907",
       "crest": "crest/7397.png",
-      "main": 5,
+      "main": 6,
       "menang": 4,
-      "seri": 0,
+      "seri": 1,
       "kalah": 1,
       "sg": 14,
-      "poin": 12,
+      "poin": 13,
       "kami": false
     },
     {
       "pos": 5,
-      "tim": "Liverpool",
-      "crest": "crest/64.png",
-      "main": 5,
+      "tim": "Real Betis",
+      "crest": "crest/90.png",
+      "main": 6,
       "menang": 4,
-      "seri": 0,
+      "seri": 1,
       "kalah": 1,
-      "sg": 7,
-      "poin": 12,
+      "sg": 4,
+      "poin": 13,
       "kami": false
     },
     {
       "pos": 6,
-      "tim": "Real Betis",
-      "crest": "crest/90.png",
-      "main": 5,
+      "tim": "Dortmund",
+      "crest": "crest/4.png",
+      "main": 6,
       "menang": 4,
-      "seri": 0,
+      "seri": 1,
       "kalah": 1,
-      "sg": 4,
-      "poin": 12,
+      "sg": 3,
+      "poin": 13,
       "kami": false
     },
     {
       "pos": 7,
-      "tim": "Arsenal",
-      "crest": "crest/57.png",
-      "main": 5,
-      "menang": 3,
-      "seri": 2,
-      "kalah": 0,
-      "sg": 5,
-      "poin": 11,
+      "tim": "Liverpool",
+      "crest": "crest/64.png",
+      "main": 6,
+      "menang": 4,
+      "seri": 0,
+      "kalah": 2,
+      "sg": 6,
+      "poin": 12,
       "kami": false
     },
     {
@@ -442,6 +442,18 @@
     },
     {
       "pos": 9,
+      "tim": "Arsenal",
+      "crest": "crest/57.png",
+      "main": 6,
+      "menang": 3,
+      "seri": 2,
+      "kalah": 1,
+      "sg": 3,
+      "poin": 11,
+      "kami": false
+    },
+    {
+      "pos": 10,
       "tim": "Aston Villa",
       "crest": "crest/58.png",
       "main": 6,
@@ -453,7 +465,7 @@
       "kami": false
     },
     {
-      "pos": 10,
+      "pos": 11,
       "tim": "Man City",
       "crest": "crest/65.png",
       "main": 6,
@@ -461,18 +473,6 @@
       "seri": 1,
       "kalah": 2,
       "sg": 4,
-      "poin": 10,
-      "kami": false
-    },
-    {
-      "pos": 11,
-      "tim": "Dortmund",
-      "crest": "crest/4.png",
-      "main": 5,
-      "menang": 3,
-      "seri": 1,
-      "kalah": 1,
-      "sg": 2,
       "poin": 10,
       "kami": false
     },
@@ -492,16 +492,28 @@
       "pos": 13,
       "tim": "Inter",
       "crest": "crest/108.png",
-      "main": 5,
+      "main": 6,
       "menang": 3,
       "seri": 0,
-      "kalah": 2,
-      "sg": 4,
+      "kalah": 3,
+      "sg": 3,
       "poin": 9,
       "kami": false
     },
     {
       "pos": 14,
+      "tim": "Porto",
+      "crest": "crest/503.png",
+      "main": 6,
+      "menang": 3,
+      "seri": 0,
+      "kalah": 3,
+      "sg": 1,
+      "poin": 9,
+      "kami": false
+    },
+    {
+      "pos": 15,
       "tim": "Club Brugge",
       "crest": "crest/851.png",
       "main": 6,
@@ -513,7 +525,7 @@
       "kami": false
     },
     {
-      "pos": 15,
+      "pos": 16,
       "tim": "Villarreal",
       "crest": "crest/94.png",
       "main": 6,
@@ -525,7 +537,19 @@
       "kami": false
     },
     {
-      "pos": 16,
+      "pos": 17,
+      "tim": "Fenerbahçe",
+      "crest": "crest/613.png",
+      "main": 6,
+      "menang": 2,
+      "seri": 3,
+      "kalah": 1,
+      "sg": -4,
+      "poin": 9,
+      "kami": false
+    },
+    {
+      "pos": 18,
       "tim": "Bayern",
       "crest": "crest/5.png",
       "main": 6,
@@ -537,7 +561,19 @@
       "kami": false
     },
     {
-      "pos": 17,
+      "pos": 19,
+      "tim": "Atleti",
+      "crest": "crest/78.png",
+      "main": 6,
+      "menang": 2,
+      "seri": 2,
+      "kalah": 2,
+      "sg": 1,
+      "poin": 8,
+      "kami": false
+    },
+    {
+      "pos": 20,
       "tim": "Man United",
       "crest": "crest/66.png",
       "main": 6,
@@ -549,43 +585,43 @@
       "kami": false
     },
     {
-      "pos": 18,
-      "tim": "Fenerbahçe",
-      "crest": "crest/613.png",
-      "main": 5,
+      "pos": 21,
+      "tim": "Shaktar",
+      "crest": "crest/1887.png",
+      "main": 6,
       "menang": 2,
-      "seri": 2,
-      "kalah": 1,
-      "sg": -4,
-      "poin": 8,
+      "seri": 1,
+      "kalah": 3,
+      "sg": 2,
+      "poin": 7,
       "kami": false
     },
     {
-      "pos": 19,
+      "pos": 22,
+      "tim": "LASK",
+      "crest": "crest/2016.png",
+      "main": 6,
+      "menang": 2,
+      "seri": 1,
+      "kalah": 3,
+      "sg": 0,
+      "poin": 7,
+      "kami": false
+    },
+    {
+      "pos": 23,
       "tim": "Stuttgart",
       "crest": "crest/10.png",
-      "main": 5,
+      "main": 6,
       "menang": 2,
       "seri": 1,
-      "kalah": 2,
-      "sg": 1,
+      "kalah": 3,
+      "sg": 0,
       "poin": 7,
       "kami": false
     },
     {
-      "pos": 20,
-      "tim": "Atleti",
-      "crest": "crest/78.png",
-      "main": 5,
-      "menang": 2,
-      "seri": 1,
-      "kalah": 2,
-      "sg": 1,
-      "poin": 7,
-      "kami": false
-    },
-    {
-      "pos": 21,
+      "pos": 24,
       "tim": "Viking",
       "crest": "crest/5720.png",
       "main": 6,
@@ -597,7 +633,7 @@
       "kami": false
     },
     {
-      "pos": 22,
+      "pos": 25,
       "tim": "Napoli",
       "crest": "crest/113.png",
       "main": 6,
@@ -609,7 +645,7 @@
       "kami": false
     },
     {
-      "pos": 23,
+      "pos": 26,
       "tim": "RB Leipzig",
       "crest": "crest/721.png",
       "main": 6,
@@ -621,19 +657,31 @@
       "kami": false
     },
     {
-      "pos": 24,
-      "tim": "Bodø/Glimt",
-      "crest": "crest/5721.png",
-      "main": 5,
+      "pos": 27,
+      "tim": "Lille",
+      "crest": "crest/521.png",
+      "main": 6,
       "menang": 2,
       "seri": 1,
-      "kalah": 2,
+      "kalah": 3,
       "sg": -4,
       "poin": 7,
       "kami": false
     },
     {
-      "pos": 25,
+      "pos": 28,
+      "tim": "Bodø/Glimt",
+      "crest": "crest/5721.png",
+      "main": 6,
+      "menang": 2,
+      "seri": 1,
+      "kalah": 3,
+      "sg": -8,
+      "poin": 7,
+      "kami": false
+    },
+    {
+      "pos": 29,
       "tim": "Roma",
       "crest": "crest/100.png",
       "main": 6,
@@ -645,43 +693,31 @@
       "kami": false
     },
     {
-      "pos": 26,
-      "tim": "LASK",
-      "crest": "crest/2016.png",
-      "main": 5,
+      "pos": 30,
+      "tim": "RC Lens",
+      "crest": "crest/546.png",
+      "main": 6,
       "menang": 2,
       "seri": 0,
-      "kalah": 3,
-      "sg": 0,
+      "kalah": 4,
+      "sg": -10,
       "poin": 6,
       "kami": false
     },
     {
-      "pos": 27,
-      "tim": "Porto",
-      "crest": "crest/503.png",
-      "main": 5,
-      "menang": 2,
-      "seri": 0,
-      "kalah": 3,
-      "sg": 0,
-      "poin": 6,
-      "kami": false
-    },
-    {
-      "pos": 28,
-      "tim": "Shaktar",
-      "crest": "crest/1887.png",
-      "main": 5,
+      "pos": 31,
+      "tim": "PSV",
+      "crest": "crest/674.png",
+      "main": 6,
       "menang": 1,
-      "seri": 1,
+      "seri": 2,
       "kalah": 3,
-      "sg": -1,
-      "poin": 4,
+      "sg": -5,
+      "poin": 5,
       "kami": false
     },
     {
-      "pos": 29,
+      "pos": 32,
       "tim": "Slavia Praha",
       "crest": "crest/930.png",
       "main": 6,
@@ -693,31 +729,7 @@
       "kami": false
     },
     {
-      "pos": 30,
-      "tim": "Lille",
-      "crest": "crest/521.png",
-      "main": 5,
-      "menang": 1,
-      "seri": 1,
-      "kalah": 3,
-      "sg": -5,
-      "poin": 4,
-      "kami": false
-    },
-    {
-      "pos": 31,
-      "tim": "PSV",
-      "crest": "crest/674.png",
-      "main": 5,
-      "menang": 1,
-      "seri": 1,
-      "kalah": 3,
-      "sg": -5,
-      "poin": 4,
-      "kami": false
-    },
-    {
-      "pos": 32,
+      "pos": 33,
       "tim": "PAE AEK",
       "crest": "crest/1899.png",
       "main": 6,
@@ -729,7 +741,7 @@
       "kami": false
     },
     {
-      "pos": 33,
+      "pos": 34,
       "tim": "Feyenoord",
       "crest": "crest/675.png",
       "main": 6,
@@ -741,7 +753,7 @@
       "kami": false
     },
     {
-      "pos": 34,
+      "pos": 35,
       "tim": "Sabah FK",
       "crest": "crest/10233.png",
       "main": 6,
@@ -753,26 +765,14 @@
       "kami": false
     },
     {
-      "pos": 35,
-      "tim": "RC Lens",
-      "crest": "crest/546.png",
-      "main": 5,
-      "menang": 1,
-      "seri": 0,
-      "kalah": 4,
-      "sg": -14,
-      "poin": 3,
-      "kami": false
-    },
-    {
       "pos": 36,
       "tim": "Sl. Bratislava",
       "crest": "crest/7509.png",
-      "main": 5,
+      "main": 6,
       "menang": 0,
       "seri": 0,
-      "kalah": 5,
-      "sg": -18,
+      "kalah": 6,
+      "sg": -21,
       "poin": 0,
       "kami": false
     }
