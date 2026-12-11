@@ -269,10 +269,30 @@
   .fp-ok p{color:var(--muted); font-size:14px;}
   .fp-kode{font-family:ui-monospace,Menlo,monospace; font-size:20px; font-weight:800; letter-spacing:.06em; background:var(--bg); border-radius:10px; padding:8px 16px;}
 
-  footer{background:var(--latar); padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px)); color:rgba(255,255,255,.45); font-size:12px;}
-  footer .row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
-  footer a{color:rgba(255,255,255,.65); text-decoration:none;}
+  /* ================= FOOTER ================= */
+  footer{background:var(--latar); padding:56px 0 32px;}
+  .foot-cols{display:grid; grid-template-columns:1.3fr 1fr 1fr 1.3fr; gap:32px; padding-bottom:36px;}
+  .foot-brand{display:flex; align-items:center; gap:9px; color:#fff; font-weight:900; font-size:16px; margin-bottom:12px;}
+  .foot-logo{width:26px; height:26px; border-radius:50%; flex:none; display:block;}
+  .foot-lede{color:rgba(255,255,255,.55); font-size:13px; line-height:1.6; max-width:30ch;}
+  .foot-social{display:flex; gap:10px; margin-top:18px;}
+  .foot-social a{width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center;}
+  .foot-h{color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:15px;}
+  .foot-links{display:flex; flex-direction:column; gap:11px;}
+  footer a{color:rgba(255,255,255,.6); text-decoration:none; font-size:13.5px;}
   footer a:hover{color:#fff;}
+  .foot-legal{display:flex; justify-content:space-between; padding:20px 0; font-size:12px; color:rgba(255,255,255,.4); border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; gap:10px;}
+  /* Kolom ajakan diberi selebar penuh: pada dua kolom ia hanya dapat ~147px
+     sementara tombolnya butuh ~167px, jadi tombol itu menyembul keluar
+     kolomnya. Sekaligus wajar — isinya ajakan, bukan daftar tautan. */
+  @media (max-width:820px){
+    .foot-cols{grid-template-columns:1fr 1fr; row-gap:32px;}
+    .foot-cols > div:last-child{grid-column:1/-1;}
+  }
+  /* Footer yang sama dengan landing (satu situs, bukan dua template);
+     kolom terakhir khusus store: pertanyaan ke WhatsApp IB Bali Store. */
+  .foot-logo{background:url(aset/logo.png) center/cover no-repeat;}
+  footer{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));}
 </style>
 </head>
 <body>
@@ -327,9 +347,55 @@
 </main>
 
 <footer>
-  <div class="container row">
-    <span>© 2026 Indobarça Bali · Mes Que Un Comunitat</span>
-    <a href="https://www.instagram.com/indobarca_bali" target="_blank" rel="noopener">Instagram @indobarca_bali</a>
+  <div class="container">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">
+          <span class="foot-logo ib-logo"></span>
+          Indobarça Bali
+        </div>
+        <p class="foot-lede" data-en="More than a community — we're a family of Culers living through watch parties, laughter, and friendly matches.">Lebih dari komunitas — kami keluarga Culers yang hidup lewat nobar, tawa, dan pertandingan persahabatan.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/indobarca_bali" target="_blank" rel="noopener" aria-label="Instagram Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.threads.com/@indobarca_bali" target="_blank" rel="noopener" aria-label="Threads Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@indobarca.bali" target="_blank" rel="noopener" aria-label="TikTok Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 0h-3.9v15.7a3.1 3.1 0 0 1-3.1 3 3.06 3.06 0 0 1-3.1-3 3.1 3.1 0 0 1 3-3.06V8.7A6.98 6.98 0 0 0 2 15.7a7 7 0 0 0 14 0V7.64a8.55 8.55 0 0 0 5 1.6V5.35a4.85 4.85 0 0 1-4.5-5.35Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Navigation">Navigasi</div>
+        <div class="foot-links">
+          <a href="/#tentang" data-en="About">Tentang</a>
+          <a href="/#kegiatan" data-en="Activities">Kegiatan</a>
+          <a href="/store">Store</a>
+          <a href="/#agenda">Agenda</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Support">Dukungan</div>
+        <div class="foot-links">
+          <a href="/#faq">FAQ</a>
+          <a href="https://indobarcabali.id/privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Have a Question?">Ada Pertanyaan?</div>
+        <p class="foot-lede" style="margin-bottom:16px" data-en="Ask about stock, sizes, or your order status on WhatsApp — the IB Bali Store admin is happy to help.">Tanya stok, ukuran, atau status pesananmu lewat WhatsApp — admin IB Bali Store siap membantu.</p>
+        <a class="btn btn-kuning" id="wa-toko-kaki" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.04s.87 2.37 1 2.53c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+          <span data-en="Ask Store Admin">Tanya Admin Store</span>
+        </a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Indobarça Bali</span>
+      <span>Mes Que Un Comunitat</span>
+    </div>
   </div>
 </footer>
 
@@ -418,7 +484,7 @@
    (menu Katalog Store, 22_Katalog.js di repo aplikasi). Jangan sunting
    katalog.json dengan tangan: terbitan berikutnya akan menimpanya.
    status: '' (tersedia) | 'baru' | 'po' (pre-order) | 'habis' */
-var WA_STORE = '6289683532476';   // cadangan bila katalog belum menyebut nomor
+var WA_STORE = '628988816641';   // admin IB Bali Store; cadangan bila katalog belum menyebut nomor
 /* Aplikasi IB (Apps Script) — doPost menyimpan salinan pesanan ke tab Pesanan.
    Sama dengan alamat di app/index.html; ganti keduanya bila deployment berganti. */
 var APP_EXEC = 'https://script.google.com/macros/s/AKfycbwYa13TLyaJ3moyHeQn7d4vH4F3P1T3oX9a7Vcb10kCofT8Mq9Sq2dThOAf5nigq_PL/exec';
@@ -775,7 +841,9 @@ var PRODUK = [];
     b.addEventListener('click', function () { nUmum = (nUmum + +b.dataset.umum + PENGUMUMAN.length) % PENGUMUMAN.length; tulisUmum(); putarUmum(); });
   });
   var tulisWA = function () {
-    document.getElementById('wa-toko').href = 'https://wa.me/' + WA_STORE + '?text=' + encodeURIComponent(en() ? 'Hi IB Bali Store, I have a question.' : 'Halo IB Bali Store, saya mau tanya.');
+    var waTanya = 'https://wa.me/' + WA_STORE + '?text=' + encodeURIComponent(en() ? 'Hi IB Bali Store, I have a question.' : 'Halo IB Bali Store, saya mau tanya.');
+    document.getElementById('wa-toko').href = waTanya;
+    document.getElementById('wa-toko-kaki').href = waTanya;
   };
 
   // Panah hero ditulis ulang supaya label pembaca layarnya ikut bahasa.
