@@ -510,6 +510,10 @@ if ('serviceWorker' in navigator) {
      yang diurutkan ulang. ::before = pemutus baris, ::after = garis pemisah.
      Urutan di markup tetap milik desktop (tipis–tebal–tebal–tipis). */
   @media (max-width:700px){
+    /* Jarak polaroid → "Main Partners" = jarak logo terbawah → ujung pita
+       (±28px, pilihan pemilik). overflow-y dibiarkan terlihat supaya bayangan
+       polaroid tidak terpotong garis keras oleh padding yang lebih pendek. */
+    .galeri{padding-bottom:16px; overflow:visible; overflow-x:clip;}
     /* row-gap 0: baris pemutus (::before) sendiri yang jadi jarak antarbaris —
        dengan row-gap, baris kosong itu menggandakan jaraknya. Jarak kolom
        menyusut di layar sempit supaya tiga logo tetap sebaris di 320px. */
