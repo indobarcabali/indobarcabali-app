@@ -1,7 +1,21 @@
 {
- "diperbarui": "2026-12-10T16:15:50",
+ "diperbarui": "2026-12-11T11:38:27",
  "wa": "",
  "pengumuman": [],
  "banner": [],
- "produk": []
+ "produk": [
+  {
+   "id": "KAT-FRPZ1-24U",
+   "nama": "Home Jersey 26/27 Indobarca Bali",
+   "kat": "Jersey",
+   "harga": 259000,
+   "foto": [],
+   "ukuran": [],
+   "habisUkuran": [],
+   "status": "po",
+   "hargaMember": 249000,
+   "tambahUkuran": {},
+   "tambahLengan": 25000
+  }
+ ]
 }
