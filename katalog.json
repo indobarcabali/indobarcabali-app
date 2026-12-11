@@ -1,33 +1,7 @@
 {
- "diperbarui": "2026-12-12T01:35:28",
+ "diperbarui": "2026-12-12T01:35:40",
  "wa": "",
  "pengumuman": [],
  "banner": [],
- "produk": [
-  {
-   "id": "KAT-69Y6E-RQ4",
-   "nama": "Tracktop Jacket — Limited Edition",
-   "kat": "Jaket",
-   "harga": 349000,
-   "foto": [
-    "katalog/f-69cfq-kxo.webp",
-    "katalog/f-69hx7-2q3.webp",
-    "katalog/f-69o6y-6il.webp",
-    "katalog/f-69sqq-p97.webp"
-   ],
-   "ukuran": [
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL"
-   ],
-   "habisUkuran": [],
-   "status": "po",
-   "hargaMember": 0,
-   "tambahUkuran": {},
-   "tambahLengan": 0,
-   "sizeChart": ""
-  }
- ]
+ "produk": []
 }
