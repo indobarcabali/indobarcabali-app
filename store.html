@@ -166,21 +166,18 @@
   .lencana.habis{background:var(--ink); color:#fff;}
   .lencana.po{background:#1A47C2; color:#fff;}
   .produk.kosong .geser > img{filter:grayscale(.85); opacity:.7;}
-  .p-isi{padding:14px 14px 16px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .p-isi{padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1;}
   .p-kat{font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .p-isi h3{font-size:16px; line-height:1.3;}
+  .p-isi h3{font-size:16px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .p-harga{font-size:15px; font-weight:800; color:var(--red);}
-  .ukuran{display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 6px;}
-  .ukuran button{font-family:inherit; font-size:11px; font-weight:600; min-width:30px; height:26px; padding:0 6px;
-    border-radius:0; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer;}
-  .ukuran button[aria-pressed="true"]{border-color:var(--navy-900); background:var(--navy-900); color:#fff;}
-  .ukuran button:disabled{color:#B5B9C6; text-decoration:line-through; cursor:default;}
+  /* Ukuran cukup diringkas satu baris; dipilih di formulir pesanan. */
+  .p-uk{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:1.4em; margin-bottom:6px;}
   .p-pesan{margin-top:auto; width:100%;}
   @media (max-width:560px){
     .p-isi{padding:11px 10px 12px;}
     .p-isi h3{font-size:14px;}
     .p-harga{font-size:14px;}
-    .ukuran button{min-width:27px; height:25px; padding:0 5px; font-size:10.5px;}
+    .p-uk{font-size:11.5px;}
     .p-pesan{padding:9px 8px;}
   }
 
@@ -283,8 +280,8 @@
     <section class="cara">
       <h2 data-en="How to order">Cara pesan</h2>
       <ol class="langkah">
-        <li data-en="<b>Choose a product</b>Tap the size you want on the product card.">
-          <b>Pilih produk</b>Ketuk ukuran yang kamu mau di kartu produk.</li>
+        <li data-en="<b>Choose a product</b>Swipe the photos and check the available sizes on the card.">
+          <b>Pilih produk</b>Geser fotonya dan cek ukuran yang tersedia di kartu produk.</li>
         <li data-en="<b>Fill in the order form</b>Tap Order, complete your details, then send — the WhatsApp message is written for you.">
           <b>Isi formulir pesanan</b>Ketuk Pesan, lengkapi datamu, lalu kirim — pesan WhatsApp-nya sudah tersusun otomatis.</li>
         <li data-en="<b>Confirm &amp; pay</b>Our admin checks your order, then sends payment details on WhatsApp.">
@@ -397,14 +394,14 @@ var PRODUK = [];
 
 (function () {
   var akar = document.documentElement;
-  var EN = { 'Semua': 'All', 'Jaket': 'Jacket', 'Syal': 'Scarf', 'Topi': 'Cap', 'Aksesoris': 'Accessories', 'Lainnya': 'Others' };
+  var EN = { 'Semua': 'All', 'Jaket': 'Jacket', 'Syal': 'Scarf', 'Topi': 'Cap', 'Aksesoris': 'Accessories', 'Lainnya': 'Others',
+    'Anak S': 'Kids S', 'Anak M': 'Kids M', 'Anak L': 'Kids L', 'Anak XL': 'Kids XL' };
   var keadaan = 'memuat';   // memuat | siap | gagal
   var t = function (s) { return akar.lang === 'en' && EN[s] ? EN[s] : s; };
   var en = function () { return akar.lang === 'en'; };
   var rupiah = function (n) { return 'Rp ' + n.toLocaleString('id-ID'); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var aktif = 'Semua';
-  var pilihan = {};   // indeks produk → ukuran terpilih
 
 
   var LENCANA = {
@@ -446,16 +443,15 @@ var PRODUK = [];
 
     document.getElementById('grid').innerHTML = PRODUK.map(function (p, i) {
       var habis = p.status === 'habis';
-      var uk = p.ukuran.length ? '<div class="ukuran" role="group" aria-label="' + (en() ? 'Size' : 'Ukuran') + '">' + p.ukuran.map(function (u) {
-        var kosong = habis || (p.habisUkuran || []).indexOf(u) > -1;
-        return '<button type="button" data-i="' + i + '" data-u="' + u + '" aria-pressed="' + (pilihan[i] === u) + '"' + (kosong ? ' disabled' : '') + '>' + u + '</button>';
-      }).join('') + '</div>' : '<div class="ukuran"></div>';
+      var ada = habis ? [] : p.ukuran.filter(function (u) { return (p.habisUkuran || []).indexOf(u) === -1; });
+      var daftarUk = ada.map(t).join(' · ');
+      var uk = '<div class="p-uk"' + (daftarUk ? ' title="' + esc(daftarUk) + '"' : '') + '>' + esc(daftarUk) + '</div>';
       var tombol = habis
         ? '<span class="btn btn-mati p-pesan">' + (en() ? 'Sold out' : 'Stok habis') + '</span>'
         : '<button type="button" class="btn ' + (p.status === 'po' ? 'btn-kuning' : 'btn-primary') + ' p-pesan" data-pesan="' + i + '">' + IKON_WA + (p.status === 'po' ? 'Pre-order' : (en() ? 'Order' : 'Pesan')) + '</button>';
       return '<article class="produk' + (habis ? ' kosong' : '') + '"' + (aktif !== 'Semua' && p.kat !== aktif ? ' hidden' : '') + '>' +
         fotoHtml(p, i) +
-        '<div class="p-isi"><div class="p-kat">' + esc(t(p.kat)) + '</div><h3>' + esc(p.nama) + '</h3>' +
+        '<div class="p-isi"><h3 title="' + esc(p.nama) + '">' + esc(p.nama) + '</h3>' +
         '<div class="p-harga">' + rupiah(p.harga) + '</div>' +
         (p.hargaMember > 0 ? '<div class="p-member">Member ' + rupiah(p.hargaMember) + '</div>' : '') + uk + tombol + '</div></article>';
     }).join('');
@@ -539,13 +535,6 @@ var PRODUK = [];
     if (im) { bukaZoom(+im.dataset.i, +im.dataset.k); return; }
     var c = e.target.closest('.chip');
     if (c) { aktif = c.dataset.kat; gambar(); return; }
-    var b = e.target.closest('.ukuran button');
-    if (b && !b.disabled) {
-      var i = +b.dataset.i;
-      pilihan[i] = pilihan[i] === b.dataset.u ? undefined : b.dataset.u;
-      b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(pilihan[i] === x.dataset.u)); });
-      return;
-    }
     var ps = e.target.closest('[data-pesan]');
     if (ps) bukaPesan(+ps.dataset.pesan);
   });
@@ -628,7 +617,7 @@ var PRODUK = [];
     fpForm.ukuran.innerHTML = '<option value="">' + (en() ? 'Choose size' : 'Pilih ukuran') + '</option>' +
       p.ukuran.map(function (u) {
         var kosong = (p.habisUkuran || []).indexOf(u) > -1;
-        return '<option value="' + esc(u) + '"' + (kosong ? ' disabled' : '') + (pilihan[i] === u ? ' selected' : '') + '>' + esc(u) +
+        return '<option value="' + esc(u) + '"' + (kosong ? ' disabled' : '') + '>' + esc(t(u)) +
           (tu[u] ? ' (' + ribu(tu[u]) + ')' : '') + (kosong ? (en() ? ' — sold out' : ' — habis') : '') + '</option>';
       }).join('');
     $fp('blok-nameset').hidden = !jersey(p);
