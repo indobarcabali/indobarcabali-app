@@ -209,12 +209,22 @@
   /* ===== Cara pesan ===== */
   .cara{margin-top:48px;}
   .cara h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900);}
-  .langkah{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; padding:0; list-style:none; counter-reset:l;}
-  .langkah li{background:var(--paper); border-radius:14px; padding:18px; counter-increment:l; font-size:14px; color:var(--muted); line-height:1.6;}
-  .langkah li::before{content:counter(l); display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
-    background:var(--red); color:#fff; font-weight:800; font-size:14px; margin-bottom:10px;}
-  .langkah b{display:block; color:var(--ink); font-size:15px; margin-bottom:2px;}
-  @media (max-width:720px){ .langkah{grid-template-columns:1fr;} }
+  /* Alur bertitik ala pelacak pesanan: lingkaran bernomor disambung garis.
+     HP: menurun (garis tegak di kiri). Layar lebar: mendatar, garis menyambung
+     ke lingkaran berikutnya lewat celah antarkolom. */
+  .langkah{display:grid; margin-top:22px; padding:0; list-style:none; counter-reset:l;}
+  .langkah li{position:relative; padding:0 0 26px 48px; counter-increment:l; font-size:14px; color:var(--muted); line-height:1.6;}
+  .langkah li:last-child{padding-bottom:0;}
+  .langkah li::before{content:counter(l); position:absolute; left:0; top:0; display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
+    background:var(--red); color:#fff; font-weight:800; font-size:14px; box-shadow:0 0 0 4px var(--bg);}
+  .langkah li:not(:last-child)::after{content:''; position:absolute; left:15px; top:40px; bottom:8px; width:2px; border-radius:1px; background:#CDD2DF;}
+  .langkah b{display:block; color:var(--ink); font-size:15px; line-height:32px; margin-bottom:2px;}
+  @media (min-width:721px){
+    .langkah{grid-template-columns:repeat(3,1fr); gap:28px;}
+    .langkah li{padding:46px 0 0;}
+    .langkah li:not(:last-child)::after{left:42px; right:-18px; top:15px; bottom:auto; width:auto; height:2px;}
+    .langkah b{line-height:1.4; margin-bottom:4px;}
+  }
 
   /* ===== Formulir pesanan: lembar bawah di HP, kotak tengah di layar lebar ===== */
   .fp{border:0; padding:0; width:min(100vw,480px); max-width:100vw; max-height:92vh; max-height:92dvh; border-radius:18px;
