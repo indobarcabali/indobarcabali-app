@@ -169,7 +169,7 @@ if ('serviceWorker' in navigator) {
        status (theme-color) dan manifest — supaya saat halaman ditarik
        melewati ujungnya, warna yang tersingkap sama dengan poni & bilah bawah. */
     --latar:#0A0E22; --navy-900:#071744; --navy:#0A1F62; --navy-700:#12307F;
-    --red:#E8253C; --red-700:#C4102A; --yellow:#F7C331;
+    --red:#E8253C; --red-700:#C4102A; --yellow:#FDC52C;
     /* Strip zona kualifikasi di klasemen. Biru UCL diambil dari gradasi
        pita atas halaman ini, oranye UEL warna baru — sengaja jauh dari
        --red supaya tidak terbaca sebagai zona degradasi. */
@@ -255,6 +255,7 @@ if ('serviceWorker' in navigator) {
   /* 1.2 eksplisit: tanpa ini judul memakai 'normal' bawaan font, yang
      berbeda per perangkat. Hero h1 (besar) tetap 1.1 di aturannya sendiri. */
   h1,h2,h3{margin:0; line-height:1.2; text-wrap:balance;}
+  .eyebrow,.sponsor-label{line-height:1.2;}
   /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
      14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
   p{margin:0; line-height:1.55; letter-spacing:-.01em;}
@@ -272,7 +273,7 @@ if ('serviceWorker' in navigator) {
   .btn{
     display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:12px;
     padding:9px 18px; border-radius:99px; text-decoration:none; white-space:nowrap;
-    border:1.5px solid transparent;
+    border:1.5px solid transparent; min-height:36px;
     transition:transform .15s ease, filter .15s ease, background .15s ease;
   }
   /* Ikon tidak boleh ikut menyusut. Kalau tombolnya lebih lebar dari
@@ -283,8 +284,8 @@ if ('serviceWorker' in navigator) {
   .btn:active{transform:translateY(1px);}
   .btn-primary{background:var(--red); color:#fff;}
   .btn-primary:hover{filter:brightness(1.08);}
-  /* Kuning yang sama dengan aksen aplikasi (#F7C331), teks navy. Kontras
-     teks-ke-latar 10,7:1 — jauh di atas ambang, dan menonjol tajam baik di
+  /* Kuning tombol khas Barça Store (#FDC52C, pilihan pemilik), teks navy. Kontras
+     teks-ke-latar 10,9:1 — jauh di atas ambang, dan menonjol tajam baik di
      atas foto hero maupun panel ajakan. */
   .btn-kuning{background:var(--yellow); color:var(--navy-900);}
   .btn-kuning:hover{filter:brightness(.95);}
@@ -355,14 +356,13 @@ if ('serviceWorker' in navigator) {
      hidden dan baru dibuka skrip — tanpa JS ia tidak bisa berbuat apa-apa.
      [hidden] harus ditulis ulang karena display di bawah mengalahkannya. */
   .bahasa{
-    display:inline-flex; align-items:center; gap:5px; height:35px; padding:0 11px; flex:none;
+    display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 11px; flex:none;
     border-radius:99px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#fff;
     font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.04em; cursor:pointer;
     transition:background .15s ease;
   }
   .bahasa[hidden]{display:none;}
   .bahasa:hover{background:rgba(255,255,255,.14);}
-  .minibar .bahasa{border-color:rgba(255,255,255,.3);}
   .navlinks{display:flex; gap:30px; font-size:13.5px; font-weight:700; color:rgba(255,255,255,.75);}
   .navlinks a{color:inherit; text-decoration:none;}
   .navlinks a:hover{color:#fff;}
@@ -539,7 +539,7 @@ if ('serviceWorker' in navigator) {
   /* Terjemahan semboyan di bawahnya: baris sendiri, lebih kecil dan redup. */
   .about .h2-sub{display:block; font-size:.6em; font-weight:600; letter-spacing:0; color:var(--muted); margin-top:4px;}
   .about-body{margin-top:16px;}
-  .about-body p{font-size:15.5px; color:var(--muted); margin-bottom:14px;}
+  .about-body p{font-size:15px; color:var(--muted); margin-bottom:14px;}
   .about-body strong{color:var(--ink);}
   .learn{display:inline-flex; align-items:center; gap:7px; color:var(--red-700); font-weight:800; font-size:14px; text-decoration:none; margin-top:4px; border-bottom:1.5px solid var(--red-700); padding-bottom:2px;}
 
@@ -781,7 +781,6 @@ if ('serviceWorker' in navigator) {
     text-transform:uppercase; letter-spacing:.02em;
   }
   @media (max-width:560px){
-    #jadwal-list{border-radius:18px;}
     .jh{padding:20px 14px 16px;}
     .jb + .jb::before{left:14px; right:14px;}
     .jh-komp{gap:9px;}
@@ -905,12 +904,12 @@ if ('serviceWorker' in navigator) {
 
   /* ================= KEGIATAN ================= */
   .upcoming .head{margin-bottom:16px;}
-  .upcoming h2{font-size:clamp(24px,3.2vw,32px); color:var(--navy-900);}
-  .upcoming .head p{color:var(--muted); font-size:14.5px; margin-top:8px; max-width:46ch;}
+  .upcoming h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900);}
+  .upcoming .head p{color:var(--muted); font-size:15px; margin-top:8px; max-width:46ch;}
   .keg-foot{display:flex; align-items:center; justify-content:space-between; gap:20px;}
   .keg-nav{display:flex; gap:10px; flex:none;}
   .keg-nav button{
-    width:40px; height:40px; border-radius:50%; flex:none; padding:0;
+    width:40px; height:40px; border-radius:50%; flex:none; padding:0; font:inherit;
     border:1.5px solid var(--line); background:var(--paper); color:var(--ink);
     display:grid; place-items:center; cursor:pointer;
     transition:background .15s ease, border-color .15s ease;
@@ -965,9 +964,9 @@ if ('serviceWorker' in navigator) {
      Instagram: sudut siku dan jarak 3px. Tujuan kliknya memang Instagram,
      jadi susunan serupa membuat perpindahannya terasa menyambung. ====== */
   .store-grid{display:grid; grid-template-columns:.9fr 1.5fr; gap:40px; align-items:center;}
-  .store h2{font-size:clamp(24px,3.2vw,32px); color:var(--navy-900); line-height:1.2;}
+  .store h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); line-height:1.2;}
   .store .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
-  .store p{color:var(--muted); font-size:14.5px; margin-top:12px; max-width:44ch;}
+  .store p{color:var(--muted); font-size:15px; margin-top:12px; max-width:44ch;}
   .store p + p{margin-top:14px;}
   /* Tetap 3 kolom sampai layar tersempit — begitu jadi 2 atau 1 kolom,
      kesan "feed" hilang dan berubah jadi daftar produk biasa. */
@@ -1001,15 +1000,15 @@ if ('serviceWorker' in navigator) {
 
   /* ================= LIGA ================= */
   .liga-panel{
-    border-radius:22px; overflow:hidden; position:relative; min-height:300px;
+    border-radius:20px; overflow:hidden; position:relative; min-height:300px;
     background:linear-gradient(150deg,var(--navy-900) 0%,var(--navy) 100%);
     display:flex; align-items:center; padding:52px;
   }
   .liga-panel::after{content:''; position:absolute; right:-70px; top:50%; transform:translateY(-50%); width:320px; height:320px; border-radius:50%; border:2px solid rgba(255,255,255,.1);}
   .liga-inner{position:relative; z-index:2; max-width:520px;}
   .liga .eyebrow{color:var(--yellow); font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;}
-  .liga h2{color:#fff; font-size:clamp(22px,3.2vw,30px); margin-top:10px;}
-  .liga p{color:rgba(255,255,255,.78); font-size:14.5px; margin-top:12px; line-height:1.6;}
+  .liga h2{color:#fff; font-size:clamp(24px,3.4vw,32px); margin-top:10px;}
+  .liga p{color:rgba(255,255,255,.78); font-size:15px; margin-top:12px; line-height:1.6;}
   .liga-cta{margin-top:24px;}
   @media (max-width:640px){ .liga-panel{padding:34px 24px;} }
   /* ================= AGENDA TERDEKAT =================
@@ -1081,7 +1080,7 @@ if ('serviceWorker' in navigator) {
 
   /* ================= AJAKAN ================= */
   .ajak-photo{
-    height:420px; border-radius:22px; position:relative; overflow:hidden;
+    height:420px; border-radius:20px; position:relative; overflow:hidden;
     background:var(--navy-900) url(foto/cta.jpg) center/cover no-repeat;
     display:flex; align-items:center; justify-content:center; text-align:center;
   }
@@ -1388,8 +1387,8 @@ if ('serviceWorker' in navigator) {
       </div>
       <div class="store-aksi">
       <a class="btn btn-primary" href="/store">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span data-en="Browse &amp; order">Lihat Katalog &amp; Pesan</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        Order Now!
       </a>
       <a class="btn btn-outline" href="https://www.instagram.com/ibbali.store"
          target="_blank" rel="noopener" aria-label="Instagram IB Bali Store, @ibbali.store">
