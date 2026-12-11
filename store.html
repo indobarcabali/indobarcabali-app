@@ -245,14 +245,20 @@
     border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; width:100%;}
   .fp textarea{resize:vertical; min-height:64px;}
   .fp input:focus, .fp select:focus, .fp textarea:focus{outline:none; border-color:var(--navy);}
-  .fp-dua{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .fp-dua{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}   /* minmax(0): kolom boleh lebih sempit dari lebar bawaan input */
   .fp-pilih{display:flex; gap:8px; flex-wrap:wrap;}
   .fp-pilih label{flex:1; min-width:140px; flex-direction:row; align-items:center; gap:8px; font-weight:600; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer;}
   .fp-pilih label:has(input:checked){border-color:var(--navy); background:#EEF1FA;}
   .fp label > span b, .fp legend b, .fp-ket b{color:var(--red);}
   .fp-ket{font-size:12.5px; color:var(--muted); margin-top:-6px;}
+  /* Link panduan ukuran di kanan atas kolom Ukuran — di luar <label> supaya
+     ketukannya tidak dialihkan ke <select>. */
+  .fp-uk{position:relative;}
+  .fp-panduan{position:absolute; top:-1px; right:0; border:0; background:none; padding:0; font:inherit; font-size:12.5px; font-weight:700; color:var(--navy); text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .fp-ingat{display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; font-size:12.5px; color:var(--muted); background:var(--bg); border-radius:10px; padding:9px 12px; margin-top:-4px;}
+  .fp-ingat button{border:0; background:none; padding:0; font:inherit; font-weight:700; color:var(--red); text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
   .fp-sub{font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--navy); border-top:1px solid var(--line); padding-top:14px; margin-top:2px;}
-  #fp-blok-member, #fp-blok-kartu{display:flex; flex-direction:column; gap:14px;}
+  #fp-blok-member, #fp-blok-kartu, #fp-blok-luar{display:flex; flex-direction:column; gap:14px;}
   .fp-unggah input{position:absolute; opacity:0; width:1px; height:1px;}
   .fp-unggah-kotak{display:flex; align-items:center; gap:12px; border:1.5px dashed var(--line); border-radius:10px; padding:10px 12px; font-weight:600; color:var(--navy); cursor:pointer; min-height:56px;}
   .fp-unggah input:focus-visible + .fp-unggah-kotak{outline:2.5px solid var(--red); outline-offset:2px;}
@@ -419,22 +425,8 @@
     </div>
     <p class="fp-ket" data-en="Fields marked <b>*</b> are required.">Kolom bertanda <b>*</b> wajib diisi.</p>
 
-    <h3 class="fp-sub" data-en="Product">Produk</h3>
-    <label id="fp-blok-ukuran"><span data-en="Size <b>*</b>">Ukuran <b>*</b></span><select name="ukuran"></select></label>
-    <fieldset id="fp-blok-lengan">
-      <legend data-en="Sleeve <b>*</b>">Lengan jersey <b>*</b></legend>
-      <div class="fp-pilih">
-        <label><input type="radio" name="lengan" value="Pendek" checked><span data-en="Short">Pendek</span></label>
-        <label><input type="radio" name="lengan" value="Panjang"><span id="fp-lengan-panjang"></span></label>
-      </div>
-    </fieldset>
-    <div id="fp-blok-nameset" class="fp-dua">
-      <label><span data-en="Nameset <b>*</b>">Nameset <b>*</b></span><input name="namaPunggung" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="LEWANDOWSKI"><small data-en="Max 12 letters, capitals">Maks 12 huruf, kapital</small></label>
-      <label><span data-en="Back number <b>*</b>">Nomor punggung <b>*</b></span><input name="noPunggung" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="9"></label>
-    </div>
-    <label id="fp-blok-jumlah"><span data-en="Quantity <b>*</b>">Jumlah <b>*</b></span><input name="jumlah" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
-
     <h3 class="fp-sub" data-en="Your details">Data pemesan</h3>
+    <p class="fp-ingat" id="fp-ingat" hidden><span data-en="Filled in from your last order. Not you?">Terisi dari pesanan sebelumnya. Bukan kamu?</span> <button type="button" id="fp-kosongkan" data-en="Clear details">Kosongkan data</button></p>
     <label><span data-en="Full name <b>*</b>">Nama lengkap <b>*</b></span><input name="nama" maxlength="60" autocomplete="name"></label>
     <label><span data-en="Active WhatsApp number <b>*</b>">Nomor WhatsApp aktif <b>*</b></span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890"></label>
     <fieldset>
@@ -444,7 +436,38 @@
         <label><input type="radio" name="domisili" value="Luar Bali"><span data-en="Outside Bali">Luar Bali</span></label>
       </div>
     </fieldset>
-    <label><span data-en="Full address <b>*</b>">Alamat lengkap <b>*</b></span><textarea name="alamat" maxlength="400" autocomplete="street-address" rows="2"></textarea><small data-en="Outside Bali: please include full details (street, district, city, postcode).">Khusus domisili luar Bali mohon diisi detail (jalan, kecamatan, kota, kode pos).</small></label>
+    <label id="fp-blok-alamat"><span data-en="Full address <b>*</b>">Alamat lengkap <b>*</b></span><textarea name="alamat" maxlength="400" autocomplete="street-address" rows="2"></textarea></label>
+    <!-- Luar Bali: alamat terurai seperti yang diminta kurir (kecamatan + kode pos
+         untuk ongkir). Digabung jadi satu baris Alamat saat dikirim. -->
+    <div id="fp-blok-luar" hidden>
+      <div class="fp-dua">
+        <label><span data-en="Province <b>*</b>">Provinsi <b>*</b></span><select name="provinsi" autocomplete="address-level1"></select></label>
+        <label><span data-en="Postcode <b>*</b>">Kode pos <b>*</b></span><input name="kodePos" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="40132"></label>
+      </div>
+      <div class="fp-dua">
+        <label><span data-en="City / regency <b>*</b>">Kota / Kabupaten <b>*</b></span><input name="kota" maxlength="60" autocomplete="address-level2" placeholder="Kota Bandung"></label>
+        <label><span data-en="District <b>*</b>">Kecamatan <b>*</b></span><input name="kecamatan" maxlength="60" autocomplete="address-level3" placeholder="Coblong"></label>
+      </div>
+      <label><span data-en="Street address <b>*</b>">Alamat jalan <b>*</b></span><textarea name="jalan" maxlength="250" autocomplete="address-line1" rows="2" placeholder="Jl. Melati No. 12, RT 03/RW 05"></textarea><small data-en="Street, house number, RT/RW, and a landmark if any.">Nama jalan, nomor rumah, RT/RW, dan patokan bila ada.</small></label>
+    </div>
+
+    <h3 class="fp-sub" data-en="Product">Produk</h3>
+    <div id="fp-blok-ukuran" class="fp-uk">
+      <label><span data-en="Size <b>*</b>">Ukuran <b>*</b></span><select name="ukuran"></select></label>
+      <button type="button" class="fp-panduan" id="fp-panduan" data-en="Size guide">Panduan ukuran</button>
+    </div>
+    <fieldset id="fp-blok-lengan">
+      <legend data-en="Sleeve <b>*</b>">Lengan jersey <b>*</b></legend>
+      <div class="fp-pilih">
+        <label><input type="radio" name="lengan" value="Pendek" checked><span data-en="Short">Pendek</span></label>
+        <label><input type="radio" name="lengan" value="Panjang"><span id="fp-lengan-panjang"></span></label>
+      </div>
+    </fieldset>
+    <div id="fp-blok-nameset" class="fp-dua">
+      <label><span data-en="Nameset <b>*</b>">Nameset <b>*</b></span><input name="namaPunggung" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="LEWANDOWSKI"><small data-en="Max 12 letters, capitals. Type &quot;-&quot; for no nameset">Maks 12 huruf, kapital. Ketik &quot;-&quot; jika tanpa nameset</small></label>
+      <label><span data-en="Back number <b>*</b>">Nomor punggung <b>*</b></span><input name="noPunggung" maxlength="2" autocomplete="off" placeholder="9"><small data-en="Type &quot;-&quot; for no number">Ketik &quot;-&quot; jika tanpa nomor</small></label>
+    </div>
+    <label id="fp-blok-jumlah"><span data-en="Quantity <b>*</b>">Jumlah <b>*</b></span><input name="jumlah" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
 
     <div id="fp-blok-member">
       <h3 class="fp-sub">Membership</h3>
@@ -569,12 +592,13 @@ var PRODUK = [];
     zGeser.classList.remove('kunci');
     zGeser.querySelectorAll('.slide.besar').forEach(function (s) { s.classList.remove('besar'); s.querySelector('img').style.width = ''; });
   };
-  var bukaZoom = function (i, k) {
+  // daftar/judul opsional: dipakai juga untuk size chart dari formulir pesanan.
+  var bukaZoom = function (i, k, daftar, judul) {
     if (!zoom.showModal) return;   // iOS < 15.4 belum mengenal <dialog>
     var p = PRODUK[i];
-    zFoto = fotoDari(p); zNama = p.nama;
+    zFoto = daftar || fotoDari(p); zNama = judul || p.nama;
     zGeser.innerHTML = zFoto.map(function (s, n) {
-      return '<div class="slide"><img src="' + esc(s) + '" alt="' + esc(p.nama) + ' (' + (n + 1) + '/' + zFoto.length + ')"></div>';
+      return '<div class="slide"><img src="' + esc(s) + '" alt="' + esc(zNama) + ' (' + (n + 1) + '/' + zFoto.length + ')"></div>';
     }).join('');
     var kotak = document.getElementById('z-kotak');
     kotak.querySelectorAll('.panah').forEach(function (b) { b.remove(); });
@@ -587,7 +611,8 @@ var PRODUK = [];
   // Pembersihan dipanggil langsung, tidak hanya lewat event 'close': event itu
   // dikirim belakangan (dan terbukti bisa tidak datang), sementara kunci gulir
   // yang tertinggal membuat halaman tak bisa digulir sama sekali. Aman diulang.
-  var lepasZoom = function () { kecilkan(); akar.classList.remove('kunci-gulir'); };
+  // Formulir pesanan masih terbuka di belakang (size chart) = gulir tetap terkunci.
+  var lepasZoom = function () { kecilkan(); if (!fp.open) akar.classList.remove('kunci-gulir'); };
   zoom.addEventListener('close', lepasZoom);
   zoom.addEventListener('cancel', lepasZoom);   // tombol Esc
   var tutupZoom = function () { zoom.close(); lepasZoom(); };
@@ -666,7 +691,55 @@ var PRODUK = [];
       (jersey(p) && rb('lengan') === 'Panjang' ? p.tambahLengan || 0 : 0);
   };
   var jumlah = function () { return jersey(PRODUK[fpI]) ? 1 : Math.min(20, Math.max(1, Math.round(+fpForm.jumlah.value) || 1)); };
+  // 37 provinsi selain Bali — pilihan untuk domisili Luar Bali.
+  var PROVINSI = ['Aceh','Banten','Bengkulu','DI Yogyakarta','DKI Jakarta','Gorontalo','Jambi','Jawa Barat','Jawa Tengah','Jawa Timur',
+    'Kalimantan Barat','Kalimantan Selatan','Kalimantan Tengah','Kalimantan Timur','Kalimantan Utara','Kepulauan Bangka Belitung',
+    'Kepulauan Riau','Lampung','Maluku','Maluku Utara','Nusa Tenggara Barat','Nusa Tenggara Timur','Papua','Papua Barat',
+    'Papua Barat Daya','Papua Pegunungan','Papua Selatan','Papua Tengah','Riau','Sulawesi Barat','Sulawesi Selatan',
+    'Sulawesi Tengah','Sulawesi Tenggara','Sulawesi Utara','Sumatera Barat','Sumatera Selatan','Sumatera Utara'];
+  // Ingat data pemesan di perangkat ini, supaya pesanan berikutnya tak perlu
+  // mengetik ulang. Foto kartu membership hanya untuk sesi ini
+  // (sessionStorage) — hilang begitu tab ditutup.
+  var INGAT = ['nama', 'wa', 'alamat', 'provinsi', 'kodePos', 'kota', 'kecamatan', 'jalan', 'noMember'], INGAT_PILIH = ['domisili', 'member'];
+  var simpanData = function () {
+    try {
+      var d = {};
+      INGAT.forEach(function (n) { d[n] = fpForm[n].value.trim(); });
+      INGAT_PILIH.forEach(function (n) { d[n] = rb(n); });
+      localStorage.setItem('ib-pemesan', JSON.stringify(d));
+      if (kartu.data) sessionStorage.setItem('ib-kartu', kartu.data);
+    } catch (e) {}
+  };
+  var isiData = function () {
+    try {
+      var d = JSON.parse(localStorage.getItem('ib-pemesan') || 'null');
+      $fp('ingat').hidden = !d;
+      if (d) {
+        INGAT.forEach(function (n) { if (d[n]) fpForm[n].value = d[n]; });
+        INGAT_PILIH.forEach(function (n) {
+          var x = fpForm.querySelector('[name=' + n + '][value="' + d[n] + '"]');
+          if (x) x.checked = true;
+        });
+      }
+      var k = sessionStorage.getItem('ib-kartu');
+      if (k) { kartu = { data: k, proses: false }; tulisKartu(); }
+    } catch (e) {}
+  };
+  // HP dipakai bergantian (mis. dipinjamkan saat nobar): hapus data tersimpan
+  // dan kosongkan kolom pemesan, kolom produk dibiarkan.
+  var kosongkanData = function () {
+    try { localStorage.removeItem('ib-pemesan'); sessionStorage.removeItem('ib-kartu'); } catch (e) {}
+    INGAT.forEach(function (n) { fpForm[n].value = ''; });
+    INGAT_PILIH.forEach(function (n) { fpForm.querySelectorAll('[name=' + n + ']').forEach(function (x) { x.checked = false; }); });
+    kartu = { data: '', proses: false }; tulisKartu();
+    $fp('ingat').hidden = true;
+    segarkan();
+    fpForm.nama.focus();
+  };
   var segarkan = function () {
+    var luar = rb('domisili') === 'Luar Bali';
+    $fp('blok-alamat').hidden = luar;
+    $fp('blok-luar').hidden = !luar;
     $fp('blok-kartu').hidden = rb('member') !== 'Punya';
     $fp('total').textContent = rupiah(satuan() * jumlah());
   };
@@ -714,6 +787,7 @@ var PRODUK = [];
     $fp('nama').textContent = p.nama;
     $fp('harga').innerHTML = rupiah(p.harga) + (p.hargaMember > 0 ? '<div class="p-member">Member ' + rupiah(p.hargaMember) + '</div>' : '');
     $fp('blok-ukuran').hidden = !adaUkuran(p);
+    $fp('panduan').hidden = !p.sizeChart;
     var tu = p.tambahUkuran || {};
     fpForm.ukuran.innerHTML = '<option value="">' + (en() ? 'Choose size' : 'Pilih ukuran') + '</option>' +
       p.ukuran.map(function (u) {
@@ -726,6 +800,9 @@ var PRODUK = [];
     $fp('lengan-panjang').textContent = (en() ? 'Long' : 'Panjang') + ' (' + ribu(p.tambahLengan || 0) + ')';
     $fp('blok-jumlah').hidden = jersey(p);
     $fp('blok-member').hidden = !(p.hargaMember > 0);
+    fpForm.provinsi.innerHTML = '<option value="">' + (en() ? 'Choose province' : 'Pilih provinsi') + '</option>' +
+      PROVINSI.map(function (x) { return '<option>' + x + '</option>'; }).join('');
+    isiData();
     $fp('kirim').innerHTML = IKON_WA + (en() ? 'Order' : 'Pesan');
     segarkan();
     akar.classList.add('kunci-gulir');
@@ -736,8 +813,15 @@ var PRODUK = [];
   fpForm.addEventListener('input', function (e) {
     e.target.classList.remove('fp-salah');
     if (e.target.name === 'namaPunggung') e.target.value = e.target.value.toUpperCase();
-    if (e.target.name === 'noPunggung') e.target.value = e.target.value.replace(/\D/g, '');
+    if (e.target.name === 'kodePos') e.target.value = e.target.value.replace(/\D/g, '');
+    // Nomor punggung: angka, atau satu tanda - untuk tanpa nomor (keyboard teks, karena keypad angka iPhone tak punya -).
+    if (e.target.name === 'noPunggung') e.target.value = /^\s*-/.test(e.target.value) ? '-' : e.target.value.replace(/\D/g, '');
     segarkan();
+  });
+  $fp('kosongkan').addEventListener('click', function () { kosongkanData(); });
+  $fp('panduan').addEventListener('click', function () {
+    var p = PRODUK[fpI];
+    if (p.sizeChart) bukaZoom(fpI, 0, [p.sizeChart], (en() ? 'Size guide — ' : 'Panduan ukuran — ') + p.nama);
   });
   fpForm.kartu.addEventListener('change', function () {
     var f = fpForm.kartu.files[0];
@@ -766,17 +850,26 @@ var PRODUK = [];
       catatan: f.catatan.value.trim()
     };
     var punya = v.member === 'Punya';
+    var luar = v.domisili === 'Luar Bali';
+    var kec = f.kecamatan.value.trim().replace(/^kec(amatan)?\.?\s*/i, '');
+    if (luar) v.alamat = [f.jalan.value.trim(), kec && 'Kec. ' + kec, f.kota.value.trim(),
+      (f.provinsi.value + ' ' + f.kodePos.value.trim()).trim()].filter(Boolean).join(', ');
     // [syarat gagal, pesan ID, pesan EN, elemen yang disorot]
     var cek = [
       [adaUkuran(p) && !v.ukuran, 'Pilih ukuran.', 'Choose a size.', f.ukuran],
-      [jersey(p) && !v.namaPunggung, 'Isi nameset.', 'Fill in the nameset.', f.namaPunggung],
+      [jersey(p) && !v.namaPunggung, 'Isi nameset, atau - jika tanpa nameset.', 'Fill in the nameset, or - for none.', f.namaPunggung],
       [jersey(p) && v.namaPunggung && !/^[A-Z .'-]+$/.test(v.namaPunggung), 'Nameset hanya huruf.', 'Nameset: letters only.', f.namaPunggung],
-      [jersey(p) && !/^\d{1,2}$/.test(v.noPunggung), 'Isi nomor punggung (0–99).', 'Fill in the back number (0–99).', f.noPunggung],
+      [jersey(p) && !/^(\d{1,2}|-)$/.test(v.noPunggung), 'Isi nomor punggung (0–99), atau - jika tanpa nomor.', 'Fill in the back number (0–99), or - for none.', f.noPunggung],
       [!(v.jumlah >= 1 && v.jumlah <= 20), 'Jumlah 1–20.', 'Quantity 1–20.', f.jumlah],
       [!v.nama, 'Isi nama lengkap.', 'Fill in your full name.', f.nama],
       [!/^(0|62|8)\d{8,13}$/.test(v.wa.replace(/\D/g, '')), 'Cek lagi nomor WhatsApp.', 'Check your WhatsApp number.', f.wa],
       [!v.domisili, 'Pilih domisili.', 'Choose where you live.', f.domisili[0]],
-      [!v.alamat, 'Isi alamat lengkap.', 'Fill in your full address.', f.alamat],
+      [!luar && !v.alamat, 'Isi alamat lengkap.', 'Fill in your full address.', f.alamat],
+      [luar && !f.provinsi.value, 'Pilih provinsi.', 'Choose a province.', f.provinsi],
+      [luar && !/^\d{5}$/.test(f.kodePos.value), 'Kode pos harus 5 angka.', 'Postcode must be 5 digits.', f.kodePos],
+      [luar && !f.kota.value.trim(), 'Isi kota / kabupaten.', 'Fill in the city / regency.', f.kota],
+      [luar && !kec, 'Isi kecamatan.', 'Fill in the district.', f.kecamatan],
+      [luar && !f.jalan.value.trim(), 'Isi alamat jalan.', 'Fill in the street address.', f.jalan],
       [p.hargaMember > 0 && !v.member, 'Jawab pertanyaan membership.', 'Answer the membership question.', f.member[0]],
       [punya && !/^[\d -]{8,30}$/.test(v.noMember), 'Isi no. membership.', 'Fill in your membership number.', f.noMember],
       [punya && kartu.proses, 'Tunggu foto kartu selesai diproses.', 'Wait for the card photo to finish processing.', $fp('kartu-kotak')],
@@ -803,7 +896,8 @@ var PRODUK = [];
       'Produk: ' + p.nama + (p.status === 'po' ? ' (Pre-order)' : ''),
       !!v.ukuran && 'Ukuran: ' + v.ukuran,
       !!(jersey(p) && p.tambahLengan > 0) && 'Lengan: ' + v.lengan,
-      !!v.namaPunggung && 'Nameset: ' + v.namaPunggung + ' #' + v.noPunggung,
+      !!v.namaPunggung && 'Nameset: ' + (v.namaPunggung === '-' ? '- (tanpa nameset)' : v.namaPunggung),
+      !!v.namaPunggung && 'No. Punggung: ' + (v.noPunggung === '-' ? '- (tanpa nomor)' : v.noPunggung),
       'Jumlah: ' + v.jumlah,
       !!v.member && 'Membership: ' + (punya ? 'Punya — ' + v.noMember + ' (foto kartu sudah diunggah)' : 'Tidak'),
       'Total: ' + rupiah(harga * v.jumlah),
@@ -823,6 +917,7 @@ var PRODUK = [];
         headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(v) }).catch(function () {});
     } catch (er) {}
 
+    simpanData();
     $fp('kode').textContent = id;
     $fp('wa-lagi').href = url;
     fpForm.hidden = true; $fp('ok').hidden = false;
