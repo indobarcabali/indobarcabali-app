@@ -242,9 +242,10 @@ if ('serviceWorker' in navigator) {
     content:''; position:absolute; top:0; left:var(--tepi); right:var(--tepi);
     height:2px; background:linear-gradient(90deg,#1A47C2 50%,var(--red) 50%);
   }
-  /* Kecuali tepat di bawah tiga foto Tentang: fotonya menempel rapat ke
-     batas ini, jadi stripnya akan terbaca sebagai garis tepi foto. */
-  .about + section::before{content:none;}
+  /* Kecuali di pita gelap yang menyambung dari hero (galeri foto + sponsor):
+     strip di sana memotong satu bidang navy jadi dua. Tepat di bawah pita
+     itu juga tidak: strip yang menempel ke navy terbaca sebagai garis tepinya. */
+  .galeri::before,.sponsor::before,.sponsor + section::before{content:none;}
 
   /* Judul dan nama di kartu memakai keluarga huruf yang sama. */
   h1,h2,h3,.keg-pill .nm,.tw-nm{
@@ -430,7 +431,7 @@ if ('serviceWorker' in navigator) {
   .hero-photo::after{
     content:''; position:absolute; inset:0;
     background:linear-gradient(0deg,
-      rgba(5,12,38,.94) 0%,
+      var(--latar) 0%,
       rgba(5,12,38,.88) 26%,
       rgba(5,12,38,.62) 48%,
       rgba(5,12,38,.18) 72%,
@@ -451,23 +452,28 @@ if ('serviceWorker' in navigator) {
 
   /* ================= TENTANG ================= */
   .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 32px;}
-  .about-stack{margin-top:44px; display:grid; grid-template-columns:repeat(3,1fr); gap:0;}
-  .about-photo{position:relative; overflow:hidden; aspect-ratio:3/4; background:var(--navy-900) center/cover no-repeat;}
-  .about-p1{background-image:url(foto/tentang1.jpg);}
-  .about-p2{background-image:url(foto/tentang2.jpg);}
-  .about-p3{background-image:url(foto/tentang3.jpg);}
 
-  /* ================= SPONSOR — pita navy yang menyambung dari tiga foto
-     Tentang. Sepertiga bawah foto dilarutkan ke --latar dengan beberapa
-     titik henti (bukan dua): gradasi linier polos dua titik menyisakan
-     garis "pinggang" yang terlihat di atas foto gelap. Ujung gradasinya
-     tepat sewarna pita, jadi batas foto dan pita tidak terlihat. */
-  .about-stack{position:relative;}
-  .about-stack::after{
-    content:''; position:absolute; left:0; right:0; bottom:0; height:42%; pointer-events:none;
-    background:linear-gradient(to bottom, rgba(10,14,34,0) 0%, rgba(10,14,34,.22) 28%,
-      rgba(10,14,34,.6) 58%, rgba(10,14,34,.88) 82%, var(--latar) 100%);
-  }
+  /* ================= GALERI — tepat di bawah hero, di bidang navy yang sama.
+     Foto tengah berbingkai polaroid; dua foto samping miring ke belakang
+     (perspektif) dan diredupkan supaya mata langsung ke tengah. */
+  .galeri{background:var(--latar); padding:4px 0 30px; overflow:hidden;}
+  .galeri-panggung{position:relative; max-width:980px; margin:0 auto; perspective:900px;
+    display:flex; justify-content:center; align-items:center;}
+  /* Foto samping ikut berbingkai polaroid: gambar dipotong ke content-box,
+     warna kertas mengisi padding — bingkai tanpa elemen tambahan. */
+  .galeri-sisi{position:absolute; top:4%; bottom:4%; width:42%; padding:6px 6px 26px;
+    background-position:center; background-size:cover, 100% 100%; background-repeat:no-repeat;
+    background-origin:content-box, border-box; background-clip:content-box, border-box;
+    box-shadow:0 12px 30px rgba(0,0,0,.45); filter:brightness(.42) saturate(.85);}
+  .galeri-sisi.kiri{left:-6%; transform:rotateY(34deg); transform-origin:left center;}
+  .galeri-sisi.kanan{right:-6%; transform:rotateY(-34deg); transform-origin:right center;}
+  .galeri-polaroid{position:relative; z-index:2; margin:0; width:clamp(240px, 64%, 480px);
+    background:#F7F5F0; padding:7px 7px 30px; box-shadow:0 18px 44px rgba(0,0,0,.5);}
+  .galeri-foto{aspect-ratio:16/9; background:var(--navy-900) url(foto/tentang1.jpg) center 55%/cover no-repeat;}
+  .galeri-kiri-foto{background-image:url(foto/tentang3.jpg), linear-gradient(#F7F5F0,#F7F5F0);}
+  .galeri-kanan-foto{background-image:url(foto/tentang2.jpg), linear-gradient(#F7F5F0,#F7F5F0);}
+
+  /* ================= SPONSOR — pita navy, lanjutan galeri ================= */
   .sponsor{background:var(--latar); padding:10px 0 28px;}
   .sponsor-baris{display:flex; justify-content:center; align-items:flex-end; gap:28px 56px;}
   .sponsor-grup{display:flex; flex-direction:column; align-items:center; gap:18px;}
@@ -526,6 +532,8 @@ if ('serviceWorker' in navigator) {
   }
   .about .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
   .about h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); margin-top:10px;}
+  /* Terjemahan semboyan di bawahnya: baris sendiri, lebih kecil dan redup. */
+  .about .h2-sub{display:block; font-size:.6em; font-weight:600; letter-spacing:0; color:var(--muted); margin-top:4px;}
   .about-body{margin-top:16px;}
   .about-body p{font-size:15.5px; color:var(--muted); margin-bottom:14px;}
   .about-body strong{color:var(--ink);}
@@ -548,15 +556,17 @@ if ('serviceWorker' in navigator) {
      klub: kompetisi di atas, dua lambang berhadapan, dan satu pil di tengah.
      Pada laga yang sudah selesai pil itu berisi skor; karena laga di sini
      belum dimainkan, yang menempatinya hitung mundur. */
-  .jh{
+  /* Satu kartu untuk laga utama + laga berikutnya; pembatasnya garis tipis
+     menjorok selebar garis "Away" di kartu utama (lihat .jb::before). */
+  #jadwal-list{
     background:var(--paper); border:1px solid var(--line); border-radius:20px;
-    padding:24px 20px 20px; text-align:center; margin-bottom:10px;
-    transition:border-color .3s ease;
+    overflow:hidden; transition:border-color .3s ease;
   }
+  .jh{padding:24px 20px 20px; text-align:center;}
   /* Kurang dari 24 jam lagi (atau sedang berlangsung): garis kartu ikut
      memerah, bukan cuma pilnya sendiri — supaya "hari ini" terasa dari
      kejauhan, sebelum mata sempat membaca pilnya. */
-  .jh.mendesak{border-color:var(--red-700);}
+  #jadwal-list:has(.jh.mendesak){border-color:var(--red-700);}
   /* Nama kompetisi ditulis, bukan hanya dilambangkan: di kartu inilah orang
      memutuskan apakah laganya layak ditunggu, dan "LaLiga" tidak sama
      bobotnya dengan "Champions League". */
@@ -622,15 +632,25 @@ if ('serviceWorker' in navigator) {
     font-size:13px; font-weight:700; color:var(--red-700); white-space:nowrap;
   }
   .jh-tempat{
-    display:flex; align-items:center; justify-content:center; gap:11px; flex-wrap:wrap;
-    margin-top:22px; padding-top:16px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;
+    margin-top:2px;
+    font-size:12.5px; font-weight:800; color:var(--navy-900);
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+  .jh-tempat svg{width:19px; height:19px; flex:none; color:var(--red);}
+  .jh-bawah{
+    display:flex; align-items:center; justify-content:center; gap:11px;
+    margin-top:20px; padding-top:16px; border-top:1px solid var(--line);
     font-size:14px; font-weight:800; color:var(--navy-900);
     letter-spacing:.06em; text-transform:uppercase;
   }
-  .jh-tempat svg{width:24px; height:24px; flex:none; color:var(--red);}
-  .jh-tempat .venue{
-    font-size:12.5px; font-weight:600; color:var(--muted);
-    letter-spacing:0; text-transform:none;
+  .jh-bawah svg{width:24px; height:24px; flex:none; color:var(--red);}
+  /* Garis tegak memisah AWAY dari stadion. Nama panjang dipotong "…",
+     bukan turun baris, supaya baris ini tetap satu garis rapi. */
+  .jh-bawah .venue{
+    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    margin-left:5px; padding-left:16px; border-left:1px solid var(--line);
+    font-size:15px; font-weight:500; color:var(--ink); letter-spacing:0; text-transform:none;
   }
 
   /* Baris sisa: sengaja tanpa nama kompetisi tertulis — lambangnya sudah
@@ -657,7 +677,10 @@ if ('serviceWorker' in navigator) {
      lama, dan hasilnya setiap inisial tim terpotong di peramban tanpa
      container query — tidak terlihat sama sekali dari pengujian biasa.
      Kalau salah satu angka cqw diubah, ubah juga px di depannya. */
-  .jadwal-baris{display:grid; gap:6px; container-type:inline-size;}
+  /* Daftar laga berikutnya: bidang abu sangat muda di bawah garis penuh,
+     supaya kartu terbaca dua bagian — laga utama (beserta Away/Home-nya) di
+     atas, daftar di bawah. Antarbaris tetap garis tipis menjorok. */
+  .jadwal-baris{display:grid; gap:0; container-type:inline-size; background:#F8F9FC; border-top:1px solid var(--line);}
   /* Kolom SAMA untuk semua baris (subgrid), supaya lambang, tanggal, garis
      pemisah, tim, dan jam lurus dari atas ke bawah. Dulu tiap baris grid
      sendiri yang ditengahkan masing-masing: lambang LaLiga 3:2 vs UCL persegi
@@ -682,11 +705,14 @@ if ('serviceWorker' in navigator) {
     display:grid; grid-template-columns:repeat(5,auto); justify-content:center;
     align-items:center;
     gap:7px; gap:clamp(4px,calc(4.4cqw - 4.2px),24px);
-    background:var(--paper); border:1px solid var(--line); border-radius:12px;
+    position:relative;
     /* Atas-bawah dirampingkan (dulu 14-22px) — empat pil ini sebelumnya
        memakan tinggi lebih dari yang dibutuhkan isinya. */
     padding:11px 5px; padding:clamp(10px,3cqw,16px) clamp(5px,2.1cqw,20px);
   }
+  /* Pembatas antarbaris (dan antara kartu utama dengan baris pertama):
+     absolut, jadi tidak mengurangi lebar baris yang di 320px hanya sisa 1px. */
+  .jb + .jb::before{content:''; position:absolute; top:0; left:20px; right:20px; height:1px; background:var(--line);}
   /* Lebih besar dari proporsi acuannya (3,9% jadi 6% lebar kartu): tanda
      LaLiga itu dua goresan tipis, dan pada 12px di layar ponsel ia menghilang
      jadi noda merah. Ruangnya ada — baris tersempit menyisakan 18px di 390px
@@ -751,7 +777,9 @@ if ('serviceWorker' in navigator) {
     text-transform:uppercase; letter-spacing:.02em;
   }
   @media (max-width:560px){
-    .jh{padding:20px 14px 16px; border-radius:18px;}
+    #jadwal-list{border-radius:18px;}
+    .jh{padding:20px 14px 16px;}
+    .jb + .jb::before{left:14px; right:14px;}
     .jh-komp{gap:9px;}
     .jh-komp .lambang-liga{width:32px; height:27px;}
     .jh-komp .lambang-liga[data-liga="PD"]{width:42px; height:28px;}
@@ -765,9 +793,11 @@ if ('serviceWorker' in navigator) {
     .jh-sisi b{font-size:12.5px;}
     .jh-tengah{padding-top:16px; gap:7px;}
     .jh-mundur{font-size:11.5px; padding:8px 13px;}
-    .jh-tempat{margin-top:18px; padding-top:14px; gap:9px; font-size:13.5px;}
-    .jh-tempat svg{width:23px; height:23px;}
-    .jh-tempat .venue{font-size:11.5px;}
+    .jh-tempat{gap:5px; font-size:11.5px;}
+    .jh-tempat svg{width:17px; height:17px;}
+    .jh-bawah{margin-top:16px; padding-top:13px; gap:9px; font-size:13px;}
+    .jh-bawah svg{width:21px; height:21px;}
+    .jh-bawah .venue{font-size:13.5px; padding-left:12px; margin-left:3px;}
   }
   .jadwal-nb{font-size:12px; color:var(--muted); margin-top:14px;}
 
@@ -1078,10 +1108,8 @@ if ('serviceWorker' in navigator) {
   }
 
   /* Irama vertikal antar-section diatur SATU tempat, supaya jarak di atas
-     dan di bawah tiap pemisah selalu sama. Pengecualiannya cuma sisi bawah
-     .about — tiga fotonya memang dirancang menempel ke pemisah berikutnya. */
-  .jadwal,.upcoming,.store,.tawaran,.liga,.kata,.faq,.ajak{padding-top:40px; padding-bottom:40px;}
-  .about{padding:40px 0 0;}
+     dan di bawah tiap pemisah selalu sama. */
+  .about,.jadwal,.upcoming,.store,.tawaran,.liga,.kata,.faq,.ajak{padding-top:40px; padding-bottom:40px;}
 </style>
 </head>
 <body>
@@ -1156,21 +1184,14 @@ if ('serviceWorker' in navigator) {
 </section>
 
 <div class="permukaan">
-<!-- ================= TENTANG ================= -->
-<section class="about muncul" id="tentang">
-  <div class="about-text">
-    <div class="eyebrow" data-en="About Us">Tentang Kami</div>
-    <h2 data-en="More Than Just a Community">Lebih dari Sekedar Komunitas</h2>
-    <div class="about-body">
-      <p data-en="<strong>Indobarça Bali</strong> is the official FC Barcelona supporters' community based in Bali. We believe being a Culer isn't just about watching matches — it's the togetherness we carry onto the futsal court, to the watch-party screen, and into the tournaments we run ourselves every season."><strong>Indobarça Bali</strong> adalah komunitas resmi penggemar FC Barcelona yang berbasis di Bali. Kami percaya jadi Culer bukan cuma soal nonton pertandingan — tapi kebersamaan yang terbawa sampai ke lapangan futsal, layar nobar, dan turnamen sendiri yang kami jalankan setiap musim.</p>
-      <p data-en="Whatever your background, as long as Blaugrana runs in your blood, this is your home.">Apa pun latar belakangnya, selama Blaugrana mengalir di darah, di sinilah rumahnya.</p>
-    </div>
-    <a class="learn" href="#aplikasi" data-en="See the members' app →">Lihat aplikasi anggotanya →</a>
-  </div>
-  <div class="about-stack">
-    <div class="about-photo about-p1" role="img" aria-label="Anggota Indobarça Bali berfoto bersama membawa bendera klub" data-en-label="Indobarça Bali members posing together with the club flag"></div>
-    <div class="about-photo about-p2" role="img" aria-label="Tim Indobarça Bali berkumpul di lapangan" data-en-label="The Indobarça Bali team gathered on the pitch"></div>
-    <div class="about-photo about-p3" role="img" aria-label="Anggota berkumpul di dalam ruangan bersama spanduk komunitas" data-en-label="Members gathered indoors with the community banner"></div>
+<!-- ================= GALERI ================= -->
+<section class="galeri" aria-label="Foto kebersamaan Indobarça Bali" data-en-label="Indobarça Bali moments">
+  <div class="galeri-panggung">
+    <div class="galeri-sisi kiri galeri-kiri-foto" role="img" aria-label="Anggota berkumpul di dalam ruangan bersama spanduk komunitas" data-en-label="Members gathered indoors with the community banner"></div>
+    <figure class="galeri-polaroid">
+      <div class="galeri-foto" role="img" aria-label="Anggota Indobarça Bali berfoto bersama membawa bendera klub" data-en-label="Indobarça Bali members posing together with the club flag"></div>
+    </figure>
+    <div class="galeri-sisi kanan galeri-kanan-foto" role="img" aria-label="Tim Indobarça Bali berkumpul di lapangan" data-en-label="The Indobarça Bali team gathered on the pitch"></div>
   </div>
 </section>
 
@@ -1199,6 +1220,20 @@ if ('serviceWorker' in navigator) {
     </div>
   </div>
 </section>
+
+<!-- ================= TENTANG ================= -->
+<section class="about muncul" id="tentang">
+  <div class="about-text">
+    <div class="eyebrow" data-en="About Us">Tentang Kami</div>
+    <h2 data-en="Més Que Un Comunitat <span class='h2-sub'>(More Than Just a Community)</span>">Més Que Un Comunitat <span class="h2-sub">(Lebih dari Sekedar Komunitas)</span></h2>
+    <div class="about-body">
+      <p data-en="<strong>Indobarça Bali</strong> is the official FC Barcelona supporters' community based in Bali. We believe being a Culer isn't just about watching matches — it's the togetherness we carry onto the futsal court, to the watch-party screen, and the other fun events we run every season."><strong>Indobarça Bali</strong> adalah komunitas resmi penggemar FC Barcelona yang berbasis di Bali. Kami percaya jadi Culer bukan cuma soal nonton pertandingan — tapi kebersamaan yang terbawa sampai ke lapangan futsal, layar nobar, dan event seru lainnya yang kami jalankan setiap musim.</p>
+      <p data-en="Whatever your background, as long as Blaugrana runs in your blood, this is your home.">Apa pun latar belakangnya, selama Blaugrana mengalir di darah, di sinilah rumahnya.</p>
+    </div>
+    <a class="learn" href="#aplikasi" data-en="See the members' app →">Lihat aplikasi anggotanya →</a>
+  </div>
+</section>
+
 
 <!-- ================= JADWAL BARCELONA =================
      Lahir hidden; dibuka JS hanya kalau ada pertandingan yang belum lewat. -->
@@ -1708,6 +1743,7 @@ if ('serviceWorker' in navigator) {
         };
         var babakU = babakDari(utama);
         var arahU = utama.kandang ? 'kandang' : 'tandang';
+        var labelArah = '<b>' + (en() ? (utama.kandang ? 'HOME' : 'AWAY') : arahU.toUpperCase()) + '</b>';
         var html = '<article class="jh">' +
           '<div class="jh-komp">' + lambangLiga(utama, '') +
             '<span>' + aman(utama.kompetisi) +
@@ -1719,11 +1755,13 @@ if ('serviceWorker' in navigator) {
             '<span class="jh-tengah">' +
               '<span class="jh-mundur" id="jadwal-mundur">&nbsp;</span>' +
               '<span class="jh-jam">' + aman(jamWita(tu)) + ' WITA</span>' +
+              // Tanpa nama stadion, Home/Away duduk di kolom tengah: sendirian
+              // di baris bawah ia menggantung dengan kiri-kanan kosong.
+              (utama.venue ? '' : '<span class="jh-tempat">' + IKON[arahU] + labelArah + '</span>') +
             '</span>' + kartuSisi(sisiU[1]) + '</div>' +
-          '<div class="jh-tempat">' + IKON[arahU] +
-            '<b>' + (en() ? (utama.kandang ? 'HOME' : 'AWAY') : arahU.toUpperCase()) + '</b>' +
-            (utama.venue ? '<span class="venue">· ' + aman(utama.venue) + '</span>' : '') +
-          '</div>' +
+          // Dengan nama stadion: baris bawah "✈ AWAY | Stadion" di bawah garis.
+          (utama.venue ? '<div class="jh-bawah">' + IKON[arahU] + labelArah +
+            '<span class="venue">' + aman(utama.venue) + '</span></div>' : '') +
         '</article>';
 
         // ---- Baris sisa ----
@@ -2016,11 +2054,7 @@ if ('serviceWorker' in navigator) {
         });
       };
       var pengawasMuncul = new IntersectionObserver(tampakkan, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-      // About tepat di bawah hero dan sudah mengintip di layar pertama HP:
-      // muncul begitu ujung atasnya terlihat, jangan dibiarkan jadi blok putih
-      // sampai pengunjung menggulir 130px.
-      var pengawasAtas = new IntersectionObserver(tampakkan, { threshold: 0 });
-      muncul.forEach(function (s) { (s.id === 'tentang' ? pengawasAtas : pengawasMuncul).observe(s); });
+      muncul.forEach(function (s) { pengawasMuncul.observe(s); });
     }
   }
 

@@ -158,6 +158,26 @@ def sisi_tim(tim: dict) -> dict:
     }
 
 
+STADION = {}   # kode kompetisi -> {id tim: stadion kandang}; sekali per kompetisi
+
+
+def stadion_kandang(kunci: str, kode) -> dict:
+    """id tim -> stadion kandangnya, untuk satu kompetisi (satu panggilan API).
+
+    Paket gratis football-data.org sering tidak mengirim `venue` per laga,
+    padahal daftar tim kompetisinya memuat stadion masing-masing. Gagal di
+    sini tidak boleh menjatuhkan jadwal: hasilnya cuma tanpa nama stadion.
+    """
+    if kode not in STADION:
+        try:
+            tim = minta('https://api.football-data.org/v4/competitions/%s/teams' % kode, kunci).get('teams', [])
+            STADION[kode] = {t.get('id'): (t.get('venue') or '') for t in tim}
+        except Exception as err:
+            print('  stadion %s tidak terambil: %s' % (kode, err))
+            STADION[kode] = {}
+    return STADION[kode]
+
+
 def ambil_jadwal(kunci: str) -> list:
     hari_ini = datetime.date.today()
     data = minta('https://api.football-data.org/v4/teams/%d/matches'
@@ -193,9 +213,9 @@ def ambil_jadwal(kunci: str) -> list:
             'lawan': lawan.get('shortName') or lawan.get('name') or '?',
             'matchday': m.get('matchday'),
             'babak': babak_dari(m),
-            # Kadang tidak dikirim paket gratis; halaman menyembunyikan
-            # barisnya sendiri kalau kosong, bukan mencetak tempat kosong.
-            'venue': m.get('venue') or '',
+            # Kadang tidak dikirim paket gratis: diisi stadion kandang tuan
+            # rumah. Tetap kosong pun aman — halaman memindah Home/Away ke tengah.
+            'venue': m.get('venue') or stadion_kandang(kunci, komp.get('code')).get(rumah.get('id'), ''),
             'kompetisi': NAMA_KOMPETISI.get(komp.get('name') or '', komp.get('name') or ''),
             'liga_lambang': simpan_lambang(komp.get('emblem'), komp.get('code') or komp.get('id'), 'liga-'),
         })
@@ -330,6 +350,29 @@ def uji_babak() -> None:
     print('uji babak: %d kasus lolos.' % len(kasus))
 
 
+def uji_stadion() -> None:
+    """Isian stadion: dari laga bila ada, kalau tidak dari tim tuan rumah. Tanpa jaringan."""
+    global minta
+    asli, panggil = minta, []
+    def palsu(url, kunci):
+        panggil.append(url)
+        if 'competitions/PD/teams' in url:
+            return {'teams': [{'id': 84, 'venue': 'Estadio La Rosaleda'}, {'id': 81, 'venue': 'Spotify Camp Nou'}]}
+        raise urllib.error.URLError('mati')
+    minta = palsu
+    try:
+        STADION.clear()
+        assert stadion_kandang('k', 'PD').get(84) == 'Estadio La Rosaleda'
+        assert stadion_kandang('k', 'PD').get(81) == 'Spotify Camp Nou'
+        assert len(panggil) == 1, 'satu kompetisi cukup satu panggilan'
+        assert stadion_kandang('k', 'CL') == {}, 'gagal = kosong, bukan exception'
+        assert stadion_kandang('k', 'CL') == {} and len(panggil) == 2, 'gagal pun tidak diulang'
+    finally:
+        minta = asli
+        STADION.clear()
+    print('uji stadion: lolos.')
+
+
 def main() -> None:
     kunci = os.environ.get('FOOTBALL_DATA_KEY', '').strip()
     if not kunci:
@@ -402,5 +445,6 @@ def main() -> None:
 if __name__ == '__main__':
     if '--uji' in sys.argv:
         uji_babak()
+        uji_stadion()
     else:
         main()
