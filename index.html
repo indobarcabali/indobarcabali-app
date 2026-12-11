@@ -424,22 +424,23 @@ if ('serviceWorker' in navigator) {
     background:var(--navy-900) url(foto/hero.jpg) center/cover no-repeat;
     display:flex; flex-direction:column;
   }
-  /* Foto hero berupa foto kelompok yang ramai, jadi lapisan gelapnya harus
-     tebal justru di paruh bawah tempat judul dan statistik berdiri —
-     bukan cuma menipis mulus dari bawah ke atas. Titik .18 di 72% menjaga
-     wajah-wajah di bagian atas foto tetap terlihat. */
+  /* Foto hero berupa foto kelompok yang ramai. Statistik sudah pindah ke
+     bawah polaroid, jadi lapisan gelap cukup di sepertiga bawah — di
+     belakang judul, paragraf, dan tombol — dan wajah di tengah-bawah foto
+     tetap terlihat. */
   .hero-photo::after{
     content:''; position:absolute; inset:0;
     background:linear-gradient(0deg,
       var(--latar) 0%,
-      rgba(5,12,38,.88) 26%,
-      rgba(5,12,38,.62) 48%,
-      rgba(5,12,38,.18) 72%,
+      rgba(5,12,38,.86) 18%,
+      rgba(5,12,38,.58) 36%,
+      rgba(5,12,38,.15) 58%,
+      rgba(5,12,38,.08) 70%,
       rgba(5,12,38,.5) 100%);
   }
-  .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 32px; gap:28px;}
+  .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 32px 28px;}
   .hero-text{text-align:center; max-width:640px; margin:0 auto;}
-  .hero-text h1{color:#fff; font-size:clamp(30px,5vw,50px); line-height:1.1;}
+  .hero-text h1{color:#fff; font-size:clamp(30px,5vw,50px); line-height:1.1; text-shadow:0 2px 18px rgba(0,0,0,.35);}
   .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; line-height:1.5; margin:14px auto 0; max-width:48ch;}
   .hero-cta{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center;}
   .hero-stats{display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap;}
@@ -447,8 +448,16 @@ if ('serviceWorker' in navigator) {
   .hero-stats .st b{display:block; font-family:var(--font-angka); font-size:23px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
   .hero-stats .st span{font-size:11px; color:rgba(255,255,255,.72); font-weight:700; letter-spacing:.01em;}
   .hero-stats .div{width:1px; height:30px; background:rgba(255,255,255,.25);}
+  /* Statistik di bawah polaroid, di pita navy yang sama. Garis tipis di
+     bawahnya memisahkan dari sponsor; jarak atas = bawah (26px). */
+  .hero-bawah{background:var(--latar); display:flex; flex-direction:column; align-items:center; gap:26px; padding:14px 32px 0;}
+  .hero-bawah::after{content:''; align-self:stretch; width:100%; max-width:1116px; margin:0 auto; height:1px; background:rgba(255,255,255,.12);}
+  .hero-bawah + .sponsor{padding-top:26px;}
+  @media (max-width:700px){ .hero-bawah{padding-top:10px;} }
   /* HP: 520px, bukan hampir selayar, supaya judul About sudah mengintip di layar pertama. */
-  @media (max-width:640px){ .hero-photo{height:auto; min-height:520px;} }
+  /* HP: foto dinaikkan 30px — tangan teratas berhenti tepat di bawah tombol
+     Login. Celah di dasar foto tertutup gradasi --latar. */
+  @media (max-width:640px){ .hero-photo{height:auto; min-height:520px; background-color:var(--latar); background-position:center calc(50% - 30px);} }
 
   /* ================= TENTANG ================= */
   .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 32px;}
@@ -1179,13 +1188,6 @@ if ('serviceWorker' in navigator) {
           <a class="btn btn-kuning" href="https://wa.me/6289683532476" data-en="Become a Member">Gabung Jadi Anggota</a>
         </div>
       </div>
-      <div class="hero-stats">
-        <div class="st"><b>400+</b><span data-en="MEMBERS">ANGGOTA</span></div>
-        <div class="div"></div>
-        <div class="st"><b>5+</b><span>EVENTS</span></div>
-        <div class="div"></div>
-        <div class="st"><b>3</b><span>TOURNAMENT</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -1201,6 +1203,16 @@ if ('serviceWorker' in navigator) {
     <div class="galeri-sisi kanan galeri-kanan-foto" role="img" aria-label="Tim Indobarça Bali berkumpul di lapangan" data-en-label="The Indobarça Bali team gathered on the pitch"></div>
   </div>
 </section>
+
+<div class="hero-bawah">
+  <div class="hero-stats">
+    <div class="st"><b>400+</b><span data-en="MEMBERS">ANGGOTA</span></div>
+    <div class="div"></div>
+    <div class="st"><b>5+</b><span>EVENTS</span></div>
+    <div class="div"></div>
+    <div class="st"><b>3</b><span>TOURNAMENT</span></div>
+  </div>
+</div>
 
 <!-- ================= SPONSOR =================
      Label kelompok berbahasa Inggris di kedua bahasa, seperti di gambar
@@ -2222,6 +2234,37 @@ if ('serviceWorker' in navigator) {
   terap();
 })();
 </script>
+<script>
+// Statistik menghitung naik dari 0 saat pertama terlihat (400+, 5+, 3).
+// Lebar akhir dikunci dulu supaya baris tidak bergoyang saat jumlah digit
+// bertambah. Dilewati bila pengguna memilih kurangi gerakan.
+(function () {
+  var angka = document.querySelectorAll('.hero-stats b');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var b = e.target, n = +b.dataset.akhir, sisa = b.dataset.akhiran, t0 = null;
+      requestAnimationFrame(function langkah(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(Math.max((t - t0) / 1400, 0), 1);
+        b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + sisa;
+        if (p < 1) requestAnimationFrame(langkah);
+      });
+    });
+  }, { threshold: 0.6 });
+  angka.forEach(function (b) {
+    var m = b.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    b.style.minWidth = b.offsetWidth + 'px';
+    b.dataset.akhir = m[1]; b.dataset.akhiran = m[2];
+    b.textContent = '0' + m[2];
+    io.observe(b);
+  });
+})();
+</script>
+
 <!-- Cloudflare Web Analytics: statistik pengunjung tanpa cookie (dash.cloudflare.com → Web Analytics). -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42aba095f25b45398e764a47bf098a6c"}'></script>
 </body>
