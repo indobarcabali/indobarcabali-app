@@ -251,8 +251,12 @@ if ('serviceWorker' in navigator) {
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     font-weight:700; letter-spacing:-.015em;
   }
-  h1,h2,h3{margin:0; text-wrap:balance;}
-  p{margin:0; line-height:1.65; letter-spacing:-.02em;}
+  /* 1.2 eksplisit: tanpa ini judul memakai 'normal' bawaan font, yang
+     berbeda per perangkat. Hero h1 (besar) tetap 1.1 di aturannya sendiri. */
+  h1,h2,h3{margin:0; line-height:1.2; text-wrap:balance;}
+  /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
+     14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
+  p{margin:0; line-height:1.55; letter-spacing:-.01em;}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:2.5px solid var(--red); outline-offset:3px; border-radius:4px;}
 
   /* Ukuran tunggal untuk SEMUA tombol. Border transparan dipasang di sini,
@@ -362,10 +366,22 @@ if ('serviceWorker' in navigator) {
   .navlinks a{color:inherit; text-decoration:none;}
   .navlinks a:hover{color:#fff;}
   @media (max-width:760px){ .navlinks{display:none;} }
+  /* HP: ukuran merek sama dengan header store (36px/16px + tagline). Nama
+     satu baris; supaya muat di samping EN + Login, aturan sempitnya pun
+     disalin dari store (EN tanpa bola dunia, jarak lebih rapat). */
   @media (max-width:520px){
-    .brand-tag{display:none;}
-    .brand-name{font-size:16px;}
+    .brand-name{font-size:16px; white-space:nowrap;}
     .brand-logo{width:36px; height:36px;}
+  }
+  @media (max-width:420px){
+    .topnav .row{gap:6px;}
+    .topnav .brand{gap:9px;}
+    .topnav .nav-aksi{gap:6px;}
+    .topnav .bahasa{padding:0 8px;} .topnav .bahasa svg{display:none;}
+  }
+  @media (max-width:360px){
+    .topnav .brand{gap:7px;} .topnav .brand-logo{width:32px; height:32px;}
+    .topnav .brand-name{font-size:13px; letter-spacing:.02em;}
   }
 
   /* ================= MINIBAR — nav di hero ikut tergulung habis, jadi
@@ -423,14 +439,15 @@ if ('serviceWorker' in navigator) {
   .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 32px; gap:28px;}
   .hero-text{text-align:center; max-width:640px; margin:0 auto;}
   .hero-text h1{color:#fff; font-size:clamp(30px,5vw,50px); line-height:1.1;}
-  .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; margin:16px auto 0; max-width:48ch;}
+  .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; line-height:1.5; margin:14px auto 0; max-width:48ch;}
   .hero-cta{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center;}
   .hero-stats{display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap;}
   .hero-stats .st{color:#fff; text-align:center;}
   .hero-stats .st b{display:block; font-family:var(--font-angka); font-size:23px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
   .hero-stats .st span{font-size:11px; color:rgba(255,255,255,.72); font-weight:700; letter-spacing:.01em;}
   .hero-stats .div{width:1px; height:30px; background:rgba(255,255,255,.25);}
-  @media (max-width:640px){ .hero-photo{height:auto; min-height:640px;} }
+  /* HP: 520px, bukan hampir selayar, supaya judul About sudah mengintip di layar pertama. */
+  @media (max-width:640px){ .hero-photo{height:auto; min-height:520px;} }
 
   /* ================= TENTANG ================= */
   .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 32px;}
@@ -956,9 +973,9 @@ if ('serviceWorker' in navigator) {
   }
   .liga-panel::after{content:''; position:absolute; right:-70px; top:50%; transform:translateY(-50%); width:320px; height:320px; border-radius:50%; border:2px solid rgba(255,255,255,.1);}
   .liga-inner{position:relative; z-index:2; max-width:520px;}
-  .liga .eyebrow{color:var(--yellow); font-size:12.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;}
-  .liga h2{color:#fff; font-size:clamp(22px,3.2vw,30px); margin-top:14px;}
-  .liga p{color:rgba(255,255,255,.78); font-size:14.5px; margin-top:12px; line-height:1.7;}
+  .liga .eyebrow{color:var(--yellow); font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;}
+  .liga h2{color:#fff; font-size:clamp(22px,3.2vw,30px); margin-top:10px;}
+  .liga p{color:rgba(255,255,255,.78); font-size:14.5px; margin-top:12px; line-height:1.6;}
   .liga-cta{margin-top:24px;}
   @media (max-width:640px){ .liga-panel{padding:34px 24px;} }
   /* ================= AGENDA TERDEKAT =================
@@ -992,7 +1009,7 @@ if ('serviceWorker' in navigator) {
   .kata-mark{font-size:clamp(56px,6vw,70px); font-weight:900; color:var(--red); line-height:.4; display:block; margin-bottom:18px;}
   /* 17px tebal-sedang di HP, bukan 19px tebal: kutipan sepuluh baris dengan
      huruf tebal terbaca sebagai tembok, bukan kalimat. */
-  .kata-quote{font-size:clamp(17px,2.4vw,24px); font-weight:600; color:var(--navy-900); line-height:1.6; max-width:760px; margin:0 auto;}
+  .kata-quote{font-size:clamp(17px,2.4vw,24px); font-weight:600; color:var(--navy-900); line-height:1.4; max-width:760px; margin:0 auto;}
   .kata-who{margin-top:24px; font-size:13.5px; color:var(--muted); font-weight:600;}
   .kata-who b{color:var(--ink);}
 
@@ -1044,7 +1061,7 @@ if ('serviceWorker' in navigator) {
   .foot-cols{display:grid; grid-template-columns:1.3fr 1fr 1fr 1.3fr; gap:32px; padding-bottom:36px;}
   .foot-brand{display:flex; align-items:center; gap:9px; color:#fff; font-weight:900; font-size:16px; margin-bottom:12px;}
   .foot-logo{width:26px; height:26px; border-radius:50%; flex:none; display:block;}
-  .foot-lede{color:rgba(255,255,255,.55); font-size:13px; line-height:1.7; max-width:30ch;}
+  .foot-lede{color:rgba(255,255,255,.55); font-size:13px; line-height:1.6; max-width:30ch;}
   .foot-social{display:flex; gap:10px; margin-top:18px;}
   .foot-social a{width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center;}
   .foot-h{color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:15px;}
@@ -1101,7 +1118,7 @@ if ('serviceWorker' in navigator) {
           <div class="brand-logo ib-logo" role="img" aria-label="Lambang Indobarça Bali" data-en-label="Indobarça Bali crest"></div>
           <div>
             <div class="brand-name">Indobarça Bali</div>
-            <div class="brand-tag" data-en="Official FC Barcelona Community">Komunitas Resmi FC Barcelona</div>
+            <div class="brand-tag">Official Fans Club</div>
           </div>
         </div>
         <div class="navlinks">
@@ -1991,14 +2008,19 @@ if ('serviceWorker' in navigator) {
     if (!('IntersectionObserver' in window) || kurangGerak.matches) {
       muncul.forEach(function (s) { s.classList.add('tampak'); });
     } else {
-      var pengawasMuncul = new IntersectionObserver(function (entries, obs) {
+      var tampakkan = function (entries, obs) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
           e.target.classList.add('tampak');
           obs.unobserve(e.target);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-      muncul.forEach(function (s) { pengawasMuncul.observe(s); });
+      };
+      var pengawasMuncul = new IntersectionObserver(tampakkan, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      // About tepat di bawah hero dan sudah mengintip di layar pertama HP:
+      // muncul begitu ujung atasnya terlihat, jangan dibiarkan jadi blok putih
+      // sampai pengunjung menggulir 130px.
+      var pengawasAtas = new IntersectionObserver(tampakkan, { threshold: 0 });
+      muncul.forEach(function (s) { (s.id === 'tentang' ? pengawasAtas : pengawasMuncul).observe(s); });
     }
   }
 

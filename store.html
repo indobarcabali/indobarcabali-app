@@ -42,8 +42,10 @@
   body{margin:0; background:var(--latar); color:var(--ink); -webkit-font-smoothing:antialiased;
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
   .container{max-width:1180px; margin:0 auto; padding-left:32px; padding-right:32px;}
-  h1,h2,h3{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; letter-spacing:-.015em; margin:0; text-wrap:balance;}
-  p{margin:0; line-height:1.65; letter-spacing:-.02em;}
+  h1,h2,h3{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; letter-spacing:-.015em; margin:0; line-height:1.2; text-wrap:balance;}
+  /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
+     14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
+  p{margin:0; line-height:1.55; letter-spacing:-.01em;}
   a:focus-visible,button:focus-visible{outline:2.5px solid var(--red); outline-offset:3px; border-radius:4px;}
 
   .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-weight:800; font-size:12px;
@@ -87,9 +89,8 @@
     font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.04em; cursor:pointer; transition:background .15s ease;}
   .bahasa[hidden]{display:none;}
   .bahasa:hover{background:rgba(255,255,255,.14);}
-  /* Sama dengan landing di ≤520px: tagline disembunyikan, logo 36px, nama 16px. */
+  /* Sama dengan landing di ≤520px: logo 36px, nama 16px (tagline tetap tampil). */
   @media (max-width:520px){
-    .brand-teks span{display:none;}
     .brand-logo{width:36px; height:36px;}
     .brand-teks b{font-size:16px;}
   }
