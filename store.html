@@ -269,6 +269,8 @@
   .fp-total b{font-size:18px;}
   .fp .btn{font-size:14px; padding:13px 18px;}
   .fp-galat{color:var(--red); font-size:13px; font-weight:600;}
+  #fp-kirim svg{width:20px; height:20px;}
+  .fp-cek{margin:0; font-size:13px; color:var(--muted); text-align:center;}
   .fp-jebak{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
   .fp-ok{text-align:center; align-items:center;}
   .fp-ok h2{font-size:18px; color:var(--navy-900);}
@@ -491,6 +493,7 @@
     <label class="fp-jebak" aria-hidden="true">Situs<input name="situs" tabindex="-1" autocomplete="off"></label>
     <div class="fp-total"><span data-en="Total">Total</span><b id="fp-total"></b></div>
     <p class="fp-galat" id="fp-galat" role="alert" hidden></p>
+    <p class="fp-cek" id="fp-cek"></p>
     <button type="submit" class="btn btn-primary" id="fp-kirim"></button>
   </form>
   <div class="fp-ok" id="fp-ok" hidden>
@@ -803,7 +806,10 @@ var PRODUK = [];
     fpForm.provinsi.innerHTML = '<option value="">' + (en() ? 'Choose province' : 'Pilih provinsi') + '</option>' +
       PROVINSI.map(function (x) { return '<option>' + x + '</option>'; }).join('');
     isiData();
-    $fp('kirim').innerHTML = IKON_WA + (en() ? 'Order' : 'Pesan');
+    $fp('kirim').innerHTML = IKON_WA + (en() ? 'Send Order via WhatsApp' : 'Kirim Pesanan via WhatsApp');
+    $fp('cek').textContent = jersey(p)
+      ? (en() ? 'Double-check your size, nameset & number before sending.' : 'Cek lagi ukuran, nameset & nomor punggung sebelum kirim.')
+      : (en() ? 'Double-check your order details before sending.' : 'Cek lagi data pesananmu sebelum kirim.');
     segarkan();
     akar.classList.add('kunci-gulir');
     fp.showModal();
