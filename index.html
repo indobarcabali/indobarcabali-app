@@ -186,6 +186,15 @@ if ('serviceWorker' in navigator) {
     --font-angka:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box;}
+  /* Perpindahan halaman landing ⇄ store: crossfade bawaan peramban
+     (View Transitions lintas dokumen). Peramban yang belum mendukung
+     berpindah biasa, tanpa animasi. Wajib dipasang di KEDUA halaman. */
+  @view-transition{navigation:auto;}
+  ::view-transition-old(root){animation:.22s ease both vt-keluar;}
+  ::view-transition-new(root){animation:.34s ease both vt-masuk;}
+  @keyframes vt-keluar{to{opacity:0;}}
+  @keyframes vt-masuk{from{opacity:0; transform:translateY(10px);}}
+  @media (prefers-reduced-motion:reduce){ @view-transition{navigation:none;} }
   html{color-scheme:light; scroll-behavior:smooth; background:var(--latar);}
   /* Sasaran tautan menu adalah BATAS SECTION — strip biru/merah di
      pangkalnya — supaya pengunjung melihat sectionnya utuh dari awal,

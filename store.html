@@ -6,6 +6,7 @@
 <title>IB Bali Store — Merchandise Resmi Indobarça Bali</title>
 <meta name="description" content="Merchandise resmi Indobarça Bali — jersey, syal, jaket, dan kaus komunitas suporter FC Barcelona di Bali. Pesan langsung lewat WhatsApp.">
 <meta name="theme-color" content="#0A0E22">
+<link rel="icon" href="/aset/logo.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
 <script>
 /* Sama dengan landing: pilihan tombol bola dunia > bahasa ponsel; perayap selalu ID. */
@@ -27,6 +28,15 @@
     --latar:#0A0E22; --navy-900:#071744; --navy:#0A1F62; --red:#E8253C; --yellow:#F7C331;
     --bg:#F4F5F8; --paper:#FFFFFF; --ink:#0E1330; --muted:#5B6172; --line:#E7E9F2;
   }
+  /* Perpindahan halaman landing ⇄ store: crossfade bawaan peramban
+     (View Transitions lintas dokumen). Peramban yang belum mendukung
+     berpindah biasa, tanpa animasi. Wajib dipasang di KEDUA halaman. */
+  @view-transition{navigation:auto;}
+  ::view-transition-old(root){animation:.22s ease both vt-keluar;}
+  ::view-transition-new(root){animation:.34s ease both vt-masuk;}
+  @keyframes vt-keluar{to{opacity:0;}}
+  @keyframes vt-masuk{from{opacity:0; transform:translateY(10px);}}
+  @media (prefers-reduced-motion:reduce){ @view-transition{navigation:none;} }
   *{box-sizing:border-box;}
   html{color-scheme:light; background:var(--latar);}
   body{margin:0; background:var(--latar); color:var(--ink); -webkit-font-smoothing:antialiased;
@@ -56,27 +66,36 @@
   .pengumuman p{flex:1; min-width:0; text-align:center; font-size:13px; font-weight:600; letter-spacing:0; line-height:1.3;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 
-  .kepala-toko{position:sticky; top:0; z-index:50; background:#fff; box-shadow:0 1px 0 rgba(14,19,48,.06);}
-  .kepala-toko::after{content:''; display:block; height:4px; background:linear-gradient(90deg,#1A47C2 50%,var(--red) 50%);}
+  /* Header = bilah navy landing (warna, kaca, garis bawah, ukuran merek),
+     supaya pindah landing ⇄ store tidak terasa ganti situs. */
+  .kepala-toko{position:sticky; top:0; z-index:50; background:rgba(10,14,34,.9); color:#fff;
+    -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid rgba(255,255,255,.12);}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .kepala-toko{background:rgba(10,14,34,.97);} }
   .kepala-toko .row{display:flex; align-items:center; justify-content:space-between; gap:12px; height:66px;}
-  .ikon-btn{width:40px; height:40px; display:grid; place-items:center; color:var(--navy-900); border-radius:50%; text-decoration:none;}
-  .ikon-btn:hover{background:var(--bg);}
-  .brand{display:flex; align-items:center; gap:12px; min-width:0; text-decoration:none; color:var(--navy-900);}
-  .brand-logo{width:42px; height:42px; border-radius:50%; flex:none; background:url(aset/logo.png) center/cover no-repeat;}
+  .ikon-btn{width:40px; height:40px; display:grid; place-items:center; color:#fff; border-radius:50%; text-decoration:none;}
+  .ikon-btn:hover{background:rgba(255,255,255,.14);}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0; text-decoration:none; color:#fff;}
+  .brand-logo{width:42px; height:42px; border-radius:50%; flex:none; border:2px solid rgba(255,255,255,.35); background:url(aset/logo.png) center/cover no-repeat;}
   .brand-teks{font-family:'Familjen Grotesk',sans-serif; line-height:1.05;}
   /* Ukuran & susunan sama dengan merek di nav landing (19px / 12.5px). */
   .brand-teks b{display:block; font-size:19px; font-weight:600; letter-spacing:.04em; line-height:1.15; text-transform:uppercase; white-space:nowrap;}
-  .brand-teks span{display:block; font-size:12.5px; font-weight:400; letter-spacing:.005em; line-height:1.2; color:var(--muted); margin-top:1px;}
+  .brand-teks span{display:block; font-size:12.5px; font-weight:400; letter-spacing:.005em; line-height:1.2; color:rgba(255,255,255,.62); margin-top:1px;}
   .nav-aksi{display:flex; align-items:center; gap:2px; flex:none;}
-  .bahasa{display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 10px; flex:none; margin-right:4px;
-    border-radius:99px; border:1.5px solid var(--line); background:#fff; color:var(--navy-900);
-    font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.04em; cursor:pointer;}
+  .bahasa{display:inline-flex; align-items:center; gap:5px; height:35px; padding:0 11px; flex:none; margin-right:4px;
+    border-radius:99px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#fff;
+    font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.04em; cursor:pointer; transition:background .15s ease;}
   .bahasa[hidden]{display:none;}
-  .bahasa:hover{border-color:var(--navy-900);}
+  .bahasa:hover{background:rgba(255,255,255,.14);}
+  /* Sama dengan landing di ≤520px: tagline disembunyikan, logo 36px, nama 16px. */
+  @media (max-width:520px){
+    .brand-teks span{display:none;}
+    .brand-logo{width:36px; height:36px;}
+    .brand-teks b{font-size:16px;}
+  }
   @media (max-width:420px){
     .kepala-toko .row{gap:6px;}
-    .brand{gap:9px;} .brand-logo{width:36px; height:36px;}
-    .brand-teks b{font-size:16px;}
+    .brand{gap:9px;}
     .bahasa{padding:0 8px; margin-right:0;} .bahasa svg{display:none;}
   }
   @media (max-width:360px){
@@ -121,6 +140,8 @@
   .pesan-kosong{grid-column:1/-1; text-align:center; color:var(--muted); font-size:14px; padding:48px 0;}
   .p-tanpa{position:absolute; inset:0; background:url(aset/logo.png) center/34% no-repeat; opacity:.22;}
   .p-foto{position:relative; aspect-ratio:4/5; background:var(--navy-900);}
+  /* Absolut: foto yang lebih tinggi dari 4:5 tak boleh memanjangkan kartunya. */
+  .p-foto > .geser{position:absolute; inset:0;}
   /* Banyak foto per produk: geser bawaan browser (scroll-snap), tanpa pustaka. */
   .geser{display:flex; height:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain;}
   .geser::-webkit-scrollbar{display:none;}
@@ -252,7 +273,7 @@
 
 <div class="kepala-toko">
   <div class="container row">
-    <a class="brand" href="store.html">
+    <a class="brand" href="/store">
       <span class="brand-logo"></span>
       <span class="brand-teks"><b>Indobarça Bali</b><span>Official Store</span></span>
     </a>
