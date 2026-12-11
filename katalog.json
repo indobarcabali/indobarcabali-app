@@ -1,38 +1,9 @@
 {
- "diperbarui": "2026-12-11T19:48:23",
+ "diperbarui": "2026-12-12T01:35:28",
  "wa": "",
  "pengumuman": [],
  "banner": [],
  "produk": [
-  {
-   "id": "KAT-FRPZ1-24U",
-   "nama": "Home Jersey 26/27 Indobarca Bali",
-   "kat": "Jersey",
-   "harga": 259000,
-   "foto": [],
-   "ukuran": [
-    "SS",
-    "XS",
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL",
-    "6XL",
-    "7XL",
-    "8XL",
-    "9XL",
-    "10XL"
-   ],
-   "habisUkuran": [],
-   "status": "po",
-   "hargaMember": 249000,
-   "tambahUkuran": {},
-   "tambahLengan": 25000
-  },
   {
    "id": "KAT-69Y6E-RQ4",
    "nama": "Tracktop Jacket — Limited Edition",
@@ -55,7 +26,8 @@
    "status": "po",
    "hargaMember": 0,
    "tambahUkuran": {},
-   "tambahLengan": 0
+   "tambahLengan": 0,
+   "sizeChart": ""
   }
  ]
 }
