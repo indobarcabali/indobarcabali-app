@@ -20,4 +20,12 @@ a.t small{display:block;font-weight:500;font-size:13px}
 <a class="t" href="/uji/b/">B. Halaman tanpa manifest<small>pembanding</small></a>
 <a class="t" href="/app/">C. Aplikasi asli (/app/)</a>
 <a class="t" href="/store">D. Store<small>pembanding yang sudah diketahui normal</small></a>
+<a class="t" href="https://indobarcabali.id/app/">E. Aplikasi, alamat lengkap<small>persis seperti tombol login di landing</small></a>
+<a class="t" href="/">F. Landing<small>lalu tekan tombol login di landing</small></a>
+<p id="sw" style="font-size:13px"></p>
+<script>
+navigator.serviceWorker && navigator.serviceWorker.getRegistration('/').then(function (r) {
+  document.getElementById('sw').textContent = 'Service worker: ' + (r ? 'AKTIF' : 'belum aktif');
+});
+</script>
 </body></html>
