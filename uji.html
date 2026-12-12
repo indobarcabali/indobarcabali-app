@@ -1,0 +1,2299 @@
+<!doctype html>
+<!-- Warna latar dipasang sebagai ATRIBUT, bukan hanya di blok <style> di
+     bawah: atribut ini diurai pada token pertama dokumen, jadi bingkai
+     paling awal yang digambar peramban sudah navy. Tanpa ini <html>
+     tidak punya latar sama sekali dan bingkai itu putih bawaan — persis
+     kedipan yang terlihat antara layar peluncur dan halaman. -->
+<html lang="id" style="background:#0A0E22">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<!-- viewport-fit=cover wajib berpasangan dengan status-bar black-translucent
+     di bawah: tanpanya iOS menyisakan pita kosong di tepi layar berponi. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indobarça Bali — Komunitas Resmi Suporter FC Barcelona di Bali</title>
+
+<!-- Judul di atas panjang karena itulah yang dibaca Google. Tapi iOS memakai
+     judul yang sama sebagai nama di layar utama, dan 64 karakter akan
+     terpotong jadi tak terbaca — apple-mobile-web-app-title memisahkan
+     keduanya. Tanpa apple-touch-icon, iOS memakai cuplikan layar halaman
+     sebagai ikon, bukan lambang klub. -->
+<!-- Sejak iOS 15.4 Safari mengambil nama layar utama dari short_name di
+     manifest, BUKAN lagi dari apple-mobile-web-app-title. Meta itu tetap
+     dipasang untuk iOS lama; manifest yang menentukan di iOS baru dan di
+     Android. -->
+<!-- Foto hero itu latar CSS seberat 416 KB; tanpa preload peramban baru
+     menemukannya setelah seluruh blok <style> diurai. -->
+<link rel="preload" as="image" href="/foto/hero.jpg" fetchpriority="high">
+<script>
+/* Dipasang di <head>, bukan di akhir <body>: kelasnya harus sudah menempel
+   sebelum peramban menggambar apa pun, kalau tidak isi halaman sempat
+   terlihat lebih dulu dan selubungnya justru menambah kedipan. */
+(function () {
+  var akar = document.documentElement, sudah = false;
+  akar.className += ' memuat';
+  var tampil = function () {
+    if (sudah) return;
+    sudah = true;
+    akar.className = akar.className.replace(/\s*\bmemuat\b/, '');
+  };
+  /* Jaring pengaman berlapis: batas waktu keras, plus event load. Foto
+     yang gagal diunduh atau jaringan yang menggantung tidak boleh
+     menyandera halaman. */
+  setTimeout(tampil, 1600);
+  window.addEventListener('load', tampil);
+  if (!window.Promise) return;
+  var tunggu = [new Promise(function (selesai) {
+    var im = new Image();
+    im.onload = im.onerror = selesai;
+    im.src = '/foto/hero.jpg';
+  })];
+  if (document.fonts && document.fonts.ready) tunggu.push(document.fonts.ready);
+  Promise.all(tunggu).then(tampil);
+})();
+
+/* Bahasa diputuskan di sini, sebelum isi tergambar. Pilihan pengunjung
+   (tombol bola dunia) menang; tanpa itu ikut bahasa ponsel — Indonesia
+   ('in' = kode lama di Android tua) dapat ID, selain itu EN. Perayap
+   mesin pencari selalu dapat ID: Googlebot memakai en-US, dan tanpa
+   pengecualian ini Google mengindeks versi Inggris. Teksnya sendiri
+   ditukar oleh skrip di akhir <body>, masih di bawah selubung. */
+(function () {
+  var b;
+  try { b = localStorage.getItem('ib-bahasa'); } catch (e) {}
+  if (b !== 'id' && b !== 'en') {
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    b = /^(id|in)\b/.test(l) || /bot|crawl|spider/i.test(navigator.userAgent) ? 'id' : 'en';
+  }
+  document.documentElement.lang = b;
+})();
+
+/* Didaftarkan setelah event load supaya tidak berebut jaringan dengan cat
+   pertama halaman. Kegagalannya sengaja didiamkan: service worker itu
+   percepatan, bukan syarat — halaman harus tetap jalan tanpanya. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Indobarça Bali">
+<!-- 180x180 adalah ukuran yang diminta iOS. Sebelumnya menunjuk icon.png
+     yang ternyata berkas JPEG bernama .png — Safari menolak menggambarnya
+     dan jatuh ke placeholder huruf. -->
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<!-- Safari iOS TIDAK membangun layar peluncuran dari background_color di
+     manifest — itu perilaku Chrome/Android. Di iOS satu-satunya cara
+     adalah gambar tersendiri per ukuran layar, dan ukuran yang tidak
+     persis cocok DIABAIKAN lalu jatuh ke putih. Dibuat oleh
+     extras/landing/bangun-splash.py di repo aplikasi. -->
+<link rel="apple-touch-startup-image" href="/splash/splash-1320x2868.png"
+      media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2868x1320.png"
+      media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1290x2796.png"
+      media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2796x1290.png"
+      media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1260x2736.png"
+      media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2736x1260.png"
+      media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1206x2622.png"
+      media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2622x1206.png"
+      media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1179x2556.png"
+      media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2556x1179.png"
+      media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1284x2778.png"
+      media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2778x1284.png"
+      media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1170x2532.png"
+      media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2532x1170.png"
+      media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1125x2436.png"
+      media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2436x1125.png"
+      media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1242x2688.png"
+      media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2688x1242.png"
+      media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-828x1792.png"
+      media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1792x828.png"
+      media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1242x2208.png"
+      media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-2208x1242.png"
+      media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-750x1334.png"
+      media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1334x750.png"
+      media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="/splash/splash-640x1136.png"
+      media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/splash-1136x640.png"
+      media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0E22">
+<meta name="description" content="Komunitas resmi penggemar FC Barcelona di Bali. Fun Futsal tiap Selasa, minisoccer bulanan, nobar El Clásico, dan liga internal sendiri: Internal Futsal League (IFL).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Indobarça Bali">
+<meta property="og:title" content="Indobarça Chapter Bali">
+<meta property="og:description" content="Fun Futsal tiap Selasa, minisoccer bulanan, nobar El Clásico, dan liga internal sendiri. Gabung bareng 400+ Culers se-Bali.">
+<meta property="og:url" content="https://indobarcabali.id/">
+<meta property="og:image" content="https://indobarcabali.id/foto/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="aset/logo.png">
+<style>
+  /* Font ditanam lokal, bukan ditarik dari Google Fonts: menghapus satu
+     permintaan jaringan yang menghambat render, dan membuat halaman ini
+     tetap utuh di lingkungan yang memblokir host luar. Subset latin. */
+  @font-face{
+    font-family:'Familjen Grotesk'; font-style:normal; font-weight:400 700;
+    font-display:swap; src:url(aset/fg.woff2) format('woff2');
+  }
+  @font-face{
+    font-family:'Inter'; font-style:normal; font-weight:700;
+    font-display:swap; src:url(aset/inter.woff2) format('woff2');
+  }
+
+  :root{
+    /* --latar: navy tua footer, dipakai juga untuk latar halaman, bilah
+       status (theme-color) dan manifest — supaya saat halaman ditarik
+       melewati ujungnya, warna yang tersingkap sama dengan poni & bilah bawah. */
+    --latar:#0A0E22; --navy-900:#071744; --navy:#0A1F62; --navy-700:#12307F;
+    --red:#E8253C; --red-700:#C4102A; --yellow:#FDC52C;
+    /* Strip zona kualifikasi di klasemen. Biru UCL diambil dari gradasi
+       pita atas halaman ini, oranye UEL warna baru — sengaja jauh dari
+       --red supaya tidak terbaca sebagai zona degradasi. */
+    --ucl:#1A47C2; --uel:#F08A24; --degradasi:#F2708A;
+    --bg:#F4F5F8; --paper:#FFFFFF; --off:#F6F7FB; --ink:#0E1330; --muted:#5B6172; --line:#E7E9F2;
+    /* Jarak dari tepi layar ke tepi isi — angka yang sama dipakai .container,
+       garis pemisah antar-section, dan padding carousel, supaya semuanya
+       berbaris di satu garis. Dihitung dari 50% (lebar section, sudah tanpa
+       scrollbar) BUKAN 100vw yang ikut menghitung scrollbar dan meleset
+       ~8px di desktop. 558px = separuh 1116px isi. */
+    --tepi:max(32px, calc(50% - 558px));
+    /* Angka yang berdiri sebagai data (statistik, penomoran) pakai monospace
+       sistem — tumpukan yang sama dengan nomor Kartu Penya di aplikasi. */
+    --font-angka:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  /* Perpindahan halaman landing ⇄ store: crossfade bawaan peramban
+     (View Transitions lintas dokumen). Peramban yang belum mendukung
+     berpindah biasa, tanpa animasi. Wajib dipasang di KEDUA halaman. */
+  @view-transition{navigation:auto;}
+  ::view-transition-old(root){animation:.22s ease both vt-keluar;}
+  ::view-transition-new(root){animation:.34s ease both vt-masuk;}
+  @keyframes vt-keluar{to{opacity:0;}}
+  @keyframes vt-masuk{from{opacity:0; transform:translateY(10px);}}
+  @media (prefers-reduced-motion:reduce){ @view-transition{navigation:none;} }
+  html{color-scheme:light; scroll-behavior:smooth; background:var(--latar);}
+  /* Sasaran tautan menu adalah BATAS SECTION — strip biru/merah di
+     pangkalnya — supaya pengunjung melihat sectionnya utuh dari awal,
+     bukan mendarat di tengah-tengah isinya.
+     72px menyisakan ruang untuk minibar setinggi 61px yang menempel di
+     atas, plus 11px napas; tanpa itu stripnya justru tersembunyi persis
+     di balik bilah tersebut. */
+  section[id]{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px));}
+  /* Hormati pengaturan sistem: sebagian orang mual oleh gerakan gulir. */
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+
+  /* ================= REVEAL SAAT DIGULIR =================
+     Section lahir sedikit transparan & turun 24px, lalu "muncul" begitu
+     digulir sampai ke sana — dipantau IntersectionObserver di skrip bawah,
+     gaya yang sama dengan minibar. Muncul SEKALI, bukan animasi berulang
+     tiap naik-turun (lihat komentar pengawasMuncul). Hero TIDAK dipasangi:
+     ia hal pertama yang terlihat, menyembunyikannya dulu cuma menunda apa
+     yang pengunjung datang untuk lihat. */
+  .muncul{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .muncul.tampak{opacity:1; transform:none;}
+  @media (prefers-reduced-motion:reduce){ .muncul{opacity:1; transform:none; transition:none;} }
+  /* Latar body sengaja NAVY, sewarna splash dan hero — bukan warna permukaan
+     section terang di bawahnya. Di mode aplikasi iOS, pita di belakang home
+     indicator (dan area pantulan elastis) dicat sistem memakai warna latar
+     body ini, bukan apa yang sedang terlihat di layar — pola yang sama
+     dengan ui_style.html. Body terang di sini akan terbaca sebagai pita
+     putih yang tidak menyatu dengan splash/hero navy. (Bukan penyebab
+     kedipan putih saat peluncuran — itu soal lain, lihat sw.js dan catatan
+     apple-touch-startup-image di README.) Warna terangnya dipindah ke
+     .permukaan, yang membungkus section-section di bawah hero. */
+  body{
+    margin:0; background:var(--latar); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  .permukaan{background:var(--bg);}
+  img,svg{max-width:100%;}
+  .container{max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  section{position:relative;}
+  /* Pemisah antar-section: strip biru/merah 50:50 sepanjang isi halaman.
+     2px, bukan 1px — di layar rasio piksel 1:1 garis 1px kehilangan warnanya
+     (biru/merah tergerus jadi abu) dan gunanya sebagai penanda warna klub
+     hilang. */
+  section+section::before{
+    content:''; position:absolute; top:0; left:var(--tepi); right:var(--tepi);
+    height:2px; background:linear-gradient(90deg,#1A47C2 50%,var(--red) 50%);
+  }
+  /* Kecuali di pita gelap yang menyambung dari hero (galeri foto + sponsor):
+     strip di sana memotong satu bidang navy jadi dua. Tepat di bawah pita
+     itu juga tidak: strip yang menempel ke navy terbaca sebagai garis tepinya. */
+  .galeri::before,.sponsor::before,.sponsor + section::before{content:none;}
+
+  /* Judul dan nama di kartu memakai keluarga huruf yang sama. */
+  h1,h2,h3,.keg-pill .nm,.tw-nm{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:700; letter-spacing:-.015em;
+  }
+  /* 1.2 eksplisit: tanpa ini judul memakai 'normal' bawaan font, yang
+     berbeda per perangkat. Hero h1 (besar) tetap 1.1 di aturannya sendiri. */
+  h1,h2,h3{margin:0; line-height:1.2; text-wrap:balance;}
+  .eyebrow,.sponsor-label{line-height:1.2;}
+  /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
+     14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
+  p{margin:0; line-height:1.55; letter-spacing:-.01em;}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2.5px solid var(--red); outline-offset:3px; border-radius:4px;}
+
+  /* Ukuran tunggal untuk SEMUA tombol. Border transparan dipasang di sini,
+     bukan cuma di varian outline — tanpa itu tombol outline jadi 3px lebih
+     tinggi dari yang lain karena bordernya menambah kotak. */
+  /* Diperkecil dari padding 11/22 & 13px: pada layar ponsel tombol kapsul
+     ini terasa lebih besar dari bobotnya di antara judul dan paragraf yang
+     mengelilinginya. Satu kelas ini dipakai SETIAP tombol kapsul di
+     halaman — login, gabung, WA, lihat kegiatan, lihat klasemen — jadi
+     mengubahnya di sini menjaga semuanya tetap seukuran, bukan hanya satu
+     yang mengecil sementara yang lain tertinggal besar. */
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; font-weight:800; font-size:12px;
+    padding:9px 18px; border-radius:99px; text-decoration:none; white-space:nowrap;
+    border:1.5px solid transparent; min-height:36px;
+    transition:transform .15s ease, filter .15s ease, background .15s ease;
+  }
+  /* Ikon tidak boleh ikut menyusut. Kalau tombolnya lebih lebar dari
+     kolomnya, teksnya ber-nowrap sehingga TIDAK bisa mengalah, dan seluruh
+     penyusutan ditimpakan ke <svg> — di footer HP ia benar-benar tergencet
+     jadi 0px. Diukur, bukan dikira. */
+  .btn svg{flex:none;}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--red); color:#fff;}
+  .btn-primary:hover{filter:brightness(1.08);}
+  /* Kuning tombol khas Barça Store (#FDC52C, pilihan pemilik), teks navy. Kontras
+     teks-ke-latar 10,9:1 — jauh di atas ambang, dan menonjol tajam baik di
+     atas foto hero maupun panel ajakan. */
+  .btn-kuning{background:var(--yellow); color:var(--navy-900);}
+  .btn-kuning:hover{filter:brightness(.95);}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--ink);}
+
+  .arrow-circ{
+    width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:none;
+    background:var(--red); color:#fff; font-size:15px;
+  }
+
+  /* Tirai perpindahan ke aplikasi. Warnanya #001138 — persis latar halaman
+     /app, bukan navy halaman ini — supaya begitu halaman berganti tidak ada
+     perubahan warna yang tertangkap mata. Yang dihilangkan bukan sekadar
+     kekakuan, tapi kilatan putih yang muncul di antara dua halaman. */
+  /* Selubung sewarna layar peluncur yang memudar begitu foto hero dan
+     fontnya siap. Tujuannya menyambung splash ke halaman tanpa patahan:
+     tanpa ini isi halaman muncul sekaligus di tengah pemuatan, dan foto
+     hero menyusul belakangan sebagai lompatan tersendiri.
+
+     Kelas .memuat hanya dipasang oleh skrip. Kalau JS mati atau gagal,
+     kelas itu tidak pernah ada dan selubungnya lahir tak terlihat —
+     halaman yang tak pernah muncul jauh lebih buruk daripada transisi
+     yang kurang mulus. */
+  .selubung{
+    position:fixed; inset:0; z-index:200; background:var(--latar);
+    pointer-events:none; opacity:0; visibility:hidden;
+    transition:opacity .55s ease, visibility 0s linear .55s;
+  }
+  html.memuat .selubung{opacity:1; visibility:visible; transition:none;}
+  @media (prefers-reduced-motion:reduce){ .selubung{transition:none;} }
+
+  .tirai{
+    position:fixed; inset:0; z-index:100; background:#001138;
+    opacity:0; pointer-events:none; transition:opacity .24s ease;
+  }
+  .tirai.on{opacity:1; pointer-events:auto;}
+
+  /* Ikon tarik-untuk-muat-ulang (pengganti tombol muat ulang). Lahir
+     tersembunyi di atas layar; skrip menurunkannya mengikuti tarikan di
+     puncak halaman, paling jauh sampai tepat di bawah bilah status —
+     tidak tertutup poni, dan masih di atas baris logo yang ikut turun. */
+  .tarik{
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top,0px) - 46px); z-index:60;
+    width:38px; height:38px; margin-left:-19px; border-radius:50%;
+    display:grid; place-items:center; color:#fff; opacity:0; pointer-events:none;
+    background:rgba(10,14,34,.6); border:1.5px solid rgba(255,255,255,.35);
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .tarik.siap{color:var(--yellow); border-color:var(--yellow);}
+  .tarik.muter svg{animation:putar .7s linear infinite;}
+  @keyframes putar{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .tirai{transition:none;} }
+
+  /* ================= TOPNAV — duduk transparan DI ATAS foto hero ======= */
+  /* Saat dibuka dari layar utama iOS, status bar tembus pandang menumpang
+     DI ATAS halaman. Tanpa env(safe-area-inset-top), jam dan sinyal akan
+     menimpa logo. Di peramban biasa nilainya 0, jadi tidak ada bedanya. */
+  .topnav{position:relative; z-index:3; padding:calc(22px + env(safe-area-inset-top,0px)) 0 0;}
+  .topnav .row{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-logo{width:42px; height:42px; border-radius:50%; flex:none; overflow:hidden; border:2px solid rgba(255,255,255,.35);}
+  .ib-logo{background:url(aset/logo.png) center/cover no-repeat;}
+  .brand-name{font-family:'Familjen Grotesk',sans-serif; font-size:19px; font-weight:600; letter-spacing:.04em; line-height:1.15; text-transform:uppercase; color:#fff;}
+  .brand-tag{font-family:'Familjen Grotesk',sans-serif; font-size:12.5px; font-weight:400; letter-spacing:.005em; line-height:1.2; color:rgba(255,255,255,.62); margin-top:1px;}
+  .nav-aksi{display:flex; align-items:center; gap:10px;}
+  /* Tombol bahasa: bola dunia + kode bahasa yang sedang tampil. Lahir
+     hidden dan baru dibuka skrip — tanpa JS ia tidak bisa berbuat apa-apa.
+     [hidden] harus ditulis ulang karena display di bawah mengalahkannya. */
+  .bahasa{
+    display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 11px; flex:none;
+    border-radius:99px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#fff;
+    font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.04em; cursor:pointer;
+    transition:background .15s ease;
+  }
+  .bahasa[hidden]{display:none;}
+  .bahasa:hover{background:rgba(255,255,255,.14);}
+  .navlinks{display:flex; gap:30px; font-size:13.5px; font-weight:700; color:rgba(255,255,255,.75);}
+  .navlinks a{color:inherit; text-decoration:none;}
+  .navlinks a:hover{color:#fff;}
+  @media (max-width:760px){ .navlinks{display:none;} }
+  /* HP: ukuran merek sama dengan header store (36px/16px + tagline). Nama
+     satu baris; supaya muat di samping EN + Login, aturan sempitnya pun
+     disalin dari store (EN tanpa bola dunia, jarak lebih rapat). */
+  @media (max-width:520px){
+    .brand-name{font-size:16px; white-space:nowrap;}
+    .brand-logo{width:36px; height:36px;}
+  }
+  @media (max-width:420px){
+    .topnav .row{gap:6px;}
+    .topnav .brand{gap:9px;}
+    .topnav .nav-aksi{gap:6px;}
+    .topnav .bahasa{padding:0 8px;} .topnav .bahasa svg{display:none;}
+  }
+  @media (max-width:360px){
+    .topnav .brand{gap:7px;} .topnav .brand-logo{width:32px; height:32px;}
+    .topnav .brand-name{font-size:13px; letter-spacing:.02em;}
+  }
+
+  /* ================= MINIBAR — nav di hero ikut tergulung habis, jadi
+     tombol Login lenyap begitu pengunjung turun sedikit. ================= */
+  .minibar{
+    /* Satu nama dengan header store: saat pindah halaman header diam, isi yang memudar. */
+    view-transition-name:kepala;
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    /* Navy, bukan terang, karena dua sebab. Pertama, identitas merek jadi
+       tetap: di hero logo dan nama tampil putih di atas foto gelap, dan
+       bilah ini melanjutkannya alih-alih membalik jadi navy-di-atas-terang
+       begitu digulir. Kedua, ia menyambung dengan warna aplikasi di /app.
+       Alpha .90, bukan lebih rendah: diukur di atas bagian terang halaman,
+       .72 menghasilkan rgb(73,85,119) — biru batu yang jauh dari navy
+       aplikasi. .90 menghasilkan rgb(30,45,86), pekat tapi masih menyisakan
+       efek kaca; di 1.0 transparansinya hilang sama sekali. */
+    background:rgba(10,14,34,.9);   /* --latar, tembus pandang */
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;
+    transform:translateY(-100%); transition:transform .28s ease;
+  }
+  .minibar.on{transform:none;}
+  .minibar .row{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .minibar .brand-logo{width:34px; height:34px; border-color:rgba(255,255,255,.35);}
+  .minibar .brand-name{color:#fff; font-size:16px;}
+  .minibar .brand-tag{display:none;}
+  @media (prefers-reduced-motion:reduce){ .minibar{transition:none;} }
+  /* Tanpa dukungan backdrop-filter, yang tersisa cuma lapisan tembus pandang
+     tanpa blur — teks navy langsung bertumpuk di atas foto. */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .minibar{background:rgba(10,14,34,.97);}
+  }
+
+  /* ================= HERO — penuh sisi kiri-kanan ================= */
+  .hero{padding:0;}
+  .hero-photo{
+    width:100%; height:min(88vh,760px); min-height:560px;
+    position:relative; overflow:hidden;
+    background:var(--navy-900) url(foto/hero.jpg) center/cover no-repeat;
+    display:flex; flex-direction:column;
+  }
+  /* Foto hero berupa foto kelompok yang ramai. Statistik sudah pindah ke
+     bawah polaroid, jadi lapisan gelap cukup di sepertiga bawah — di
+     belakang judul, paragraf, dan tombol — dan wajah di tengah-bawah foto
+     tetap terlihat. */
+  .hero-photo::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(0deg,
+      var(--latar) 0%,
+      rgba(5,12,38,.86) 18%,
+      rgba(5,12,38,.58) 36%,
+      rgba(5,12,38,.15) 58%,
+      rgba(5,12,38,.08) 70%,
+      rgba(5,12,38,.5) 100%);
+  }
+  .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 32px 28px;}
+  .hero-text{text-align:center; max-width:640px; margin:0 auto;}
+  .hero-text h1{color:#fff; font-size:clamp(30px,5vw,50px); line-height:1.1; text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; line-height:1.5; margin:14px auto 0; max-width:48ch;}
+  .hero-cta{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center;}
+  .hero-stats{display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap;}
+  .hero-stats .st{color:#fff; text-align:center;}
+  .hero-stats .st b{display:block; font-family:var(--font-angka); font-size:23px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+  .hero-stats .st span{font-size:11px; color:rgba(255,255,255,.72); font-weight:700; letter-spacing:.01em;}
+  .hero-stats .div{width:1px; height:30px; background:rgba(255,255,255,.25);}
+  /* Statistik di bawah polaroid, di pita navy yang sama. Garis tipis di
+     bawahnya memisahkan dari sponsor; jarak atas = bawah (26px). */
+  .hero-bawah{background:var(--latar); display:flex; flex-direction:column; align-items:center; gap:26px; padding:14px 32px 0;}
+  .hero-bawah::after{content:''; align-self:stretch; width:100%; max-width:1116px; margin:0 auto; height:1px; background:rgba(255,255,255,.12);}
+  .hero-bawah + .sponsor{padding-top:26px;}
+  @media (max-width:700px){ .hero-bawah{padding-top:10px;} }
+  /* HP: 520px, bukan hampir selayar, supaya judul About sudah mengintip di layar pertama. */
+  /* HP: foto dinaikkan 30px — tangan teratas berhenti tepat di bawah tombol
+     Login. Celah di dasar foto tertutup gradasi --latar. */
+  @media (max-width:640px){ .hero-photo{height:auto; min-height:520px; background-color:var(--latar); background-position:center calc(50% - 30px);} }
+
+  /* ================= TENTANG ================= */
+  .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 32px;}
+
+  /* ================= GALERI — tepat di bawah hero, di bidang navy yang sama.
+     Foto tengah berbingkai polaroid; dua foto samping miring ke belakang
+     (perspektif) dan diredupkan supaya mata langsung ke tengah. */
+  .galeri{background:var(--latar); padding:4px 0 30px; overflow:hidden;}
+  .galeri-panggung{position:relative; max-width:980px; margin:0 auto; perspective:900px;
+    display:flex; justify-content:center; align-items:center;}
+  /* Foto samping ikut berbingkai polaroid: gambar dipotong ke content-box,
+     warna kertas mengisi padding — bingkai tanpa elemen tambahan. */
+  .galeri-sisi{position:absolute; top:4%; bottom:4%; width:42%; padding:6px 6px 26px;
+    background-position:center; background-size:cover, 100% 100%; background-repeat:no-repeat;
+    background-origin:content-box, border-box; background-clip:content-box, border-box;
+    box-shadow:0 12px 30px rgba(0,0,0,.45); filter:brightness(.42) saturate(.85);}
+  .galeri-sisi.kiri{left:-6%; transform:rotateY(34deg); transform-origin:left center;}
+  .galeri-sisi.kanan{right:-6%; transform:rotateY(-34deg); transform-origin:right center;}
+  .galeri-polaroid{position:relative; z-index:2; margin:0; width:clamp(240px, 64%, 480px);
+    background:#F7F5F0; padding:7px 7px 30px; box-shadow:0 18px 44px rgba(0,0,0,.5);}
+  .galeri-foto{aspect-ratio:16/9; background:var(--navy-900) url(foto/tentang1.jpg) center 55%/cover no-repeat;}
+  .galeri-kiri-foto{background-image:url(foto/tentang3.jpg), linear-gradient(#F7F5F0,#F7F5F0);}
+  .galeri-kanan-foto{background-image:url(foto/tentang2.jpg), linear-gradient(#F7F5F0,#F7F5F0);}
+
+  /* ================= SPONSOR — pita navy, lanjutan galeri ================= */
+  .sponsor{background:var(--latar); padding:10px 0 28px;}
+  .sponsor-baris{display:flex; justify-content:center; align-items:flex-end; gap:28px 56px;}
+  .sponsor-grup{display:flex; flex-direction:column; align-items:center; gap:18px;}
+  .sponsor-grup + .sponsor-grup{padding-left:56px; border-left:1px solid rgba(255,255,255,.12);}
+  /* Tipis dan huruf biasa seperti label sponsor situs Barça. Font sistem
+     (SF/Roboto) tebal 400 — Inter di halaman ini hanya dimuat tebal 700. */
+  .sponsor-label{font-size:10.5px; font-weight:400; letter-spacing:.01em; color:rgba(255,255,255,.65);}
+  .sponsor-logo{display:flex; justify-content:center; align-items:center; gap:22px 44px;}
+  /* Abu-abu redup seperti deretan sponsor di situs Barça: putih .65 di
+     atas --latar jadi ±#A6A8AF — terbaca, tapi tidak bersaing dengan foto
+     dan judul. Tinggi ikut lebar layar, 44px di desktop lebar sampai 34px. */
+  .sponsor{--t:clamp(34px,3.4vw,44px);}   /* tinggi logo, disetel ulang di HP */
+  .sponsor-logo img{display:block; height:var(--t); width:auto; opacity:.65; transition:opacity .2s ease;}
+  /* GROW paling tebal dan lebar — tanpa ini ia yang paling menonjol. */
+  .sponsor-logo img[src$="grow.png"]{height:calc(var(--t) * .85);}
+  /* Tiap logo menuju Instagram sponsornya. Menyala saat disorot atau
+     difokus papan ketik, jadi terasa bisa diketuk tanpa mengubah tata letak. */
+  .sponsor-logo a{display:block; border-radius:4px;}
+  .sponsor-logo a:hover img,.sponsor-logo a:focus-visible img{opacity:.95;}
+  .sponsor-logo a:focus-visible{outline:2px solid var(--yellow); outline-offset:6px;}
+  /* Di bawah ~1000px dua kelompok tidak muat sebaris: ditumpuk, garis
+     pemisahnya pindah ke atas. Di HP empat logo utama jadi 2×2. */
+  @media (max-width:1000px){
+    .sponsor-baris{flex-direction:column; align-items:center;}
+    .sponsor-grup + .sponsor-grup{padding:22px 0 0; border-left:0; border-top:1px solid rgba(255,255,255,.12); align-self:stretch;}
+    /* Logo tunggal: label di kiri, dua baris setinggi logo, alih-alih satu
+       baris penuh sendiri di atasnya. */
+    .sponsor-grup:last-child{flex-direction:row; justify-content:center; gap:16px;}
+    .sponsor-grup:last-child .sponsor-label{max-width:6.5em; line-height:1.15;}
+  }
+  /* HP: dua baris — PRIMA, J&T, KHARMA / GROW | Teamwear Apparel EMJE
+     (pilihan pemilik). GROW dan EMJE ada di kelompok berbeda, jadi pembungkus
+     kelompok dibuka (display:contents) dan semua jadi anak satu baris lentur
+     yang diurutkan ulang. ::before = pemutus baris, ::after = garis pemisah.
+     Urutan di markup tetap milik desktop (tipis–tebal–tebal–tipis). */
+  @media (max-width:700px){
+    /* Jarak polaroid → "Main Partners" = jarak logo terbawah → ujung pita
+       (±28px, pilihan pemilik). overflow-y dibiarkan terlihat supaya bayangan
+       polaroid tidak terpotong garis keras oleh padding yang lebih pendek. */
+    .galeri{padding-bottom:16px; overflow:visible; overflow-x:clip;}
+    /* row-gap 0: baris pemutus (::before) sendiri yang jadi jarak antarbaris —
+       dengan row-gap, baris kosong itu menggandakan jaraknya. Jarak kolom
+       menyusut di layar sempit supaya tiga logo tetap sebaris di 320px. */
+    /* Ukuran ikut lebar layar: baris atas (rasio PRIMA+J&T+KHARMA = 9,07×
+       tinggi) ditambah dua jarak 5vw mengisi lebar isi (100vw - 64px), jadi
+       tinggi = (90vw - 64px) / 9,07 ≈ 9,9vw - 7px. Dibatasi 36px di HP besar.
+       Lalu semuanya ×0,9 (pilihan pemilik): ada sedikit napas di kiri-kanan. */
+    .sponsor{--t:calc(min(36px, calc(9.9vw - 7px)) * .9);}
+    .sponsor-baris{flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 calc(min(24px,5vw) * .9);}
+    .sponsor-grup,.sponsor-logo{display:contents;}
+    .sponsor-grup:first-child .sponsor-label{order:0; flex-basis:100%; text-align:center; margin-bottom:14px;}
+    .sponsor-logo a:nth-child(1){order:1;}   /* PRIMA */
+    .sponsor-logo a:nth-child(2){order:2;}   /* J&T */
+    .sponsor-logo a:nth-child(4){order:3;}   /* KHARMA */
+    .sponsor-baris::before{content:''; order:4; flex-basis:100%; height:18px;}
+    .sponsor-logo a:nth-child(3){order:5;}   /* GROW */
+    .sponsor-baris::after{content:''; order:6; width:1px; align-self:stretch; background:rgba(255,255,255,.15);}
+    .sponsor-grup:last-child .sponsor-label{order:7; margin-right:-8px; max-width:6.5em; line-height:1.15;}
+    .sponsor-grup:last-child a{order:8;}
+  }
+  .about .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .about h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); margin-top:10px;}
+  /* Terjemahan semboyan di bawahnya: baris sendiri, lebih kecil dan redup. */
+  .about .h2-sub{display:block; font-size:.6em; font-weight:600; letter-spacing:0; color:var(--muted); margin-top:4px;}
+  .about-body{margin-top:16px;}
+  .about-body p{font-size:15px; color:var(--muted); margin-bottom:14px;}
+  .about-body strong{color:var(--ink);}
+  .learn{display:inline-flex; align-items:center; gap:7px; color:var(--red-700); font-weight:800; font-size:14px; text-decoration:none; margin-top:4px; border-bottom:1.5px solid var(--red-700); padding-bottom:2px;}
+
+  /* ================= JADWAL BARCELONA =================
+     Seluruh bagian ini lahir dalam keadaan hidden dan hanya dibuka JS
+     ketika benar-benar ada pertandingan yang belum lewat. Kalau datanya
+     gagal diambil, berkasnya basi, atau JS mati — bagian ini tidak pernah
+     muncul. Jadwal yang salah lebih merugikan daripada tidak ada jadwal. */
+  [hidden]{display:none !important;}
+  .jadwal .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .jadwal h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); margin-top:10px;}
+  .jadwal-head{margin-bottom:18px;}
+  /* Laga terdekat mendapat satu kartu penuh; empat sisanya jadi baris tipis.
+     Lima kartu setara memakan tinggi layar tanpa memberi tahu mana yang paling
+     dekat — padahal itu satu-satunya yang perlu diingat orang hari ini.
+
+     Susunan kartu utamanya mengikuti tata letak halaman pertandingan situs
+     klub: kompetisi di atas, dua lambang berhadapan, dan satu pil di tengah.
+     Pada laga yang sudah selesai pil itu berisi skor; karena laga di sini
+     belum dimainkan, yang menempatinya hitung mundur. */
+  /* Satu kartu untuk laga utama + laga berikutnya; pembatasnya garis tipis
+     menjorok selebar garis "Away" di kartu utama (lihat .jb::before). */
+  #jadwal-list{
+    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    overflow:hidden; transition:border-color .3s ease;
+  }
+  .jh{padding:24px 20px 20px; text-align:center;}
+  /* Kurang dari 24 jam lagi (atau sedang berlangsung): garis kartu ikut
+     memerah, bukan cuma pilnya sendiri — supaya "hari ini" terasa dari
+     kejauhan, sebelum mata sempat membaca pilnya. */
+  #jadwal-list:has(.jh.mendesak){border-color:var(--red-700);}
+  /* Nama kompetisi ditulis, bukan hanya dilambangkan: di kartu inilah orang
+     memutuskan apakah laganya layak ditunggu, dan "LaLiga" tidak sama
+     bobotnya dengan "Champions League". */
+  .jh-komp{display:flex; align-items:center; justify-content:center; gap:11px; flex-wrap:wrap;}
+  .jh-komp .lambang-liga{width:36px; height:31px;}
+  .jh-komp .lambang-liga[data-liga="PD"]{width:48px; height:32px;}
+
+  .jh-komp span{font-size:19px; font-weight:800; color:var(--navy-900); letter-spacing:-.01em;}
+  .jh-tanggal{font-size:14.5px; color:var(--muted); margin-top:9px;}
+
+  /* Lambang kompetisi punya isi yang berbeda-beda: milik LaLiga memuat tanda
+     DAN tulisan "LALIGA" di bawahnya dalam satu berkas 200x200, sehingga
+     diskalakan ke tinggi baris tandanya tinggal remah. Jendela ini memotong
+     tulisannya. Ditandai per kompetisi, bukan diterapkan ke semua: lambang
+     Liga Champions dan Copa del Rey tidak bertulisan dan akan kehilangan
+     separuh badannya kalau ikut dipangkas. */
+  /* NAMA KELASNYA JANGAN "liga": halaman ini sudah memakai .liga untuk
+     section Turnamen, lengkap dengan padding 40px — span lambang akan
+     mewarisinya dan tumbuh jadi 80px. */
+  .lambang-liga{display:block; overflow:hidden; flex:none;}
+  .lambang-liga img{display:block; width:100%; height:100%; object-fit:contain;}
+  /* Potongan tulisan LaLiga memakai object-fit, BUKAN gambar berposisi
+     absolut yang digeser. Cara lama — position:absolute + width:150% +
+     height:auto — tampil benar di Chrome, tetapi WebKit menghitung tinggi
+     gambar semacam itu jadi nol, sehingga di peramban ponsel lambangnya
+     HILANG sama sekali. Di sini gambarnya elemen biasa: kotaknya dibuat 3:2
+     dan cover-dari-atas menampilkan dua pertiga bagian atas berkas persegi
+     itu — persis tandanya, tanpa tulisan di bawahnya. Tidak ada penempatan
+     absolut dan tidak ada persen yang perlu diselesaikan peramban. */
+  .lambang-liga[data-liga="PD"] img{object-fit:cover; object-position:center top;}
+  .jh-laga{
+    display:grid; grid-template-columns:1fr auto 1fr; gap:14px;
+    align-items:start; margin:22px auto 0; max-width:620px;
+  }
+  .jh-sisi{display:flex; flex-direction:column; align-items:center; gap:12px; min-width:0;}
+  /* Lingkaran latar di belakang lambang: lambang klub datang dengan bentuk
+     dan warna latar yang berbeda-beda, dan lingkaran ini menyamakan bobotnya
+     supaya kedua sisi terlihat seimbang. */
+  .jh-lambang{
+    display:grid; place-items:center; width:96px; height:96px; border-radius:50%;
+    background:var(--bg); flex:none;
+  }
+  .jh-lambang img{width:60px; height:60px; object-fit:contain;}
+  .jh-sisi b{
+    font-size:14.5px; font-weight:800; color:var(--ink); line-height:1.25;
+    max-width:100%; overflow-wrap:break-word;
+  }
+  .jh-tengah{display:flex; flex-direction:column; align-items:center; gap:9px; padding-top:26px;}
+  .jh-mundur{
+    background:var(--navy-900); color:#fff; border-radius:99px;
+    padding:10px 17px; font-size:13px; font-weight:800; white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+    transition:opacity .15s ease, background .3s ease;
+  }
+  /* <24 jam lagi: pil berubah merah. Sedang berlangsung: merah paling terang
+     di file ini (var(--red), bukan --red-700) — satu-satunya keadaan yang
+     memang layak paling menonjol dari semua warna di kartu ini. */
+  .jh-mundur.mendesak{background:var(--red-700);}
+  .jh-mundur.langsung{background:var(--red);}
+  @media (prefers-reduced-motion:reduce){ .jh-mundur{transition:background .3s ease;} }
+  .jh-jam{
+    font-family:var(--font-angka); font-variant-numeric:tabular-nums;
+    font-size:13px; font-weight:700; color:var(--red-700); white-space:nowrap;
+  }
+  .jh-tempat{
+    display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;
+    margin-top:2px;
+    font-size:12.5px; font-weight:800; color:var(--navy-900);
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+  .jh-tempat svg{width:19px; height:19px; flex:none; color:var(--red);}
+  .jh-bawah{
+    display:flex; align-items:center; justify-content:center; gap:11px;
+    margin-top:20px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:14px; font-weight:800; color:var(--navy-900);
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+  .jh-bawah svg{width:24px; height:24px; flex:none; color:var(--red);}
+  /* Garis tegak memisah AWAY dari stadion. Nama panjang dipotong "…",
+     bukan turun baris, supaya baris ini tetap satu garis rapi. */
+  .jh-bawah .venue{
+    min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    margin-left:5px; padding-left:16px; border-left:1px solid var(--line);
+    font-size:15px; font-weight:500; color:var(--ink); letter-spacing:0; text-transform:none;
+  }
+
+  /* Baris sisa: sengaja tanpa nama kompetisi tertulis — lambangnya sudah
+     membawa nama itu, dan ruang yang dihemat dipakai kedua tim beserta
+     lambangnya. Garis tegak memisahkan tiga kelompok yang dibaca berbeda:
+     kapan, di mana, siapa.
+
+     UKURANNYA PROPORSIONAL, BUKAN PIKSEL TETAP. Tiap unsur diukur dari
+     rancangan acuan sebagai persen lebar kartu, lalu ditulis dalam cqw
+     (1cqw = 1% lebar kartu). Piksel tetap tidak bisa benar di sini: angka
+     yang pas di 390px membuat setiap inisial tim terpotong di 360px —
+     lebar yang dipakai banyak ponsel Android — dan menyisakan rongga di
+     430px. Dengan cqw, komposisinya sama persis di setiap lebar layar,
+     yang memang inti dari rancangan acuannya.
+
+     clamp() memberi batas bawah supaya masih terbaca di layar sangat
+     sempit, dan batas atas supaya tidak menggelembung di kartu desktop
+     selebar 1000px.
+
+     NILAI PX DI DEPAN TIAP cqw ADALAH CADANGAN untuk peramban tanpa
+     container query, dan harus tetap utuh SEBAGAI SATU SET: semuanya
+     disetel ke angka yang dihasilkan cqw pada kartu 256px (layar 320px),
+     lebar tersempit yang masih dilayani. Pernah kejadian cadangan ini tertinggal dari tata letak
+     lama, dan hasilnya setiap inisial tim terpotong di peramban tanpa
+     container query — tidak terlihat sama sekali dari pengujian biasa.
+     Kalau salah satu angka cqw diubah, ubah juga px di depannya. */
+  /* Daftar laga berikutnya: bidang abu sangat muda di bawah garis penuh,
+     supaya kartu terbaca dua bagian — laga utama (beserta Away/Home-nya) di
+     atas, daftar di bawah. Antarbaris tetap garis tipis menjorok. */
+  .jadwal-baris{display:grid; gap:0; container-type:inline-size; background:#F8F9FC; border-top:1px solid var(--line);}
+  /* Kolom SAMA untuk semua baris (subgrid), supaya lambang, tanggal, garis
+     pemisah, tim, dan jam lurus dari atas ke bawah. Dulu tiap baris grid
+     sendiri yang ditengahkan masing-masing: lambang LaLiga 3:2 vs UCL persegi
+     dan "MINGGU" vs "RABU" menggeser seluruh isi baris — terlihat tak simetris.
+     Dua kolom 1fr di tepi menjaga isinya tetap di tengah dengan sela tetap. */
+  @supports (grid-template-columns:subgrid){
+    .jadwal-baris{grid-template-columns:1fr repeat(5,auto) 1fr; column-gap:0;}
+    .jadwal-baris .jb{grid-column:1/-1; grid-template-columns:subgrid;}
+    .jadwal-baris .jb > :first-child{grid-column:2;}
+    /* Singkatan tiga huruf tak pernah perlu dipotong. Tanpa ini pembulatan
+       subpiksel lebar kolom bersama (0,3px kurang) memotong "MAL" jadi "M…".
+       Nama panjang tanpa singkatan (TheSportsDB) tetap boleh menyusut. */
+    .jadwal-baris .jb-duel b.tla{flex-shrink:0;}
+  }
+  /* Sela tumbuh LEBIH CEPAT dari lebar kartu (5cqw dikurangi 5,5px), bukan
+     lurus mengikutinya. Sisa lebar baris tidak sebanding dengan layar: pada
+     390px baris tersempit menyisakan hampir 12px, tapi pada 320px cuma 1px.
+     Sela yang lurus proporsional akan menghabiskan sisa itu di 320px dan
+     memotong inisial tim, sementara di 390px justru meninggalkan rongga di
+     kiri lambang liga dan kanan jam. */
+  .jb{
+    display:grid; grid-template-columns:repeat(5,auto); justify-content:center;
+    align-items:center;
+    gap:7px; gap:clamp(4px,calc(4.4cqw - 4.2px),24px);
+    position:relative;
+    /* Atas-bawah dirampingkan (dulu 14-22px) — empat pil ini sebelumnya
+       memakan tinggi lebih dari yang dibutuhkan isinya. */
+    padding:11px 5px; padding:clamp(10px,3cqw,16px) clamp(5px,2.1cqw,20px);
+  }
+  /* Pembatas antarbaris (dan antara kartu utama dengan baris pertama):
+     absolut, jadi tidak mengurangi lebar baris yang di 320px hanya sisa 1px. */
+  .jb + .jb::before{content:''; position:absolute; top:0; left:20px; right:20px; height:1px; background:var(--line);}
+  /* Lebih besar dari proporsi acuannya (3,9% jadi 6% lebar kartu): tanda
+     LaLiga itu dua goresan tipis, dan pada 12px di layar ponsel ia menghilang
+     jadi noda merah. Ruangnya ada — baris tersempit menyisakan 18px di 390px
+     dan 6px di 320px, dan pembesaran ini masih di dalam keduanya. */
+  .jb-liga{
+    width:16px; width:clamp(16px,6.2cqw,33px);
+    height:16px; height:clamp(16px,6.2cqw,33px);
+    justify-self:center;
+  }
+  /* Kotak LaLiga lebih lebar dan 3:2 karena hanya bagian atas berkasnya yang
+     tampil. Tandanya mengisi 65% lebar berkas, jadi kotak 9,1% lebar kartu
+     membuat tandanya jatuh di 5,9% — sama besar dengan lambang tim. */
+  /* Diperkecil dari 9,1cqw: tandanya solid dan tebal, jadi bobot visualnya
+     jauh melebihi kotaknya sendiri dibanding blok jam+babak di kanan yang
+     tipis dan kecil — kotak yang sama lebar pun terasa timpang. */
+  .jb-liga[data-liga="PD"]{
+    width:16px; width:clamp(16px,6.4cqw,36px);
+    height:10px; height:clamp(10px,4.18cqw,24px);
+  }
+  .jb-liga-teks{font-size:10.5px; font-weight:800; color:var(--muted); white-space:nowrap;}
+  .jb-tgl{
+    font-size:6.5px; font-size:clamp(6.5px,2.45cqw,11.5px);
+    font-weight:800; color:var(--navy-900); line-height:1.3;
+    text-transform:uppercase; letter-spacing:.02em; white-space:nowrap;
+  }
+  .jb-tgl span{display:block; font-variant-numeric:tabular-nums;}
+  .jb-pisah{padding-left:7px; padding-left:clamp(4px,calc(4.4cqw - 4.2px),24px); border-left:1px solid var(--line);}
+  .jb-arah{display:grid; place-items:center;}
+  .jb-arah svg{
+    width:15px; width:clamp(15px,5.9cqw,33px);
+    height:15px; height:clamp(15px,5.9cqw,33px);
+    color:var(--red);
+  }
+  .jb-duel{
+    display:flex; align-items:center; justify-content:center;
+    gap:3px; gap:clamp(2.5px,1.2cqw,11px); min-width:0;
+  }
+  .jb-duel img{
+    width:15px; width:clamp(15px,5.9cqw,33px);
+    height:15px; height:clamp(15px,5.9cqw,33px);
+    object-fit:contain; flex:none;
+  }
+  /* Terpotong elipsis, bukan mendorong baris sampai meluber: berkas jadwal
+     lama belum punya tla, jadi nama penuh bisa muncul di layar sempit. */
+  .jb-duel b{
+    font-size:8.5px; font-size:clamp(8.5px,3.3cqw,15px);
+    font-weight:800; color:var(--ink); white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; min-width:0;
+  }
+  .jb-duel .vs{font-size:6.5px; font-size:clamp(6.5px,2.5cqw,11.5px); font-weight:800; color:var(--red-700); flex:none;}
+  .jb-kanan{text-align:right; line-height:1.3;}
+  .jb-kanan b{
+    display:block; font-family:var(--font-angka); font-variant-numeric:tabular-nums;
+    font-size:8.2px; font-size:clamp(8.5px,3.2cqw,15px);
+    font-weight:700; color:var(--red-700); white-space:nowrap;
+  }
+  .jb-kanan span{
+    display:block; margin-left:auto; line-height:1.2;
+    max-width:40px; max-width:clamp(37px,15.5cqw,95px);
+    font-size:6.5px; font-size:clamp(6.5px,2.2cqw,10px);
+    font-weight:800; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.02em;
+  }
+  @media (max-width:560px){
+    .jh{padding:20px 14px 16px;}
+    .jb + .jb::before{left:14px; right:14px;}
+    .jh-komp{gap:9px;}
+    .jh-komp .lambang-liga{width:32px; height:27px;}
+    .jh-komp .lambang-liga[data-liga="PD"]{width:42px; height:28px;}
+
+    .jh-komp span{font-size:17px;}
+    .jh-tanggal{font-size:13.5px; margin-top:7px;}
+    .jh-laga{gap:8px; margin-top:18px;}
+    .jh-lambang{width:74px; height:74px;}
+    .jh-lambang img{width:46px; height:46px;}
+    .jh-sisi{gap:10px;}
+    .jh-sisi b{font-size:12.5px;}
+    .jh-tengah{padding-top:16px; gap:7px;}
+    .jh-mundur{font-size:11.5px; padding:8px 13px;}
+    .jh-tempat{gap:5px; font-size:11.5px;}
+    .jh-tempat svg{width:17px; height:17px;}
+    .jh-bawah{margin-top:16px; padding-top:13px; gap:9px; font-size:13px;}
+    .jh-bawah svg{width:21px; height:21px;}
+    .jh-bawah .venue{font-size:13.5px; padding-left:12px; margin-left:3px;}
+  }
+  .jadwal-nb{font-size:12px; color:var(--muted); margin-top:14px;}
+
+  /* Klasemen sengaja terlipat: 20 baris tabel akan menenggelamkan lima
+     kartu jadwal di atasnya, padahal jadwal yang lebih sering dicari.
+     Memakai <details> bawaan browser — sama seperti FAQ, tanpa JS. */
+  /* Dua klasemen berdampingan di layar lebar, bertumpuk di HP. align-items
+     start: tanpa itu, tabel yang masih terlipat ikut memanjang setinggi
+     tabel tetangganya yang dibuka. */
+  .kl-duo{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; margin-top:22px;}
+  @media (max-width:900px){ .kl-duo{grid-template-columns:1fr; gap:10px;} }
+  .kl-tab{display:none;}
+  .kl-pil{
+    flex:1 1 0; min-width:0; display:flex; align-items:center; gap:9px; text-align:left;
+    padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--paper);
+    color:var(--navy-900); font:inherit; font-weight:800; font-size:13.5px; line-height:1.25; cursor:pointer;
+  }
+  .kl-pil[hidden]{display:none;}
+  .kl-pil .kl-liga{width:28px; height:19px;}
+  .kl-pil::after{content:'+'; margin-left:auto; font-size:19px; font-weight:400; color:var(--muted); flex:none; transition:transform .2s ease;}
+  .kl-pil.aktif{border-color:var(--navy-900); box-shadow:inset 0 0 0 1px var(--navy-900);}
+  .kl-pil.aktif::after{transform:rotate(45deg);}
+  @media (max-width:900px){
+    .kl-tab{display:flex; gap:10px; margin-top:22px;}
+    .kl-tab + .kl-duo{margin-top:10px;}
+    .kl-duo .kl summary{display:none;}
+    .kl-duo .kl:not([open]){display:none;}
+  }
+  /* Kata "Champions" tak bisa dipenggal: chip butuh ±148px, dan di bawah
+     ±384px dua chip berdampingan tak sampai segitu — tanda + keluar kotak.
+     Di layar sesempit itu chip ditumpuk, masing-masing selebar penuh. */
+  @media (max-width:384px){ .kl-tab{flex-direction:column;} .kl-pil{flex:none;} }
+  .kl{min-width:0; border:1px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden;}
+  .kl summary{
+    cursor:pointer; list-style:none; display:flex; align-items:center;
+    justify-content:space-between; gap:16px; padding:15px 18px;
+    font-weight:800; color:var(--navy-900); font-size:14px;
+  }
+  .kl summary::-webkit-details-marker{display:none;}
+  .kl-judul{display:flex; align-items:center; gap:10px; min-width:0;}
+  /* 3:2, sama seperti kotak lambang liga di kartu jadwal: berkas LaLiga
+     memuat tulisan "LALIGA" di bawah tandanya, dan aturan cover-dari-atas
+     di .lambang-liga[data-liga="PD"] cuma menampilkan tandanya. */
+  .kl-liga{width:33px; height:22px;}
+  .kl summary::after{content:'+'; font-size:19px; font-weight:400; color:var(--muted); flex:none; transition:transform .2s ease;}
+  .kl[open] summary::after{transform:rotate(45deg);}
+  .kl-tabel{width:100%; border-collapse:collapse; font-size:13.5px;}
+  .kl-tabel th{
+    text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); font-weight:800; padding:10px 8px; border-top:1px solid var(--line);
+  }
+  .kl-tabel td{padding:9px 8px; border-top:1px solid var(--line); color:var(--ink);}
+  .kl-tabel th:first-child,.kl-tabel td:first-child{padding-left:18px;}
+  .kl-tabel th:last-child,.kl-tabel td:last-child{padding-right:18px;}
+  /* Semua baris memakai border kiri 3px — yang di luar zona transparan —
+     supaya angka peringkatnya tidak bergeser 3px antara baris bertanda dan
+     tidak. Border, bukan box-shadow: dengan border-collapse:collapse,
+     bayangan pada sel tidak dijamin tergambar. */
+  .kl-pos{
+    font-family:var(--font-angka); font-variant-numeric:tabular-nums; color:var(--muted);
+    width:1px; white-space:nowrap; border-left:3px solid transparent;
+  }
+  .kl-ucl{border-left-color:var(--ucl);}
+  .kl-uel{border-left-color:var(--uel);}
+  .kl-degradasi{border-left-color:var(--degradasi);}
+  .kl-ket{
+    display:flex; flex-wrap:wrap; gap:6px 16px; padding:12px 18px;
+    border-top:1px solid var(--line); font-size:11.5px; color:var(--muted);
+  }
+  .kl-ket span{display:inline-flex; align-items:center; gap:7px;}
+  .kl-ket b{width:3px; height:12px; border-radius:2px; flex:none;}
+  .kl-ket .z-ucl{background:var(--ucl);}
+  .kl-ket .z-uel{background:var(--uel);}
+  .kl-ket .z-degradasi{background:var(--degradasi);}
+  .kl-nm{display:flex; align-items:center; gap:9px; font-weight:600;}
+  .kl-nm img{width:20px; height:20px; object-fit:contain; flex:none;}
+  /* Kolom angka dipatok lebarnya, bukan menciut ke isinya: kalau menciut,
+     G/M/S/K berdempetan di tepi kanan sementara ruang kosong menumpuk di
+     sebelah nama tim. Lebar tetap juga menjaga angka satu & dua digit tetap
+     sejajar antar baris. */
+  /* Ditulis `.kl-tabel .kl-ang`, bukan `.kl-ang` saja: aturan `.kl-tabel th`
+     di atas lebih spesifik, dan kalau kelas ini berdiri sendiri header-nya
+     tetap rata kiri berpadding sementara angkanya rata tengah — huruf dan
+     angkanya jadi meleset beberapa piksel. */
+  .kl-tabel .kl-ang{
+    font-family:var(--font-angka); font-variant-numeric:tabular-nums;
+    text-align:center; width:38px; padding-left:0; padding-right:0; white-space:nowrap;
+  }
+  .kl-tabel th.kl-ang{font-family:inherit;}
+  .kl-tabel .kl-poin{font-weight:800; color:var(--navy-900); width:56px;}
+  .kl-tabel th:last-child,.kl-tabel td:last-child{text-align:right;}
+  /* Baris Barcelona ditandai supaya tidak perlu dicari satu per satu. */
+  .kl-kami{background:rgba(247,195,49,.16);}
+  .kl-kami .kl-nm{font-weight:800; color:var(--navy-900);}
+  @media (max-width:560px){
+    .kl-sempit{display:none;}   /* selisih gol saja yang dilepas; G/M/S/K muat kalau kolom angkanya dirapatkan */
+    .kl-tabel{font-size:12.5px;}
+    .kl-tabel .kl-ang{width:29px;}
+    .kl-tabel .kl-poin{width:46px;}
+    .kl-tabel th:first-child,.kl-tabel td:first-child{padding-left:14px;}
+    .kl-tabel th:last-child,.kl-tabel td:last-child{padding-right:14px;}
+    .kl-nm{gap:6px;}
+    .kl-nm img{width:17px; height:17px;}
+  }
+
+  /* ================= KEGIATAN ================= */
+  .upcoming .head{margin-bottom:16px;}
+  .upcoming h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900);}
+  .upcoming .head p{color:var(--muted); font-size:15px; margin-top:8px; max-width:46ch;}
+  .keg-foot{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .keg-nav{display:flex; gap:10px; flex:none;}
+  .keg-nav button{
+    width:40px; height:40px; border-radius:50%; flex:none; padding:0; font:inherit;
+    border:1.5px solid var(--line); background:var(--paper); color:var(--ink);
+    display:grid; place-items:center; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .keg-nav button:hover{background:var(--off); border-color:var(--muted);}
+  .keg-nav button:disabled{opacity:.35; cursor:default;}
+
+  /* Scroller SELEBAR LAYAR, bukan terkurung di .container — saat digeser
+     foto bisa sampai ke tepi paling kiri. Yang menahan kartu pertama tetap
+     sejajar dengan judul adalah paddingnya, dan scroll-padding menyamakan
+     titik henti snap dengan padding itu (tanpa ini, posisi diam paling
+     kiri bukan 0 dan tombol kiri tidak pernah mati). */
+  .keg-scroll{
+    display:flex; gap:22px; overflow-x:auto;
+    padding:6px var(--tepi) 8px;
+    scroll-padding-inline:var(--tepi);
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .keg-scroll::-webkit-scrollbar{display:none;}
+  /* Isyarat "masih ada lagi": kartu yang BELUM utuh masuk layar di sisi
+     kanan ditampilkan samar — kartunya sendiri, bukan selubung kabut di
+     tepi layar yang ikut mengotori kartu yang sudah terlihat penuh. Sisi
+     kiri sengaja tidak diperlakukan begitu: di sana foto memang diminta
+     menembus tepi layar. */
+  .keg-card{flex:0 0 auto; width:290px; scroll-snap-align:start; padding-bottom:24px; transition:opacity .3s ease;}
+  .keg-card.samar{opacity:.3;}
+  @media (prefers-reduced-motion:reduce){ .keg-card{transition:none;} }
+  .keg-foto{aspect-ratio:4/5; border-radius:20px; position:relative; overflow:hidden; background:var(--navy-900) center/cover no-repeat;}
+  .keg-foto .arrow-circ{position:absolute; top:16px; left:16px; z-index:2;}
+  .keg-foto.k1{background-image:url(foto/keg1-funfutsal.jpg);}
+  .keg-foto.k2{background-image:url(foto/keg2-minisoccer.jpg);}
+  .keg-foto.k3{background-image:url(foto/keg3-nobar.jpg);}
+  .keg-foto.k4{background-image:url(foto/keg4-football.jpg);}
+  .keg-foto.k5{background-image:url(foto/keg5-kopdar.jpg);}
+  /* Padding bawah kartu bukan hiasan: scroller memotong di tepi paddingnya,
+     jadi ruang ini yang melindungi bayangan pil (jangkauan ~38px) dari
+     terpotong garis lurus. 24 + 8 dari scroller = 32px. */
+  .keg-pill{
+    position:relative; z-index:2; margin:-26px 14px 0; background:var(--paper);
+    border-radius:14px; padding:13px 16px; box-shadow:0 12px 26px rgba(7,23,68,.14);
+  }
+  .keg-pill .nm{font-size:16px; color:var(--navy-900);}
+  .keg-pill .meta{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.5;}
+  .view-all{display:inline-flex; align-items:center; gap:8px;}
+  @media (max-width:760px){
+    .keg-card{width:220px;}
+    .keg-scroll{gap:14px;}
+  }
+
+  /* ================= IB BALI STORE — enam kotak 4:5 rapat seperti feed
+     Instagram: sudut siku dan jarak 3px. Tujuan kliknya memang Instagram,
+     jadi susunan serupa membuat perpindahannya terasa menyambung. ====== */
+  .store-grid{display:grid; grid-template-columns:.9fr 1.5fr; gap:40px; align-items:center;}
+  .store h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); line-height:1.2;}
+  .store .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+  .store p{color:var(--muted); font-size:15px; margin-top:12px; max-width:44ch;}
+  .store p + p{margin-top:14px;}
+  /* Tetap 3 kolom sampai layar tersempit — begitu jadi 2 atau 1 kolom,
+     kesan "feed" hilang dan berubah jadi daftar produk biasa. */
+  .store-feed{display:grid; grid-template-columns:repeat(3,1fr); gap:3px;}
+  .store-foto{aspect-ratio:4/5; position:relative; overflow:hidden; background:var(--navy-900) center/cover no-repeat;}
+  .store-foto.s1{background-image:url(foto/store1.jpg);}
+  .store-foto.s2{background-image:url(foto/store2.jpg);}
+  .store-foto.s3{background-image:url(foto/store3.jpg);}
+  .store-foto.s4{background-image:url(foto/store4.jpg);}
+  .store-foto.s5{background-image:url(foto/store5.jpg);}
+  .store-foto.s6{background-image:url(foto/store6.jpg);}
+  /* .btn itu inline-flex, dan margin auto tidak memusatkan elemen inline —
+     makanya dipaksa flex + fit-content. */
+  .store-aksi{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;}
+  @media (max-width:820px){ .store-grid{grid-template-columns:1fr;} }
+
+  /* ================= APLIKASI ANGGOTA ================= */
+  .tawaran-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:center;}
+  .tawaran .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  /* Pemenggalan baris judul diatur <br> di HTML, jadi max-width cuma perlu
+     cukup lebar agar baris pertama tidak ikut pecah. */
+  .tawaran h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); margin-top:10px; max-width:24ch; text-wrap:initial;}
+  .tawaran-list{display:flex; flex-direction:column;}
+  .tw-item{display:grid; grid-template-columns:auto 1fr; gap:18px; padding:13px 0; border-bottom:1px solid var(--line);}
+  .tw-item:first-child{padding-top:0;}
+  .tw-item:last-child{border-bottom:none; padding-bottom:0;}
+  .tw-no{font-family:var(--font-angka); font-size:14px; font-weight:600; color:var(--red-700); font-variant-numeric:tabular-nums; padding-top:3px;}
+  .tw-nm{font-size:16.5px; color:var(--navy-900);}
+  .tw-meta{font-size:14px; color:var(--muted); margin-top:5px; line-height:1.6;}
+  @media (max-width:820px){ .tawaran-grid{grid-template-columns:1fr; gap:26px;} }
+
+  /* ================= LIGA ================= */
+  .liga-panel{
+    border-radius:20px; overflow:hidden; position:relative; min-height:300px;
+    background:linear-gradient(150deg,var(--navy-900) 0%,var(--navy) 100%);
+    display:flex; align-items:center; padding:52px;
+  }
+  .liga-panel::after{content:''; position:absolute; right:-70px; top:50%; transform:translateY(-50%); width:320px; height:320px; border-radius:50%; border:2px solid rgba(255,255,255,.1);}
+  .liga-inner{position:relative; z-index:2; max-width:520px;}
+  .liga .eyebrow{color:var(--yellow); font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;}
+  .liga h2{color:#fff; font-size:clamp(24px,3.4vw,32px); margin-top:10px;}
+  .liga p{color:rgba(255,255,255,.78); font-size:15px; margin-top:12px; line-height:1.6;}
+  .liga-cta{margin-top:24px;}
+  @media (max-width:640px){ .liga-panel{padding:34px 24px;} }
+  /* ================= AGENDA TERDEKAT =================
+     Memakai panel navy bekas IFL: satu blok gelap di tengah halaman tetap
+     jadi jeda ritme. Isinya lebih lebar daripada teks IFL dulu. */
+  .agenda-inner{max-width:none; width:100%;}
+  .agenda-list{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+  .agenda-item{display:flex; align-items:center; gap:16px; padding:14px 16px; border-radius:14px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);}
+  .agenda-tgl{flex:none; width:52px; text-align:center; color:#fff; line-height:1.05;}
+  .agenda-tgl b{display:block; font-size:24px; font-family:var(--font-angka);}
+  .agenda-tgl span{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--yellow);}
+  .agenda-isi{flex:1; min-width:0;}
+  .agenda-judul{color:#fff; font-weight:700; font-size:15.5px; line-height:1.3;}
+  .liga .agenda-meta{margin-top:3px; font-size:13px; line-height:1.5; color:rgba(255,255,255,.72);}
+  .agenda-slot{flex:none; font-size:12px; font-weight:700; padding:5px 10px; border-radius:99px;
+    background:var(--yellow); color:var(--navy-900); white-space:nowrap;}
+  .agenda-slot.penuh{background:rgba(255,255,255,.14); color:#fff;}
+  .liga .agenda-kosong{margin-top:0;}
+  .liga .agenda-nb{font-size:12.5px; margin-top:14px; color:rgba(255,255,255,.7);}
+  .agenda-nb a,.agenda-kosong a{color:var(--yellow); text-decoration:underline; text-underline-offset:2px;}
+  @media (max-width:640px){
+    .agenda-item{flex-wrap:wrap; gap:4px 12px; padding:12px 14px;}
+    .agenda-tgl{width:44px;}
+    .agenda-isi{flex-basis:calc(100% - 56px);}
+    .agenda-slot{margin-left:56px;}
+  }
+
+  /* ================= TESTIMONI ================= */
+  .kata{text-align:center;}
+  .kata-mark{font-size:clamp(56px,6vw,70px); font-weight:900; color:var(--red); line-height:.4; display:block; margin-bottom:18px;}
+  /* 17px tebal-sedang di HP, bukan 19px tebal: kutipan sepuluh baris dengan
+     huruf tebal terbaca sebagai tembok, bukan kalimat. */
+  .kata-quote{font-size:clamp(17px,2.4vw,24px); font-weight:600; color:var(--navy-900); line-height:1.4; max-width:760px; margin:0 auto;}
+  .kata-who{margin-top:24px; font-size:13.5px; color:var(--muted); font-weight:600;}
+  .kata-who b{color:var(--ink);}
+
+  /* ================= FAQ — accordion <details>/<summary> bawaan browser,
+     tanpa JS. Ditaruh tepat sebelum Ajakan: menjawab keraguan terakhir
+     persis sebelum orang diminta memutuskan gabung. ================= */
+  .faq .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .faq h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); margin-top:10px;}
+  .faq-head{margin-bottom:18px;}
+  .faq-list{max-width:820px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:none;}
+  .faq-item summary{
+    cursor:pointer; list-style:none; display:flex; align-items:center;
+    justify-content:space-between; gap:16px; padding:13px 2px;
+    font-weight:700; color:var(--navy-900); font-size:14.5px; line-height:1.4;
+    /* Tanpa ini peramban HP menyorot seluruh baris dengan blok biru muda
+       setiap kali diketuk. Fokus papan ketik tetap ditandai :focus-visible. */
+    -webkit-tap-highlight-color:transparent;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:'+'; font-size:20px; font-weight:400; color:var(--muted);
+    flex:none; transition:transform .2s ease;
+  }
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{margin:-2px 0 14px; padding-right:34px; color:var(--muted); font-size:14px; line-height:1.6;}
+  /* Di layar lebar judul FAQ pindah ke kiri: daftar tidak lagi menunggu di
+     bawah judul, jadi tinggi section tinggal tinggi daftarnya. */
+  @media (min-width:900px){
+    .faq .container{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:48px; align-items:start;}
+    .faq-head{margin-bottom:0;}
+  }
+  @media (prefers-reduced-motion:reduce){ .faq-item summary::after{transition:none;} }
+
+  /* ================= AJAKAN ================= */
+  .ajak-photo{
+    height:420px; border-radius:20px; position:relative; overflow:hidden;
+    background:var(--navy-900) url(foto/cta.jpg) center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  .ajak-inner{position:relative; z-index:2; padding:0 24px;}
+  .ajak-inner h2{color:#fff; font-size:clamp(24px,4vw,40px);}   /* HP 24px = judul section lain; desktop tetap menonjol */
+  .ajak-inner p{color:rgba(255,255,255,.85); font-size:15px; max-width:46ch; margin:14px auto 0;}
+  .ajak-inner .btn{margin-top:24px;}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--latar); padding:56px 0 32px;}
+  .foot-cols{display:grid; grid-template-columns:1.3fr 1fr 1fr 1.3fr; gap:32px; padding-bottom:36px;}
+  .foot-brand{display:flex; align-items:center; gap:9px; color:#fff; font-weight:900; font-size:16px; margin-bottom:12px;}
+  .foot-logo{width:26px; height:26px; border-radius:50%; flex:none; display:block;}
+  .foot-lede{color:rgba(255,255,255,.55); font-size:13px; line-height:1.6; max-width:30ch;}
+  .foot-social{display:flex; gap:10px; margin-top:18px;}
+  .foot-social a{width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center;}
+  .foot-h{color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:15px;}
+  .foot-links{display:flex; flex-direction:column; gap:11px;}
+  footer a{color:rgba(255,255,255,.6); text-decoration:none; font-size:13.5px;}
+  footer a:hover{color:#fff;}
+  .foot-legal{display:flex; justify-content:space-between; padding:20px 0; font-size:12px; color:rgba(255,255,255,.4); border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; gap:10px;}
+  /* Kolom ajakan diberi selebar penuh: pada dua kolom ia hanya dapat ~147px
+     sementara tombolnya butuh ~167px, jadi tombol itu menyembul keluar
+     kolomnya. Sekaligus wajar — isinya ajakan, bukan daftar tautan. */
+  @media (max-width:820px){
+    .foot-cols{grid-template-columns:1fr 1fr; row-gap:32px;}
+    .foot-cols > div:last-child{grid-column:1/-1;}
+  }
+
+  /* Irama vertikal antar-section diatur SATU tempat, supaya jarak di atas
+     dan di bawah tiap pemisah selalu sama. */
+  .about,.jadwal,.upcoming,.store,.tawaran,.liga,.kata,.faq,.ajak{padding-top:40px; padding-bottom:40px;}
+</style>
+</head>
+<body>
+
+<div class="selubung" aria-hidden="true"></div>
+<div class="tirai" id="tirai" aria-hidden="true"></div>
+<div class="tarik" id="tarik" aria-hidden="true">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+</div>
+
+<!-- Bar tipis yang menggantikan nav hero setelah tergulung habis. -->
+<div class="minibar" id="minibar">
+  <div class="container row">
+    <div class="brand">
+      <div class="brand-logo ib-logo"></div>
+      <div class="brand-name">Indobarça Bali</div>
+    </div>
+    <div class="nav-aksi">
+      <button type="button" class="bahasa" data-bahasa hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ID</span></button>
+      <a class="btn btn-primary" href="https://indobarcabali.id/app/">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+      Login
+    </a>
+      </div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-photo">
+    <nav class="topnav">
+      <div class="container row">
+        <div class="brand">
+          <div class="brand-logo ib-logo" role="img" aria-label="Lambang Indobarça Bali" data-en-label="Indobarça Bali crest"></div>
+          <div>
+            <div class="brand-name">Indobarça Bali</div>
+            <div class="brand-tag">Official Fans Club</div>
+          </div>
+        </div>
+        <div class="navlinks">
+          <a href="#tentang" data-en="About">Tentang</a>
+          <a href="#kegiatan" data-en="Activities">Kegiatan</a>
+          <a href="/uji-store">Store</a>
+          <a href="#agenda">Agenda</a>
+        </div>
+        <div class="nav-aksi">
+        <button type="button" class="bahasa" data-bahasa hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ID</span></button>
+      <a class="btn btn-primary" href="https://indobarcabali.id/app/">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 19 7a4 4 0 0 1-3 3.87"/></svg>
+          Login
+        </a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>BIENVENIDOS CULÉS!</h1>
+        <p data-en="Hola semeton! Join the official Penya Indobarça Bali chapter — founded in 2012 and recognised by Barça Penyes (FC Barcelona's official supporters' clubs).">Hola semeton! Ayo bergabung bersama komunitas resmi Penya Indobarça chapter Bali — berdiri sejak 2012, dan diakui oleh Barça Penyes (Supporter resmi FC Barcelona).</p>
+        <div class="hero-cta">
+          <a class="btn btn-kuning" href="https://wa.me/6289683532476" data-en="Become a Member">Gabung Jadi Anggota</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="permukaan">
+<!-- ================= GALERI ================= -->
+<section class="galeri" aria-label="Foto kebersamaan Indobarça Bali" data-en-label="Indobarça Bali moments">
+  <div class="galeri-panggung">
+    <div class="galeri-sisi kiri galeri-kiri-foto" role="img" aria-label="Anggota berkumpul di dalam ruangan bersama spanduk komunitas" data-en-label="Members gathered indoors with the community banner"></div>
+    <figure class="galeri-polaroid">
+      <div class="galeri-foto" role="img" aria-label="Anggota Indobarça Bali berfoto bersama membawa bendera klub" data-en-label="Indobarça Bali members posing together with the club flag"></div>
+    </figure>
+    <div class="galeri-sisi kanan galeri-kanan-foto" role="img" aria-label="Tim Indobarça Bali berkumpul di lapangan" data-en-label="The Indobarça Bali team gathered on the pitch"></div>
+  </div>
+</section>
+
+<div class="hero-bawah">
+  <div class="hero-stats">
+    <div class="st"><b>400+</b><span data-en="MEMBERS">ANGGOTA</span></div>
+    <div class="div"></div>
+    <div class="st"><b>5+</b><span>EVENTS</span></div>
+    <div class="div"></div>
+    <div class="st"><b>3</b><span>TOURNAMENT</span></div>
+  </div>
+</div>
+
+<!-- ================= SPONSOR =================
+     Label kelompok berbahasa Inggris di kedua bahasa, seperti di gambar
+     sponsor aslinya. Logonya potongan dari satu gambar (aset/sponsor/). -->
+<section class="sponsor" aria-label="Sponsor Indobarça Bali" data-en-label="Indobarça Bali sponsors">
+  <div class="container sponsor-baris">
+    <div class="sponsor-grup">
+      <!-- Urutan sengaja tipis–tebal–tebal–tipis: sebaris jadi simetris dari
+           tengah, dan di 2×2 HP dua logo tebal (J&T, GROW) bersilang diagonal
+           alih-alih menumpuk di kolom kanan. Logo baru: jaga pola ini. -->
+      <div class="sponsor-label">Main Partners</div>
+      <div class="sponsor-logo">
+        <a href="https://www.instagram.com/primadesign.co/" target="_blank" rel="noopener"><img src="aset/sponsor/prima.png" width="394" height="124" alt="Prima — Architecture, Interior, Lighting" loading="lazy"></a>
+        <a href="https://www.instagram.com/jntcargokuta/" target="_blank" rel="noopener"><img src="aset/sponsor/jnt.png" width="364" height="126" alt="J&amp;T Cargo Kuta Bali" loading="lazy"></a>
+        <a href="https://www.instagram.com/u.growphysio/" target="_blank" rel="noopener"><img src="aset/sponsor/grow.png" width="396" height="119" alt="Grow Physiotherapy" loading="lazy"></a>
+        <a href="https://www.instagram.com/kharma_coffee/" target="_blank" rel="noopener"><img src="aset/sponsor/kharma.png" width="399" height="133" alt="Kharma Coffee Bali" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="sponsor-grup">
+      <div class="sponsor-label">Teamwear Apparel</div>
+      <div class="sponsor-logo">
+        <a href="https://www.instagram.com/balijersey.co/" target="_blank" rel="noopener"><img src="aset/sponsor/emje.png" width="312" height="133" alt="EMJE" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TENTANG ================= -->
+<section class="about muncul" id="tentang">
+  <div class="about-text">
+    <div class="eyebrow" data-en="About Us">Tentang Kami</div>
+    <h2 data-en="Més Que Un Comunitat <span class='h2-sub'>(More Than Just a Community)</span>">Més Que Un Comunitat <span class="h2-sub">(Lebih dari Sekedar Komunitas)</span></h2>
+    <div class="about-body">
+      <p data-en="<strong>Indobarça Bali</strong> is the official FC Barcelona supporters' community based in Bali. We believe being a Culer isn't just about watching matches — it's the togetherness we carry onto the futsal court, to the watch-party screen, and the other fun events we run every season."><strong>Indobarça Bali</strong> adalah komunitas resmi penggemar FC Barcelona yang berbasis di Bali. Kami percaya jadi Culer bukan cuma soal nonton pertandingan — tapi kebersamaan yang terbawa sampai ke lapangan futsal, layar nobar, dan event seru lainnya yang kami jalankan setiap musim.</p>
+      <p data-en="Whatever your background, as long as Blaugrana runs in your blood, this is your home.">Apa pun latar belakangnya, selama Blaugrana mengalir di darah, di sinilah rumahnya.</p>
+    </div>
+    <a class="learn" href="#aplikasi" data-en="See the members' app →">Lihat aplikasi anggotanya →</a>
+  </div>
+</section>
+
+
+<!-- ================= JADWAL BARCELONA =================
+     Lahir hidden; dibuka JS hanya kalau ada pertandingan yang belum lewat. -->
+<section class="jadwal muncul" id="jadwal" hidden>
+  <div class="container">
+    <div class="jadwal-head">
+      <div class="eyebrow" data-en="Upcoming Fixtures">Jadwal Terdekat</div>
+      <h2 data-en="Barça's Next Matches">Pertandingan Barça Berikutnya</h2>
+    </div>
+    <div id="jadwal-list"></div>
+    <!-- HP: dua tombol berdampingan; tabel yang dipilih terbuka selebar layar
+         di bawahnya (dua tabel 20 & 36 baris tak muat berdampingan di 390px). -->
+    <div class="kl-tab">
+      <button type="button" class="kl-pil" data-kl="klasemen" aria-expanded="false" hidden><span class="lambang-liga kl-liga" data-liga="PD"><img src="crest/liga-PD.png" alt="" loading="lazy"></span><span>LaLiga</span></button>
+      <button type="button" class="kl-pil" data-kl="klasemen-ucl" aria-expanded="false" hidden><span class="lambang-liga kl-liga" data-liga="CL"><img src="crest/liga-CL.png" alt="" loading="lazy"></span><span data-en="Champions League">Liga Champions</span></button>
+    </div>
+    <div class="kl-duo">
+    <details class="kl" id="klasemen" hidden>
+      <summary><span class="kl-judul">
+        <span class="lambang-liga kl-liga" data-liga="PD"><img src="crest/liga-PD.png" alt="" loading="lazy"></span>
+        <span><span data-en="LaLiga Standings">Klasemen LaLiga</span> <span class="kl-musim"></span></span>
+      </span></summary>
+      <div style="overflow-x:auto"><table class="kl-tabel">
+        <thead><tr>
+          <th>#</th><th data-en="Team">Tim</th>
+          <th class="kl-ang" data-en="P">G</th>
+          <th class="kl-ang" data-en="W">M</th>
+          <th class="kl-ang" data-en="D">S</th>
+          <th class="kl-ang" data-en="L">K</th>
+          <th class="kl-ang kl-sempit" data-en="GD">SG</th>
+          <th class="kl-ang" data-en="Pts">Poin</th>
+        </tr></thead>
+        <tbody id="klasemen-isi"></tbody>
+      </table></div>
+      <p class="kl-ket">
+        <span data-en="<b class='z-ucl'></b>Champions League"><b class="z-ucl"></b>Liga Champions</span>
+        <span data-en="<b class='z-uel'></b>Europa League"><b class="z-uel"></b>Liga Europa</span>
+        <span data-en="<b class='z-degradasi'></b>Relegation"><b class="z-degradasi"></b>Degradasi</span>
+      </p>
+    </details>
+    <details class="kl" id="klasemen-ucl" hidden>
+      <summary><span class="kl-judul">
+        <span class="lambang-liga kl-liga" data-liga="CL"><img src="crest/liga-CL.png" alt="" loading="lazy"></span>
+        <span><span data-en="Champions League Standings">Klasemen Liga Champions</span> <span class="kl-musim"></span></span>
+      </span></summary>
+      <div style="overflow-x:auto"><table class="kl-tabel">
+        <thead><tr>
+          <th>#</th><th data-en="Team">Tim</th>
+          <th class="kl-ang" data-en="P">G</th>
+          <th class="kl-ang" data-en="W">M</th>
+          <th class="kl-ang" data-en="D">S</th>
+          <th class="kl-ang" data-en="L">K</th>
+          <th class="kl-ang kl-sempit" data-en="GD">SG</th>
+          <th class="kl-ang" data-en="Pts">Poin</th>
+        </tr></thead>
+        <tbody id="klasemen-ucl-isi"></tbody>
+      </table></div>
+      <p class="kl-ket">
+        <span data-en="<b class='z-ucl'></b>Round of 16"><b class="z-ucl"></b>Lolos ke 16 Besar</span>
+        <span data-en="<b class='z-uel'></b>Knockout play-off"><b class="z-uel"></b>Playoff gugur</span>
+        <span data-en="<b class='z-degradasi'></b>Eliminated"><b class="z-degradasi"></b>Tersingkir</span>
+      </p>
+    </details>
+    </div>
+    <p class="jadwal-nb" data-en="Bali time (WITA). Fixtures are subject to change — watch-party announcements are still shared in the WhatsApp group.">Waktu Bali (WITA). Jadwal dapat berubah sewaktu-waktu — pengumuman nobar tetap lewat grup WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ================= KEGIATAN ================= -->
+<section class="upcoming muncul" id="kegiatan">
+  <div class="container">
+    <div class="head">
+      <h2 data-en="Our Regular Activities">Kegiatan Rutin Kami</h2>
+      <p data-en="Five activities that bring this community to life — some happen every week, others wait for the big moments.">Lima kegiatan yang menghidupkan komunitas ini — ada yang rutin tiap pekan, ada yang menunggu momen besar.</p>
+    </div>
+  </div>
+  <div class="keg-wrap">
+    <div class="keg-scroll" id="keg-scroll">
+      <div class="keg-card">
+        <div class="keg-foto k1" role="img" aria-label="Pemain futsal Indobarça Bali menguasai bola" data-en-label="Indobarça Bali futsal player on the ball"><span class="arrow-circ">↗</span></div>
+        <div class="keg-pill">
+          <div class="nm">Fun Futsal</div>
+          <div class="meta" data-en="Every Tuesday · My Stadium Futsal Arena">Rutin tiap Selasa · My Stadium Futsal Arena</div>
+        </div>
+      </div>
+      <div class="keg-card">
+        <div class="keg-foto k2" role="img" aria-label="Pertandingan minisoccer Indobarça Bali" data-en-label="Indobarça Bali minisoccer match"><span class="arrow-circ">↗</span></div>
+        <div class="keg-pill">
+          <div class="nm">Minisoccer</div>
+          <div class="meta" data-en="Once a month · Bali Sepak Bumi 1.0">Sebulan sekali · Bali Sepak Bumi 1.0</div>
+        </div>
+      </div>
+      <div class="keg-card">
+        <div class="keg-foto k3" role="img" aria-label="Anggota berkumpul saat nonton bareng" data-en-label="Members gathered at a watch party"><span class="arrow-circ">↗</span></div>
+        <div class="keg-pill">
+          <div class="nm" data-en="Watch Party">Nobar</div>
+          <div class="meta" data-en="Big matches &amp; El Clásico · Venue TBA">Big Match &amp; El Clásico · Venue menyusul</div>
+        </div>
+      </div>
+      <div class="keg-card">
+        <div class="keg-foto k4" role="img" aria-label="Pertandingan sepak bola Indobarça Bali" data-en-label="Indobarça Bali football match"><span class="arrow-circ">↗</span></div>
+        <div class="keg-pill">
+          <div class="nm">Football</div>
+          <div class="meta" data-en="Once a month · When schedules allow">Sebulan sekali · Menyesuaikan kesempatan</div>
+        </div>
+      </div>
+      <div class="keg-card">
+        <div class="keg-foto k5" role="img" aria-label="Anggota berkumpul santai saat kopdar" data-en-label="Members hanging out at a meetup"><span class="arrow-circ">↗</span></div>
+        <div class="keg-pill">
+          <div class="nm" data-en="Meetup">Kopdar</div>
+          <div class="meta" data-en="When schedules allow · Around Denpasar">Menyesuaikan kesempatan · Sekitar Denpasar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="keg-foot">
+      <a class="btn btn-outline view-all" href="https://www.instagram.com/indobarca_bali" target="_blank" rel="noopener" data-en="See All Activities">Lihat Semua Kegiatan</a>
+      <div class="keg-nav">
+        <button type="button" id="keg-prev" aria-label="Kegiatan sebelumnya" data-en-label="Previous activity" aria-controls="keg-scroll">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" id="keg-next" aria-label="Kegiatan selanjutnya" data-en-label="Next activity" aria-controls="keg-scroll">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IB BALI STORE ================= -->
+<section class="store muncul" id="store">
+  <div class="container store-grid">
+    <div>
+      <div class="eyebrow">IB Bali Official Store</div>
+      <h2 data-en="More Than an Identity">Lebih dari sebuah Identitas</h2>
+      <p data-en="The official IB Bali Store merchandise collection is part of our identity and pride in the community we love — jerseys, T-shirts, scarves, and official Indobarça Bali jackets.">Koleksi merchandise resmi IB Bali Store hadir sebagai bagian dari identitas dan kebanggaan kita terhadap komunitas yang kita cintai seperti Jersey, T-shirt, syal, hingga jaket resmi Indobarça Bali.</p>
+      <p data-en="Browse the full catalogue and order online at the IB Bali Store, or follow @ibbali.store on Instagram for new drops. Grab yours now, wear your identity, and show that we're more than a community.">Lihat katalog lengkapnya dan pesan langsung di IB Bali Store online, atau ikuti Instagram @ibbali.store untuk koleksi terbaru. Koleksi sekarang, kenakan identitasmu, dan tunjukkan bahwa kita lebih dari sebuah Komunitas.</p>
+    </div>
+    <div>
+      <div class="store-feed">
+        <div class="store-foto s1" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
+        <div class="store-foto s2" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
+        <div class="store-foto s3" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
+        <div class="store-foto s4" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
+        <div class="store-foto s5" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
+        <div class="store-foto s6" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
+      </div>
+      <div class="store-aksi">
+      <a class="btn btn-primary" href="/uji-store">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span data-en="Order Now!">Pesan Sekarang</span>
+      </a>
+      <a class="btn btn-outline" href="https://www.instagram.com/ibbali.store"
+         target="_blank" rel="noopener" aria-label="Instagram IB Bali Store, @ibbali.store">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        @ibbali.store
+      </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APLIKASI ANGGOTA ================= -->
+<section class="tawaran muncul" id="aplikasi">
+  <div class="container tawaran-grid">
+    <div>
+      <div class="eyebrow" data-en="Members' App">Aplikasi Anggota</div>
+      <h2 data-en="Meet Indobarça Bali<br>— Community Hub">Kenalkan, Indobarça Bali<br>— Community Hub</h2>
+    </div>
+    <div class="tawaran-list">
+      <div class="tw-item">
+        <div class="tw-no">01</div>
+        <div>
+          <div class="tw-nm" data-en="Penya Membership Card">Kartu Membership Penya</div>
+          <div class="tw-meta" data-en="Each member's Penya Indobarça card number is stored on their phone — no need to carry the card for validation at certain events.">Informasi No. Kartu Penya Indobarça milik member tersimpan di ponsel — tidak perlu dibawa untuk validasi di event tertentu.</div>
+        </div>
+      </div>
+      <div class="tw-item">
+        <div class="tw-no">02</div>
+        <div>
+          <div class="tw-nm" data-en="Attendance, Recorded Automatically">Kehadiran Tercatat Sendiri</div>
+          <div class="tw-meta" data-en="Every time members join futsal, a watch party, or a meetup, their attendance is neatly recorded in the app.">Setiap kali ikut kegiatan futsal, nobar, atau kopdar, kehadiran anggota tercatat rapi di aplikasi.</div>
+        </div>
+      </div>
+      <div class="tw-item">
+        <div class="tw-no">03</div>
+        <div>
+          <div class="tw-nm" data-en="Tournament Fixtures &amp; Standings">Jadwal &amp; Klasemen Turnamen</div>
+          <div class="tw-meta" data-en="Follow live results, standings, and knockout brackets of IB Bali's ongoing internal leagues and competitions.">Pantau hasil pertandingan, klasemen, dan bagan gugur liga / kompetisi internal IB Bali yang sedang berjalan secara langsung.</div>
+        </div>
+      </div>
+      <div class="tw-item">
+        <div class="tw-no">04</div>
+        <div>
+          <div class="tw-nm" data-en="Event Registration">Registrasi Event</div>
+          <div class="tw-meta" data-en="Makes it easy for members to keep track of and sign up for IB Bali's upcoming events.">Memudahkan para anggota untuk memantau &amp; mendaftar kegiatan terdekat IB Bali yang akan datang.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIGA ================= -->
+<section class="liga muncul" id="agenda">
+  <div class="container">
+    <div class="liga-panel">
+      <div class="liga-inner agenda-inner">
+        <div class="eyebrow" data-en="Upcoming Events">Agenda Terdekat</div>
+        <h2 data-en="Next Meetups with IB Bali">Kumpul Berikutnya Bareng IB Bali</h2>
+        <!-- Diisi dari agenda.json, yang diambil GitHub Actions dari aplikasi tiap 3 jam.
+             Teks di bawah adalah keadaan memuat; kosong dan gagal punya pesannya sendiri. -->
+        <div class="agenda-list" id="agenda-list" aria-live="polite">
+          <p class="agenda-kosong" data-en="Loading events…">Memuat agenda…</p>
+        </div>
+        <div class="liga-cta"><a class="btn btn-kuning" href="https://indobarcabali.id/app/" data-en="Register via the App">Daftar lewat Aplikasi</a></div>
+        <p class="agenda-nb"><span data-en="Registration is for members only. Not a member yet? <a href='https://wa.me/6289683532476'>Chat with our Membership team</a>.">Pendaftaran khusus anggota. Belum jadi anggota? <a href="https://wa.me/6289683532476">Chat Divisi Membership</a>.</span><span id="agenda-waktu"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONI ================= -->
+<section class="kata muncul">
+  <div class="container">
+    <span class="kata-mark">“</span>
+    <p class="kata-quote" data-en="Indobarça Bali is a place where we keep growing together, with plenty of sports events that suit everyone. And just as fun — the El Clásico watch party with IB Bali. You'll regret not joining!">Indobarça Bali adalah salah satu wadah untuk terus bisa bertumbuh bersama, karena menyediakan berbagai event olahraga yang pastinya cocok untuk semua kalangan. Dan tidak kalah serunya, ya Nobar El Clásico bareng IB Bali — nyesel kalau nggak gabung!</p>
+    <div class="kata-who"><b>Usam</b> — Founder Indobarça Bali</div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq muncul" id="faq">
+  <div class="container">
+    <div class="faq-head">
+      <div class="eyebrow">FAQ</div>
+      <h2 data-en="Still Have Questions?">Masih Ada yang Ingin Ditanyakan?</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary data-en="How do I become a member of Indobarça Bali?">Bagaimana cara gabung jadi anggota Indobarça Bali?</summary>
+        <p data-en="Tap the Become a Member button on this page to chat with our Membership team on WhatsApp. We'll guide you all the way — even to becoming an official Penya Indobarça member.">Tekan tombol Gabung Jadi Anggota di halaman ini untuk chat Divisi Membership lewat WhatsApp. Kami bantu dari awal sampai jadi anggota, bahkan member resmi Penya Indobarça.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="Do I need to have been a Culer for a long time to join?">Apakah harus sudah lama jadi Culer untuk bisa gabung?</summary>
+        <p data-en="No. Whatever your background, as long as Blaugrana runs in your blood, Indobarça Bali is your home.">Tidak. Apa pun latar belakangnya, selama Blaugrana mengalir di darah, Indobarça Bali adalah rumahnya.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="What are the requirements to join?">Apa saja syarat untuk gabung?</summary>
+        <p data-en="Be an FC Barcelona fan living in Bali — it's open to everyone.">Merupakan fans dari FC Barcelona, berdomisili di Bali, dan terbuka untuk siapa pun.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="What is the Penya Card?">Apa itu Kartu Penya?</summary>
+        <p data-en="The official membership card issued by Penya Indobarça's national office. Once entered by the member and verified by an admin, its details are stored automatically in the app (profile) — no need to carry the physical card for validation at certain IB Bali events.">Kartu keanggotaan resmi yang dikeluarkan oleh Penya Indobarça pusat. Informasinya tersimpan otomatis di aplikasi (profil) jika sudah diinput anggota dan terverifikasi admin — tidak perlu dibawa fisik untuk validasi di event tertentu IB Bali.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="What's the difference between a regular member and a Penya Card holder?">Apa bedanya jadi anggota biasa dengan punya Kartu Penya?</summary>
+        <p data-en="Regular membership is free: just join the Official IB Bali WhatsApp Group and you can take part in every activity. The Penya Card is a paid official membership of Penya Indobarça's national office, purchased through IB Bali, with registration open twice a year.">Anggota biasa gratis: cukup masuk Official WA Group IB Bali dan bisa ikut semua kegiatan. Kartu Penya adalah keanggotaan resmi Penya Indobarça pusat yang berbayar, dibeli lewat IB Bali, dan pendaftarannya dibuka 2x setahun.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="What activities are held regularly?">Kegiatan apa saja yang rutin diadakan?</summary>
+        <p data-en="There are five: Fun Futsal every Tuesday, Minisoccer, Watch Parties (Nobar), Football, and casual Meetups (Kopdar) outside the sports schedule. Full details are in the Our Regular Activities section above.">Ada lima: Fun Futsal rutin setiap Selasa, Minisoccer, Nobar, Football, dan Kopdar santai di luar jadwal olahraga. Detail lengkapnya ada di bagian Kegiatan Rutin Kami di atas.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="What is the Internal Futsal League (IFL)?">Apa itu Internal Futsal League (IFL)?</summary>
+        <p data-en="Our very own internal futsal league, held every 4–5 months with a full league format and knockout rounds between teams.">Liga futsal internal kami sendiri, digelar tiap 4–5 bulan sekali dengan format liga penuh dan babak gugur antar tim.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="How do I order IB Bali Store merchandise?">Bagaimana cara pesan merchandise IB Bali Store?</summary>
+        <p data-en="All collections and how to order are announced on the official IB Bali Store Instagram, @ibbali.store / @indobarca_bali.">Semua koleksi dan cara pemesanannya diumumkan lewat Instagram resmi IB Bali Store, @ibbali.store / @indobarca_bali.</p>
+      </details>
+      <details class="faq-item">
+        <summary data-en="Is there a membership fee?">Ada biaya keanggotaan atau iuran?</summary>
+        <p data-en="It's free! Joining IB Bali costs nothing at all. Fees or tickets do apply to certain activities such as sports, watch parties, and special events.">Gratis! Bergabung dengan IB Bali tidak dipungut biaya sama sekali. Iuran atau HTM tentu ada untuk kegiatan tertentu seperti olahraga, nobar, dan acara tertentu.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AJAKAN ================= -->
+<section class="ajak muncul">
+  <div class="container">
+    <div class="ajak-photo">
+      <div class="ajak-inner">
+        <h2 data-en="Ready to Join Indobarça Bali?">Siap Gabung Bersama Indobarça Bali?</h2>
+        <p data-en="A community that keeps members connected, active, and always with a reason to get together.">Komunitas yang bikin anggota tetap terhubung, aktif, dan selalu punya alasan buat kumpul.</p>
+        <a class="btn btn-kuning" href="https://wa.me/6289683532476" data-en="Become a Member">Gabung Jadi Anggota</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">
+          <span class="foot-logo ib-logo"></span>
+          Indobarça Bali
+        </div>
+        <p class="foot-lede" data-en="More than a community — we're a family of Culers living through watch parties, laughter, and friendly matches.">Lebih dari komunitas — kami keluarga Culers yang hidup lewat nobar, tawa, dan pertandingan persahabatan.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/indobarca_bali" target="_blank" rel="noopener" aria-label="Instagram Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.threads.com/@indobarca_bali" target="_blank" rel="noopener" aria-label="Threads Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@indobarca.bali" target="_blank" rel="noopener" aria-label="TikTok Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 0h-3.9v15.7a3.1 3.1 0 0 1-3.1 3 3.06 3.06 0 0 1-3.1-3 3.1 3.1 0 0 1 3-3.06V8.7A6.98 6.98 0 0 0 2 15.7a7 7 0 0 0 14 0V7.64a8.55 8.55 0 0 0 5 1.6V5.35a4.85 4.85 0 0 1-4.5-5.35Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Navigation">Navigasi</div>
+        <div class="foot-links">
+          <a href="#tentang" data-en="About">Tentang</a>
+          <a href="#kegiatan" data-en="Activities">Kegiatan</a>
+          <a href="/uji-store">Store</a>
+          <a href="#agenda">Agenda</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Support">Dukungan</div>
+        <div class="foot-links">
+          <a href="#faq">FAQ</a>
+          <a href="https://indobarcabali.id/privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Want to Join?">Ingin Bergabung?</div>
+        <p class="foot-lede" style="margin-bottom:16px" data-en="Reach our Membership team on WhatsApp — we'll guide you all the way to official membership.">Hubungi Divisi Membership lewat WhatsApp — kami bantu dari awal sampai jadi anggota resmi.</p>
+        <a class="btn btn-kuning" href="https://wa.me/6289683532476">
+          <!-- 15px, bukan 13px seperti ikon bergaris (Login): lambang WhatsApp
+               ini glyph isi-penuh yang mengisi ~83% kotak 24-unitnya,
+               sementara ikon bergaris melebar sampai ~92% karena tebal
+               garisnya keluar dari jalur. Pada angka yang sama ia tampak
+               lebih kecil. -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.04s.87 2.37 1 2.53c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+          Contact Admin
+        </a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Indobarça Bali</span>
+      <span>Mes Que Un Comunitat</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============ Gulir menu dengan pelambatan sendiri ============
+  // scroll-behavior:smooth memakai durasi dan pelambatan bawaan peramban,
+  // dan CSS tidak menyediakan cara mengaturnya sama sekali — di Chrome ia
+  // terasa cepat lalu berhenti mendadak. Di sini durasinya mengikuti jarak
+  // dan pelambatannya easeInOutCubic: berangkat pelan, memuncak di tengah,
+  // lalu melandai sebelum berhenti.
+  var akar = document.documentElement;
+  var kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var animasi = null;
+
+  // CSS smooth dimatikan begitu JS jalan supaya tidak berkelahi dengan
+  // animasi ini; kalau JS gagal dimuat, aturan CSS-nya tetap berlaku
+  // sebagai cadangan.
+  akar.style.scrollBehavior = 'auto';
+
+  var batal = function () {
+    if (animasi) { cancelAnimationFrame(animasi); animasi = null; }
+  };
+  // Sentuhan atau putaran roda di tengah animasi langsung membatalkannya —
+  // gerakan yang melawan tangan pengguna terasa macet, bukan mulus.
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, batal, { passive: true });
+  });
+
+  var gulirKe = function (sasaran) {
+    // scroll-margin-top dibaca dari CSS, bukan ditulis ulang di sini, supaya
+    // angkanya tetap satu sumber saat tinggi minibar berubah.
+    var margin = parseFloat(getComputedStyle(sasaran).scrollMarginTop) || 0;
+    var batas = Math.max(0, document.body.scrollHeight - window.innerHeight);
+    var tujuan = Math.max(0, Math.min(
+      sasaran.getBoundingClientRect().top + window.scrollY - margin, batas));
+    var awal = window.scrollY, jarak = tujuan - awal;
+    if (Math.abs(jarak) < 2) return;
+    if (kurangGerak.matches) { window.scrollTo(0, tujuan); return; }
+
+    // Durasi ikut jarak: lompatan pendek tidak terasa lamban, lompatan jauh
+    // tidak terasa terburu-buru. Dibatasi 500-1100 ms.
+    var durasi = Math.min(1100, Math.max(500, Math.abs(jarak) * 0.55));
+    var mulai = performance.now();
+    batal();
+    var langkah = function (kini) {
+      var t = Math.min(1, (kini - mulai) / durasi);
+      var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo(0, awal + jarak * e);
+      animasi = t < 1 ? requestAnimationFrame(langkah) : null;
+    };
+    animasi = requestAnimationFrame(langkah);
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      var sasaran = document.getElementById(id);
+      if (!sasaran) return;
+      e.preventDefault();
+      gulirKe(sasaran);
+      // Alamat tetap diperbarui supaya tombol kembali dan penyalinan tautan
+      // berperilaku seperti tautan biasa.
+      if (history.pushState) history.pushState(null, '', '#' + id);
+    });
+  });
+
+  // ============ Jadwal pertandingan Barcelona ============
+  // Datanya berkas statis di server yang sama, ditulis GitHub Actions sekali
+  // sehari — bukan panggilan ke API luar dari peramban pengunjung. Karena itu
+  // tidak ada kunci yang terbuka, tidak ada CORS, dan halaman tetap tampil
+  // utuh walau sumber datanya sedang mati.
+  (function () {
+    var bagian = document.getElementById('jadwal');
+    var wadah = document.getElementById('jadwal-list');
+    if (!bagian || !wadah || !window.fetch) return;
+
+    var aman = function (s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    };
+    var WITA = { timeZone: 'Asia/Makassar' };
+    var en = function () { return document.documentElement.lang === 'en'; };
+    var lokal = function () { return en() ? 'en-GB' : 'id-ID'; };
+    var jamDetak;
+    var gabung = function (a, b) {
+      var o = {}; for (var k in a) o[k] = a[k]; for (var j in b) o[j] = b[j]; return o;
+    };
+
+    var muat = function () {
+    fetch('/jadwal.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var kini = Date.now();
+        // Menyaring yang sudah lewat di sisi peramban, bukan hanya saat
+        // diambil: dengan begitu berkas yang terlanjur basi mengosongkan
+        // diri sendiri alih-alih memajang pertandingan yang sudah usai.
+        // Jendela maaf 2,5 jam: tanpa ini kartu utama menghilang tepat saat
+        // peluit awal, padahal itulah menit ketika halaman paling sering dibuka.
+        var MAAF = 2.5 * 3600e3;
+        var daftar = (d.pertandingan || []).filter(function (p) {
+          var t = Date.parse(p.utc);
+          return t && t > kini - MAAF;
+        }).sort(function (a, b) {
+          return Date.parse(a.utc) - Date.parse(b.utc);
+        }).slice(0, 5);
+        if (!daftar.length) return;
+
+        // Lapangan untuk kandang, pesawat untuk tandang — dari sudut pandang
+        // Barça, bukan tuan rumah laga. Ikon sekecil ini tidak boleh jadi
+        // satu-satunya pembawa arti, jadi selalu dipasangi aria-label.
+        // Stadion, bukan siluet lapangan: pada 15px garis dalam mangkuk menyatu
+        // jadi gumpalan, tapi di ukuran barunya (~25px) detailnya punya ruang.
+        // Lubang lapangannya dibuat lewat fill-rule, bukan bentuk putih di
+        // atasnya — supaya ikonnya tetap benar di latar warna apa pun.
+        var IKON = {
+          kandang: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.4 10.6v3.7c0 2.7-4.7 4.8-10.4 4.8S1.6 17 1.6 14.3v-3.7c2 2.1 5.8 3.4 10.4 3.4s8.4-1.3 10.4-3.4Z" opacity=".4"/><path fill-rule="evenodd" d="M12 4.9C6.3 4.9 1.6 7 1.6 9.7s4.7 4.8 10.4 4.8 10.4-2.1 10.4-4.8S17.7 4.9 12 4.9Zm0 3.6c2.1 0 3.8.55 3.8 1.2s-1.7 1.2-3.8 1.2-3.8-.55-3.8-1.2S9.9 8.5 12 8.5Z"/></svg>',
+          tandang: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'
+        };
+
+        var jamWita = function (t) {
+          return t.toLocaleTimeString(lokal(), gabung(WITA, { hour: '2-digit', minute: '2-digit' }));
+        };
+        // Berkas lama belum memuat home/away; selama Actions belum sempat
+        // menulis ulang, bentuk lamanya tetap bisa digambar.
+        var duaSisi = function (p) {
+          return [
+            p.home || (p.kandang ? { nama: 'FC Barcelona', crest: '' } : { nama: p.lawan, crest: p.crest }),
+            p.away || (p.kandang ? { nama: p.lawan, crest: p.crest } : { nama: 'FC Barcelona', crest: '' })
+          ];
+        };
+        var babakDari = function (p) {
+          return p.babak || (p.matchday ? 'Jornada ' + p.matchday : '');
+        };
+        var gambar = function (src, kelas) {
+          return src ? '<img' + (kelas ? ' class="' + kelas + '"' : '') +
+            ' src="' + aman(src) + '" alt="" loading="lazy">' : '';
+        };
+        // Kode kompetisi diambil dari nama berkasnya (skrip menyimpannya
+        // sebagai liga-<kode>.png), bukan dari field terpisah — dengan begitu
+        // pemotongan tulisan pada lambang berlaku tanpa perlu jadwal.json
+        // ditulis ulang lebih dulu.
+        var lambangLiga = function (p, kelas) {
+          if (!p.liga_lambang) return '';
+          var kode = (p.liga_lambang.match(/liga-([A-Za-z0-9]+)\./) || [])[1] || '';
+          return '<span class="lambang-liga ' + kelas + '" data-liga="' + aman(kode) + '">' +
+            '<img src="' + aman(p.liga_lambang) + '" alt="' + aman(p.kompetisi) + '" loading="lazy">' +
+          '</span>';
+        };
+
+        // ---- Kartu utama: laga terdekat ----
+        var utama = daftar[0];
+        var tu = new Date(utama.utc);
+        var sisiU = duaSisi(utama);
+        var kartuSisi = function (t) {
+          return '<span class="jh-sisi"><span class="jh-lambang">' + gambar(t.crest) + '</span>' +
+                 '<b>' + aman(t.nama || '') + '</b></span>';
+        };
+        var babakU = babakDari(utama);
+        var arahU = utama.kandang ? 'kandang' : 'tandang';
+        var labelArah = '<b>' + (en() ? (utama.kandang ? 'HOME' : 'AWAY') : arahU.toUpperCase()) + '</b>';
+        var html = '<article class="jh">' +
+          '<div class="jh-komp">' + lambangLiga(utama, '') +
+            '<span>' + aman(utama.kompetisi) +
+              (babakU ? ' — ' + aman(babakU) : '') + '</span>' +
+          '</div>' +
+          '<div class="jh-tanggal">' + aman(tu.toLocaleDateString(lokal(),
+            gabung(WITA, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))) + '</div>' +
+          '<div class="jh-laga">' + kartuSisi(sisiU[0]) +
+            '<span class="jh-tengah">' +
+              '<span class="jh-mundur" id="jadwal-mundur">&nbsp;</span>' +
+              '<span class="jh-jam">' + aman(jamWita(tu)) + ' WITA</span>' +
+              // Tanpa nama stadion, Home/Away duduk di kolom tengah: sendirian
+              // di baris bawah ia menggantung dengan kiri-kanan kosong.
+              (utama.venue ? '' : '<span class="jh-tempat">' + IKON[arahU] + labelArah + '</span>') +
+            '</span>' + kartuSisi(sisiU[1]) + '</div>' +
+          // Dengan nama stadion: baris bawah "✈ AWAY | Stadion" di bawah garis.
+          (utama.venue ? '<div class="jh-bawah">' + IKON[arahU] + labelArah +
+            '<span class="venue">' + aman(utama.venue) + '</span></div>' : '') +
+        '</article>';
+
+        // ---- Baris sisa ----
+        if (daftar.length > 1) {
+          html += '<div class="jadwal-baris">' + daftar.slice(1).map(function (p) {
+            var t = new Date(p.utc);
+            var sisi = duaSisi(p);
+            var arah = p.kandang ? 'kandang' : 'tandang';
+            var babak = babakDari(p);
+            // Inisial resmi, bukan nama penuh: barisnya memuat dua tim beserta
+            // lambangnya dan harus tetap muat satu baris di layar 390px.
+            // Sisi kanan dicerminkan: lambang - inisial - vs - inisial - lambang.
+            // Dua lambang di tepi luar membuat pertemuannya terbaca sekali lihat;
+            // kalau keduanya memakai urutan yang sama, lambang tamu terjepit di
+            // tengah dan barisnya terbaca sebagai daftar, bukan sebagai laga.
+            var pihak = function (t, balik) {
+              var im = gambar(t.crest);
+              var nm = '<b' + (t.tla ? ' class="tla"' : '') + '>' + aman(t.tla || t.nama || '') + '</b>';
+              return balik ? nm + im : im + nm;
+            };
+            return '<div class="jb">' +
+              (p.liga_lambang
+                ? lambangLiga(p, 'jb-liga')
+                : '<span class="jb-liga-teks">' + aman(p.kompetisi) + '</span>') +
+              '<span class="jb-tgl">' +
+                aman(t.toLocaleDateString(lokal(), gabung(WITA, { weekday: en() ? 'short' : 'long' })).toUpperCase()) +
+                '<span>' + aman(t.toLocaleDateString(lokal(), gabung(WITA, { day: 'numeric' }))) + ' ' +
+                  aman(t.toLocaleDateString(lokal(), gabung(WITA, { month: 'short' })).toUpperCase()) +
+                '</span></span>' +
+              '<span class="jb-pisah jb-arah" role="img" aria-label="' +
+                (en() ? (p.kandang ? 'Home match' : 'Away match') : (p.kandang ? 'Main di kandang' : 'Main tandang')) + '" title="' +
+                (en() ? (p.kandang ? 'Home' : 'Away') : (p.kandang ? 'Kandang' : 'Tandang')) + '">' + IKON[arah] + '</span>' +
+              '<span class="jb-pisah jb-duel">' + pihak(sisi[0], false) +
+                '<span class="vs">vs</span>' + pihak(sisi[1], true) + '</span>' +
+              '<span class="jb-kanan"><b>' + aman(jamWita(t)) + '</b>' +
+                (babak ? '<span>' + aman(babak) + '</span>' : '') + '</span>' +
+            '</div>';
+          }).join('') + '</div>';
+        }
+        wadah.innerHTML = html;
+
+        // Hitung mundur berdetak di peramban; tidak ada perjalanan ke server.
+        // Setengah menit sudah cukup halus untuk satuan terkecilnya (menit).
+        var pil = document.getElementById('jadwal-mundur');
+        var kartu = wadah.querySelector('.jh');
+        var mulai = Date.parse(utama.utc);
+        var detak = function () {
+          var sisa = mulai - Date.now();
+          var mendesak = sisa > 0 && sisa <= 86400000;   // < 24 jam lagi
+          var langsung = sisa <= 0;
+          if (kartu) kartu.classList.toggle('mendesak', mendesak || langsung);
+          pil.classList.toggle('mendesak', mendesak);
+          pil.classList.toggle('langsung', langsung);
+
+          var teks;
+          if (langsung) {
+            teks = en() ? 'LIVE NOW' : 'SEDANG BERLANGSUNG';
+          } else {
+            var menit = Math.floor(sisa / 60000), jam = Math.floor(menit / 60), hari = Math.floor(jam / 24);
+            teks = en()
+                 ? (hari >= 1 ? hari + 'd ' + (jam % 24) + 'h to go'
+                   : jam >= 1 ? jam + 'h ' + (menit % 60) + 'm to go'
+                   : Math.max(1, menit) + ' min to go')
+                 : hari >= 1 ? hari + ' hari ' + (jam % 24) + ' jam lagi'
+                 : jam >= 1  ? jam + ' jam ' + (menit % 60) + ' menit lagi'
+                 : Math.max(1, menit) + ' menit lagi';
+          }
+          if (teks === pil.textContent) return;
+          // Pudar sekilas lalu balik, bukan teks yang diam-diam berganti —
+          // sama seperti tirai halaman ini pudar sebelum berpindah (lihat
+          // penanganan klik tautan di atas), cuma jaraknya jauh lebih pendek.
+          if (kurangGerak.matches) { pil.textContent = teks; return; }
+          pil.style.opacity = 0;
+          setTimeout(function () { pil.textContent = teks; pil.style.opacity = 1; }, 150);
+        };
+        detak();
+        clearInterval(jamDetak);
+        jamDetak = setInterval(detak, 30000);
+
+        bagian.hidden = false;
+
+        // Klasemen menyusul terpisah: ia boleh kosong (kompetisi sedang jeda,
+        // atau paket API tidak mencakupnya) tanpa menjatuhkan jadwal di atas.
+        // Musim diturunkan dari laga terdekat, bukan ditulis tangan: musim
+        // Eropa mulai Juli, jadi Januari 2027 masih musim 26/27. Sama persis
+        // dengan cara skrip pengambilnya memilih musim klasemen, jadi judulnya
+        // tidak mungkin beda dari isi tabelnya.
+        var t0 = ((d.pertandingan || [])[0] || {}).utc || '';
+        var th0 = +t0.slice(0, 4), musim = '';
+        if (th0) {
+          var aw = +t0.slice(5, 7) >= 7 ? th0 : th0 - 1;
+          var dua = function (n) { return ('0' + n % 100).slice(-2); };
+          musim = dua(aw) + '/' + dua(aw + 1);
+        }
+        // Berkas jadwal.json yang ditulis SEBELUM menang/seri/kalah ada
+        // tetap tayang: kolomnya jadi strip, bukan "undefined".
+        var ang = function (v) { return v == null ? '–' : aman(v); };
+        var isiKlasemen = function (id, kl, zonaDari) {
+          var tabel = document.getElementById(id);
+          var isi = document.getElementById(id + '-isi');
+          if (!kl || !kl.length || !tabel || !isi) return;
+          var mus = tabel.querySelector('.kl-musim');
+          if (mus) mus.textContent = musim;
+          isi.innerHTML = kl.map(function (t) {
+            var lb = t.crest ? '<img src="' + aman(t.crest) + '" alt="" loading="lazy">' : '';
+            var sg = (typeof t.sg === 'number' && t.sg > 0 ? '+' : '') + aman(t.sg);
+            var zona = zonaDari(t.pos, kl.length);
+            return '<tr' + (t.kami ? ' class="kl-kami"' : '') + '>' +
+              '<td class="kl-pos' + (zona ? ' kl-' + zona : '') + '">' + aman(t.pos) + '</td>' +
+              '<td><span class="kl-nm">' + lb + aman(t.tim) + '</span></td>' +
+              '<td class="kl-ang">' + ang(t.main) + '</td>' +
+              '<td class="kl-ang">' + ang(t.menang) + '</td>' +
+              '<td class="kl-ang">' + ang(t.seri) + '</td>' +
+              '<td class="kl-ang">' + ang(t.kalah) + '</td>' +
+              '<td class="kl-ang kl-sempit">' + sg + '</td>' +
+              '<td class="kl-ang kl-poin">' + aman(t.poin) + '</td>' +
+            '</tr>';
+          }).join('');
+          tabel.hidden = false;
+          var pil = document.querySelector('.kl-pil[data-kl="' + id + '"]');
+          if (pil) pil.hidden = false;
+        };
+        // Jatah Eropa tidak ikut dikirim API, jadi batasnya dipatok di sini:
+        // 1-5 ke Liga Champions, 6-7 ke Liga Europa. Degradasi dihitung dari
+        // BAWAH: 3 tim terakhir, berapa pun jumlah pesertanya.
+        isiKlasemen('klasemen', d.klasemen, function (pos, n) {
+          return pos <= 5 ? 'ucl' : pos <= 7 ? 'uel' : pos > n - 3 ? 'degradasi' : '';
+        });
+        // Fase liga UCL (format sejak 2024/25): 1-8 langsung 16 Besar,
+        // 9-24 playoff gugur, 25-36 tersingkir. Warnanya meminjam strip LaLiga.
+        isiKlasemen('klasemen-ucl', d.klasemen_ucl, function (pos) {
+          return pos <= 8 ? 'ucl' : pos <= 24 ? 'uel' : 'degradasi';
+        });
+      })
+      .catch(function () { /* diam: lebih baik tidak tampil daripada salah */ });
+    };
+
+    // Tombol klasemen di HP: membuka tabel pilihannya, menutup yang lain.
+    // Keadaan tombol mengikuti peristiwa toggle, jadi ikut benar juga saat
+    // tabel dibuka/ditutup lewat ringkasannya di desktop.
+    document.querySelectorAll('.kl-pil').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = document.getElementById(b.getAttribute('data-kl'));
+        var buka = !d.open;
+        document.querySelectorAll('.kl-duo .kl').forEach(function (x) { x.open = false; });
+        d.open = buka;
+      });
+    });
+    document.querySelectorAll('.kl-duo .kl').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        var b = document.querySelector('.kl-pil[data-kl="' + d.id + '"]');
+        if (b) { b.classList.toggle('aktif', d.open); b.setAttribute('aria-expanded', String(d.open)); }
+      });
+    });
+
+    muat();
+    // Dibuka dari layar utama, aplikasi jarang benar-benar ditutup — ia
+    // hanya disembunyikan lalu dibuka lagi berhari-hari kemudian, dan
+    // jadwalnya sudah berganti tanpa halaman pernah dimuat ulang. Karena itu
+    // datanya diambil lagi setiap aplikasi kembali terlihat.
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) muat();
+    });
+    document.addEventListener('ibbahasa', muat);
+  })();
+
+  // ============ Perpindahan halus ke aplikasi ============
+  var tirai = document.getElementById('tirai');
+  var keApp = /\/\/[^/]*indobarcabali\.id\/app(\/|$|\?|#)/;
+  if (tirai) {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (!keApp.test(a.href)) return;
+      a.addEventListener('click', function (e) {
+        // Biarkan cara membuka di tab baru bekerja seperti biasa.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        if (kurangGerak.matches) return;
+        // Tirai turun bersamaan dengan perpindahan BIASA dari tautan, bukan
+        // menahan klik lalu pindah lewat JavaScript 240ms kemudian. Di aplikasi
+        // layar utama iOS, perpindahan tertunda itu tak lagi dihitung sebagai
+        // ketukan pengguna dan /app terbuka di lembar Safari (tombol Done).
+        tirai.classList.add('on');
+      });
+    });
+    // Menekan tombol kembali dari aplikasi bisa memulihkan halaman ini dari
+    // cache dengan tirai MASIH menutup — layar akan gelap total dan terlihat
+    // seperti halaman gagal dimuat. Karena itu tirainya selalu dibuka lagi
+    // setiap halaman ditampilkan, bukan cuma saat dimuat pertama kali.
+    window.addEventListener('pageshow', function () { tirai.classList.remove('on'); });
+  }
+
+  // ============ Pantulan & tarik untuk muat ulang ============
+  // Safari iOS sudah memantul sendiri — dibiarkan, isi tidak digeser.
+  // Chrome Android tidak: di sana tarikan melewati ujung halaman cuma
+  // memunculkan pendar, jadi isi halaman digeser mengikuti jari dengan
+  // redaman ala iOS lalu dilepas balik. -webkit-touch-callout hanya dikenal
+  // WebKit iOS, jadi itu pembeda yang tidak bergantung pada user agent.
+  // overscroll-behavior:none mematikan tarik-untuk-muat-ulang bawaan Chrome;
+  // penggantinya ada di sini, berlaku di iOS juga (yang tidak punya sama
+  // sekali saat dibuka dari layar utama).
+  (function () {
+    if (!('ontouchstart' in window)) return;
+    var ios = window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none');
+    var geserIsi = !ios && !kurangGerak.matches;
+    if (!ios) akar.style.overscrollBehaviorY = 'none';
+    var isi = document.querySelectorAll('.hero, .permukaan, footer');
+    var ikon = document.getElementById('tarik');
+    var svg = ikon && ikon.querySelector('svg');
+    var AMBANG = 70, TURUN = 56;   // px tarikan untuk memicu; px turun maksimal ikon
+    var y0 = null, jarak = 0, memuat = false;
+    var geser = function (px, lepas) {
+      jarak = px;
+      var halus = lepas ? 'transform .5s cubic-bezier(.2,.9,.3,1)' : 'none';
+      if (geserIsi) isi.forEach(function (el) {
+        el.style.transition = halus;
+        el.style.transform = px ? 'translateY(' + px + 'px)' : '';
+      });
+      if (!ikon) return;
+      // Ikon hanya untuk ujung atas; tarikan di ujung bawah menyembunyikannya.
+      var t = Math.max(0, Math.min(px, TURUN));
+      ikon.style.transition = lepas ? halus + ', opacity .3s ease' : 'none';
+      ikon.style.transform = 'translateY(' + t + 'px)';
+      ikon.style.opacity = Math.min(1, t / 36);
+      ikon.classList.toggle('siap', px >= AMBANG);
+      svg.style.transform = 'rotate(' + Math.round(Math.max(0, px) * 3) + 'deg)';
+    };
+    window.addEventListener('touchstart', function (e) {
+      y0 = !memuat && e.touches.length === 1 ? e.touches[0].clientY : null;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (y0 == null || e.touches.length !== 1) return;
+      var y = e.touches[0].clientY, dy = y - y0;
+      var atas = window.scrollY <= 0;
+      var bawah = window.scrollY + window.innerHeight >= akar.scrollHeight - 1;
+      if ((atas && dy > 0) || (bawah && dy < 0)) {
+        // Rumus redaman karet iOS: makin jauh ditarik, makin berat. Sama
+        // dengan pantulan asli iOS, jadi ikon di sana ikut seiring isi.
+        var h = window.innerHeight, a = Math.abs(dy);
+        geser((dy > 0 ? 1 : -1) * (1 - 1 / (a * 0.55 / h + 1)) * h);
+      } else {
+        // Belum di ujung: titik awal tarikan ikut jari, supaya pantulan
+        // dimulai tepat saat ujung halaman tercapai, bukan saat jari mendarat.
+        y0 = y;
+        if (jarak) geser(0);
+      }
+    }, { passive: true });
+    var lepas = function () {
+      y0 = null;
+      if (memuat) return;
+      if (jarak >= AMBANG && ikon) {
+        // Ikon (dan di Android, isinya) ditahan terbuka selagi memuat, dan
+        // putarannya dibiarkan terlihat sebentar sebelum halaman berganti.
+        memuat = true;
+        geser(TURUN, true);
+        ikon.classList.remove('siap');
+        ikon.classList.add('muter');
+        setTimeout(function () { window.location.reload(); }, 350);
+      } else if (jarak) {
+        geser(0, true);
+      }
+    };
+    window.addEventListener('touchend', lepas, { passive: true });
+    window.addEventListener('touchcancel', lepas, { passive: true });
+  })();
+
+  // Bar tipis muncul begitu hero tergulung habis. IntersectionObserver
+  // dipakai supaya browser yang menghitung, bukan listener scroll yang
+  // menyala di tiap piksel.
+  var minibar = document.getElementById('minibar');
+  var hero = document.querySelector('.hero');
+  if (minibar && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (masuk) {
+      minibar.classList.toggle('on', !masuk[0].isIntersecting);
+    }, { rootMargin: '-70px 0px 0px 0px' }).observe(hero);
+  }
+
+  // ============ Section muncul saat digulir ============
+  // threshold rendah (12%) supaya section tinggi seperti Store sudah mulai
+  // muncul begitu ujung atasnya kelihatan — bukan menunggu seluruh tingginya
+  // masuk layar, yang di section panjang berarti menunggu sampai hampir
+  // kelewat. unobserve sesudah tampil: sekali muncul, selesai — scroll naik
+  // lagi tidak menyembunyikannya balik untuk dianimasikan ulang.
+  var muncul = document.querySelectorAll('.muncul');
+  if (muncul.length) {
+    if (!('IntersectionObserver' in window) || kurangGerak.matches) {
+      muncul.forEach(function (s) { s.classList.add('tampak'); });
+    } else {
+      var tampakkan = function (entries, obs) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('tampak');
+          obs.unobserve(e.target);
+        });
+      };
+      var pengawasMuncul = new IntersectionObserver(tampakkan, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      muncul.forEach(function (s) { pengawasMuncul.observe(s); });
+    }
+  }
+
+  var rel = document.getElementById('keg-scroll');
+  var prev = document.getElementById('keg-prev');
+  var next = document.getElementById('keg-next');
+  if (rel && prev && next) {
+    var kartuSemua = rel.querySelectorAll('.keg-card');
+    // Langkahnya dihitung dari lebar kartu sesungguhnya — angka tetap
+    // meleset begitu kartu mengecil di layar sempit, dan itu berkelahi
+    // dengan scroll-snap.
+    var langkah = function () {
+      var kartu = rel.querySelector('.keg-card');
+      if (!kartu) return 300;
+      var gap = parseFloat(getComputedStyle(rel).columnGap) || 0;
+      return kartu.getBoundingClientRect().width + gap;
+    };
+    var segarkan = function () {
+      var sisa = rel.scrollWidth - rel.clientWidth - rel.scrollLeft;
+      prev.disabled = rel.scrollLeft <= 2;
+      next.disabled = sisa <= 2;
+      // Batasnya tepi luar scroller (selebar layar), bukan area isinya —
+      // kartu yang masuk ke zona padding kanan masih terlihat mata.
+      var batas = rel.getBoundingClientRect().right + 1;
+      Array.prototype.forEach.call(kartuSemua, function (k) {
+        k.classList.toggle('samar', k.getBoundingClientRect().right > batas);
+      });
+    };
+    prev.addEventListener('click', function () { rel.scrollBy({ left: -langkah(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { rel.scrollBy({ left: langkah(), behavior: 'smooth' }); });
+    rel.addEventListener('scroll', segarkan, { passive: true });
+    window.addEventListener('resize', segarkan);
+    segarkan();
+  }
+})();
+
+/* ================= AGENDA TERDEKAT =================
+   agenda.json ditulis GitHub Actions dari feed publik aplikasi. Isinya hanya
+   kolom yang aman untuk umum (lihat agendaPublik_ di 05_Events.js). */
+(function () {
+  var wadah = document.getElementById('agenda-list');
+  if (!wadah) return;
+  var KATA = {
+    id: { hari: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+          bulan: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+          segera: 'Segera', dibuka: 'Segera dibuka', penuh: 'Penuh · waiting list',
+          sisa: function (n) { return 'Sisa ' + n + ' slot'; },
+          terdaftar: function (n) { return n + ' terdaftar'; }, diperbarui: 'Diperbarui',
+          kosong: 'Belum ada agenda terjadwal. Pengumuman kegiatan berikutnya selalu masuk grup WhatsApp dan Instagram ' },
+    en: { hari: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          bulan: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          segera: 'Soon', dibuka: 'Opening soon', penuh: 'Full · waiting list',
+          sisa: function (n) { return n + (n === 1 ? ' spot' : ' spots') + ' left'; },
+          terdaftar: function (n) { return n + ' registered'; }, diperbarui: 'Updated',
+          kosong: 'No events scheduled yet. Upcoming activities are always announced in our WhatsApp group and on Instagram ' }
+  };
+  var aman = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+  var pesan = function (teks) { wadah.innerHTML = '<p class="agenda-kosong">' + teks + '</p>'; };
+  var IG = '<a href="https://www.instagram.com/indobarca_bali" target="_blank" rel="noopener">@indobarca_bali</a>.';
+
+  // Diambil ulang saat ganti bahasa, bukan disimpan: berkasnya kecil dan
+  // jawaban kedua hampir selalu 304 dari cache.
+  var muat = function () {
+    var K = KATA[document.documentElement.lang === 'en' ? 'en' : 'id'];
+    var HARI = K.hari, BULAN = K.bulan, KOSONG = K.kosong + IG;
+    fetch('/agenda.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var hariIni = new Date(); hariIni.setHours(0, 0, 0, 0);
+        // Disaring lagi di sini: berkasnya bisa berumur beberapa jam.
+        var daftar = (d.agenda || []).filter(function (a) {
+          if (!a.tanggal) return true;
+          var p = a.tanggal.split('-');
+          return new Date(+p[0], p[1] - 1, +p[2]) >= hariIni;
+        });
+        if (!daftar.length) { pesan(KOSONG); return; }
+        wadah.innerHTML = daftar.map(function (a) {
+          var tgl = '<b>?</b><span>' + K.segera + '</span>', hari = '';
+          if (a.tanggal) {
+            var p = a.tanggal.split('-'), t = new Date(+p[0], p[1] - 1, +p[2]);
+            tgl = '<b>' + t.getDate() + '</b><span>' + BULAN[t.getMonth()] + '</span>';
+            hari = HARI[t.getDay()];
+          }
+          var jam = a.jamMulai ? a.jamMulai + (a.jamSelesai ? '–' + a.jamSelesai : '') + ' WITA' : '';
+          var meta = [a.kategori, [hari, jam].filter(Boolean).join(' · '), a.lokasi,
+            a.biaya > 0 ? 'Rp ' + Number(a.biaya).toLocaleString('id-ID') : '']
+            .filter(Boolean).map(aman).join(' · ');
+          var slot = '';
+          if (a.status === 'Coming Soon') slot = '<span class="agenda-slot penuh">' + K.dibuka + '</span>';
+          else if (a.sisaKuota === 0) slot = '<span class="agenda-slot penuh">' + K.penuh + '</span>';
+          else if (a.sisaKuota > 0) slot = '<span class="agenda-slot">' + K.sisa(a.sisaKuota) + '</span>';
+          else if (a.terdaftar > 0) slot = '<span class="agenda-slot penuh">' + K.terdaftar(a.terdaftar) + '</span>';
+          return '<div class="agenda-item"><div class="agenda-tgl">' + tgl + '</div>' +
+            '<div class="agenda-isi"><div class="agenda-judul">' + aman(a.judul) + '</div>' +
+            '<div class="agenda-meta">' + meta + '</div></div>' + slot + '</div>';
+        }).join('');
+        if (d.diperbarui) {
+          var w = d.diperbarui.split('T'), tg = w[0].split('-');
+          document.getElementById('agenda-waktu').textContent =
+            ' ' + K.diperbarui + ' ' + (+tg[2]) + ' ' + BULAN[tg[1] - 1] + ', ' + (w[1] || '').slice(0, 5) + ' WITA.';
+        }
+      })
+      .catch(function () { pesan(KOSONG); });
+  };
+  muat();
+  document.addEventListener('ibbahasa', muat);
+  // Sama seperti jadwal: dari layar utama halaman ini jarang dimuat ulang,
+  // jadi agenda diambil lagi setiap kali kembali terlihat.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) muat();
+  });
+})();
+
+/* ================= DUA BAHASA =================
+   Teks Inggris ditulis di atribut data-en (dan data-en-label untuk
+   aria-label) tepat di elemen aslinya, supaya kalau teks Indonesia diubah
+   padanannya terlihat di sebelahnya. Teks Indonesia disimpan di data-asli
+   saat pertama ditukar. Bagian yang digambar skrip (jadwal, agenda)
+   menggambar ulang sendiri lewat peristiwa 'ibbahasa'. */
+(function () {
+  var akar = document.documentElement;
+  var JUDUL = { id: document.title, en: 'Indobarça Bali — Official FC Barcelona Supporters\' Community in Bali' };
+  var tombol = document.querySelectorAll('[data-bahasa]');
+  var terap = function () {
+    var en = akar.lang === 'en';
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.dataset.asli == null) el.dataset.asli = el.innerHTML;
+      el.innerHTML = en ? el.dataset.en : el.dataset.asli;
+    });
+    document.querySelectorAll('[data-en-label]').forEach(function (el) {
+      if (el.dataset.asliLabel == null) el.dataset.asliLabel = el.getAttribute('aria-label');
+      el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.asliLabel);
+    });
+    document.title = JUDUL[en ? 'en' : 'id'];
+    // Label tombol ditulis dalam bahasa TUJUAN, supaya terbaca oleh orang
+    // yang memang membutuhkannya.
+    tombol.forEach(function (b) {
+      b.hidden = false;
+      b.querySelector('span').textContent = en ? 'EN' : 'ID';
+      b.setAttribute('aria-label', en ? 'Ganti ke Bahasa Indonesia' : 'Switch to English');
+    });
+  };
+  tombol.forEach(function (b) {
+    b.addEventListener('click', function () {
+      akar.lang = akar.lang === 'en' ? 'id' : 'en';
+      try { localStorage.setItem('ib-bahasa', akar.lang); } catch (e) {}
+      terap();
+      document.dispatchEvent(new Event('ibbahasa'));
+    });
+  });
+  terap();
+})();
+</script>
+<script>
+// Statistik menghitung naik dari 0 saat pertama terlihat (400+, 5+, 3).
+// Lebar akhir dikunci dulu supaya baris tidak bergoyang saat jumlah digit
+// bertambah. Dilewati bila pengguna memilih kurangi gerakan.
+(function () {
+  var angka = document.querySelectorAll('.hero-stats b');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var b = e.target, n = +b.dataset.akhir, sisa = b.dataset.akhiran, t0 = null;
+      requestAnimationFrame(function langkah(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(Math.max((t - t0) / 1400, 0), 1);
+        b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + sisa;
+        if (p < 1) requestAnimationFrame(langkah);
+      });
+    });
+  }, { threshold: 0.6 });
+  angka.forEach(function (b) {
+    var m = b.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    b.style.minWidth = b.offsetWidth + 'px';
+    b.dataset.akhir = m[1]; b.dataset.akhiran = m[2];
+    b.textContent = '0' + m[2];
+    io.observe(b);
+  });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics: statistik pengunjung tanpa cookie (dash.cloudflare.com → Web Analytics). -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42aba095f25b45398e764a47bf098a6c"}'></script>
+<script>
+/* iOS layar utama: WebKit kadang memulai halaman dengan ruang aman 0 setelah
+   pindah halaman (mis. kembali dari store), sehingga header naik ke area poni.
+   Memasang ulang viewport-fit memaksa WebKit mengirim ulang nilainya.
+   Hanya berjalan di mode layar utama iOS dan HANYA bila nilainya terbaca 0 —
+   di mode itu bilah status selalu menumpang di atas halaman, jadi 0 pasti salah. */
+(function () {
+  if (navigator.standalone !== true) return;
+  var vp = document.querySelector('meta[name="viewport"]');
+  var asli = vp && vp.getAttribute('content');
+  if (!asli || asli.indexOf('viewport-fit=cover') < 0) return;
+  var ukur = document.createElement('div');
+  ukur.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)';
+  document.body.appendChild(ukur);
+  function periksa() {
+    if (ukur.offsetHeight > 0 || window.innerWidth > window.innerHeight) return;
+    vp.setAttribute('content', asli.replace(/,\s*viewport-fit=cover/, ''));
+    requestAnimationFrame(function () { requestAnimationFrame(function () { vp.setAttribute('content', asli); }); });
+  }
+  window.addEventListener('pageshow', function () { requestAnimationFrame(periksa); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(periksa); });
+})();
+</script>
+</body>
+</html>
