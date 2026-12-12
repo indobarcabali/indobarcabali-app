@@ -77,7 +77,7 @@
 
   /* Header = bilah navy landing (warna, kaca, garis bawah, ukuran merek),
      supaya pindah landing ⇄ store tidak terasa ganti situs. */
-  .kepala-toko{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:rgba(10,14,34,.9); color:#fff;
+  .kepala-toko{view-transition-name:kepala; position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:rgba(10,14,34,.9); color:#fff;
     -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);
     border-bottom:1px solid rgba(255,255,255,.12);}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .kepala-toko{background:rgba(10,14,34,.97);} }
@@ -119,6 +119,9 @@
      katalog.json tiba, jadi halaman tidak melompat saat banner dipasang. */
   .hero .geser{height:auto; aspect-ratio:5/2; max-height:600px;}
   .hero .geser > img{flex:0 0 100%; min-width:0; width:100%; height:100%; cursor:grab;}
+  /* Banner muncul memudar setelah terunduh, bukan muncul mendadak di atas navy. */
+  .hero .geser > img{opacity:0; transition:opacity .45s ease;}
+  .hero .geser > img.ok{opacity:1;}
   .hero:hover .panah{display:grid;}
   @media (hover:none){ .hero:hover .panah{display:none;} }
   .tersembunyi{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
@@ -146,6 +149,15 @@
   .produk[hidden]{display:none;}
   .saring[hidden]{display:none;}
   .pesan-kosong{grid-column:1/-1; text-align:center; color:var(--muted); font-size:14px; padding:48px 0;}
+  /* Kerangka kartu selama katalog dimuat: bentuknya sama dengan kartu asli,
+     jadi tidak ada yang melompat saat produk tiba. */
+  .kerangka .p-foto, .kerangka i{background:linear-gradient(90deg,#E6E9F1 0%,#F1F3F8 50%,#E6E9F1 100%) 0 0/200% 100%; animation:kilau 1.3s linear infinite;}
+  .kerangka i{display:block; height:13px; border-radius:6px;}
+  .kerangka i:nth-child(1){width:78%;} .kerangka i:nth-child(2){width:42%; margin-top:6px;} .kerangka i:nth-child(3){height:36px; margin-top:14px;}
+  @keyframes kilau{to{background-position:-200% 0;}}
+  @media (prefers-reduced-motion:reduce){ .kerangka .p-foto, .kerangka i{animation:none;} }
+  .produk.tiba{animation:tiba .35s ease both;}
+  @keyframes tiba{from{opacity:0;}}
   .p-tanpa{position:absolute; inset:0; background:url(aset/logo.png) center/34% no-repeat; opacity:.22;}
   .p-foto{position:relative; aspect-ratio:4/5; background:var(--navy-900);}
   /* Absolut: foto yang lebih tinggi dari 4:5 tak boleh memanjangkan kartunya. */
@@ -531,6 +543,7 @@ var PRODUK = [];
   var EN = { 'Semua': 'All', 'Jaket': 'Jacket', 'Syal': 'Scarf', 'Topi': 'Cap', 'Aksesoris': 'Accessories', 'Lainnya': 'Others',
     'Anak S': 'Kids S', 'Anak M': 'Kids M', 'Anak L': 'Kids L', 'Anak XL': 'Kids XL' };
   var keadaan = 'memuat';   // memuat | siap | gagal
+  var sudahTampil = false;  // kartu asli sudah pernah digambar (animasi tiba sekali saja)
   var t = function (s) { return akar.lang === 'en' && EN[s] ? EN[s] : s; };
   var en = function () { return akar.lang === 'en'; };
   var rupiah = function (n) { return 'Rp ' + n.toLocaleString('id-ID'); };
@@ -565,10 +578,13 @@ var PRODUK = [];
     var kat = ['Semua'];
     PRODUK.forEach(function (p) { if (kat.indexOf(p.kat) === -1) kat.push(p.kat); });
     document.getElementById('saring').hidden = !PRODUK.length;
+    var baruTiba = !sudahTampil && keadaan === 'siap' && PRODUK.length > 0;
+    if (baruTiba) sudahTampil = true;
     if (!PRODUK.length) {
-      document.getElementById('grid').innerHTML = '<p class="pesan-kosong">' + (keadaan === 'memuat'
-        ? (en() ? 'Loading catalogue…' : 'Memuat katalog…')
-        : (en() ? 'The catalogue isn\'t available yet. Message our admin on WhatsApp.' : 'Katalog belum tersedia. Tanyakan ke admin lewat WhatsApp.')) + '</p>';
+      document.getElementById('grid').innerHTML = keadaan === 'memuat'
+        ? '<p class="tersembunyi" role="status">' + (en() ? 'Loading catalogue…' : 'Memuat katalog…') + '</p>' +
+          new Array(5).join('<div class="produk kerangka" aria-hidden="true"><div class="p-foto"></div><div class="p-isi"><i></i><i></i><i></i></div></div>')
+        : '<p class="pesan-kosong">' + (en() ? 'The catalogue isn\'t available yet. Message our admin on WhatsApp.' : 'Katalog belum tersedia. Tanyakan ke admin lewat WhatsApp.') + '</p>';
       return;
     }
     document.getElementById('saring').innerHTML = kat.map(function (k) {
@@ -583,7 +599,7 @@ var PRODUK = [];
       var tombol = habis
         ? '<span class="btn btn-mati p-pesan">' + (en() ? 'Sold out' : 'Stok habis') + '</span>'
         : '<button type="button" class="btn ' + (p.status === 'po' ? 'btn-kuning' : 'btn-primary') + ' p-pesan" data-pesan="' + i + '">' + IKON_WA + (p.status === 'po' ? 'Pre-order' : (en() ? 'Order' : 'Pesan')) + '</button>';
-      return '<article class="produk' + (habis ? ' kosong' : '') + '"' + (aktif !== 'Semua' && p.kat !== aktif ? ' hidden' : '') + '>' +
+      return '<article class="produk' + (habis ? ' kosong' : '') + (baruTiba ? ' tiba' : '') + '"' + (aktif !== 'Semua' && p.kat !== aktif ? ' hidden' : '') + '>' +
         fotoHtml(p, i) +
         '<div class="p-isi"><h3 title="' + esc(p.nama) + '">' + esc(p.nama) + '</h3>' +
         '<div class="p-harga">' + rupiah(p.harga) + '</div>' +
@@ -968,7 +984,7 @@ var PRODUK = [];
   // Tanpa loading="lazy": di wadah geser, banner malas baru diunduh saat
   // sudah tampil — yang terlihat sekejap justru kotak kosong.
   var pasangHero = function () {
-    hGeser.innerHTML = HERO.map(function (s) { return '<img src="' + esc(s) + '" alt="" width="2400" height="960" draggable="false">'; }).join('');
+    hGeser.innerHTML = HERO.map(function (s) { return '<img src="' + esc(s) + '" alt="" width="2400" height="960" draggable="false" onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')">'; }).join('');
     pasangPanahHero();
   };
   var nPosisi = function () { return Math.max(1, HERO.length - Math.round(hGeser.clientWidth / lebar(hGeser)) + 1); };

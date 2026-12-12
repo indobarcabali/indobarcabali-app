@@ -199,7 +199,7 @@ if ('serviceWorker' in navigator) {
   /* Sasaran tautan menu adalah BATAS SECTION — strip biru/merah di
      pangkalnya — supaya pengunjung melihat sectionnya utuh dari awal,
      bukan mendarat di tengah-tengah isinya.
-     72px menyisakan ruang untuk minibar setinggi 61px yang menempel di
+     72px menyisakan ruang untuk minibar setinggi 67px yang menempel di
      atas, plus 11px napas; tanpa itu stripnya justru tersembunyi persis
      di balik bilah tersebut. */
   section[id]{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px));}
@@ -375,19 +375,22 @@ if ('serviceWorker' in navigator) {
     .brand-logo{width:36px; height:36px;}
   }
   @media (max-width:420px){
-    .topnav .row{gap:6px;}
-    .topnav .brand{gap:9px;}
-    .topnav .nav-aksi{gap:6px;}
-    .topnav .bahasa{padding:0 8px;} .topnav .bahasa svg{display:none;}
+    :is(.topnav,.minibar) .row{gap:6px;}
+    :is(.topnav,.minibar) .brand{gap:9px;}
+    :is(.topnav,.minibar) .nav-aksi{gap:6px;}
+    .bahasa{padding:0 8px;} .bahasa svg{display:none;}
   }
   @media (max-width:360px){
-    .topnav .brand{gap:7px;} .topnav .brand-logo{width:32px; height:32px;}
-    .topnav .brand-name{font-size:13px; letter-spacing:.02em;}
+    :is(.topnav,.minibar) .brand{gap:7px;} :is(.topnav,.minibar) .brand-logo{width:32px; height:32px;}
+    :is(.topnav,.minibar) .brand-name{font-size:13px; letter-spacing:.02em;}
+    .bahasa{padding:0 6px;}
   }
 
   /* ================= MINIBAR — nav di hero ikut tergulung habis, jadi
      tombol Login lenyap begitu pengunjung turun sedikit. ================= */
   .minibar{
+    /* Satu nama dengan header store: saat pindah halaman header diam, isi yang memudar. */
+    view-transition-name:kepala;
     position:fixed; top:0; left:0; right:0; z-index:50;
     /* Navy, bukan terang, karena dua sebab. Pertama, identitas merek jadi
        tetap: di hero logo dan nama tampil putih di atas foto gelap, dan
@@ -401,14 +404,13 @@ if ('serviceWorker' in navigator) {
     -webkit-backdrop-filter:blur(14px) saturate(160%);
     backdrop-filter:blur(14px) saturate(160%);
     border-bottom:1px solid rgba(255,255,255,.12);
-    padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;
+    padding:env(safe-area-inset-top,0px) 0 0;
     transform:translateY(-100%); transition:transform .28s ease;
   }
   .minibar.on{transform:none;}
-  .minibar .row{display:flex; align-items:center; justify-content:space-between; gap:16px;}
-  .minibar .brand-logo{width:34px; height:34px; border-color:rgba(255,255,255,.35);}
-  .minibar .brand-name{color:#fff; font-size:16px;}
-  .minibar .brand-tag{display:none;}
+  /* Tinggi, logo, nama + tagline sama persis dengan header store: saat
+     pindah halaman bilah ini diam, tidak ada yang bergeser. */
+  .minibar .row{display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px;}
   @media (prefers-reduced-motion:reduce){ .minibar{transition:none;} }
   /* Tanpa dukungan backdrop-filter, yang tersisa cuma lapisan tembus pandang
      tanpa blur — teks navy langsung bertumpuk di atas foto. */
@@ -1141,7 +1143,10 @@ if ('serviceWorker' in navigator) {
   <div class="container row">
     <div class="brand">
       <div class="brand-logo ib-logo"></div>
-      <div class="brand-name">Indobarça Bali</div>
+      <div>
+        <div class="brand-name">Indobarça Bali</div>
+        <div class="brand-tag">Official Fans Club</div>
+      </div>
     </div>
     <div class="nav-aksi">
       <button type="button" class="bahasa" data-bahasa hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ID</span></button>
