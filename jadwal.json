@@ -154,12 +154,12 @@
       "pos": 5,
       "tim": "Sevilla FC",
       "crest": "crest/559.png",
-      "main": 15,
+      "main": 16,
       "menang": 7,
-      "seri": 4,
+      "seri": 5,
       "kalah": 4,
       "sg": 5,
-      "poin": 25,
+      "poin": 26,
       "kami": false
     },
     {
@@ -322,12 +322,12 @@
       "pos": 19,
       "tim": "Elche",
       "crest": "crest/285.png",
-      "main": 15,
+      "main": 16,
       "menang": 2,
-      "seri": 5,
+      "seri": 6,
       "kalah": 8,
       "sg": -9,
-      "poin": 11,
+      "poin": 12,
       "kami": false
     },
     {
