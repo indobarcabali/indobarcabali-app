@@ -1044,5 +1044,28 @@ var PRODUK = [];
 </script>
 <!-- Cloudflare Web Analytics: statistik pengunjung tanpa cookie (dash.cloudflare.com → Web Analytics). -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42aba095f25b45398e764a47bf098a6c"}'></script>
+<script>
+/* iOS layar utama: WebKit kadang memulai halaman dengan ruang aman 0 setelah
+   pindah halaman (mis. kembali dari store), sehingga header naik ke area poni.
+   Memasang ulang viewport-fit memaksa WebKit mengirim ulang nilainya.
+   Hanya berjalan di mode layar utama iOS dan HANYA bila nilainya terbaca 0 —
+   di mode itu bilah status selalu menumpang di atas halaman, jadi 0 pasti salah. */
+(function () {
+  if (navigator.standalone !== true) return;
+  var vp = document.querySelector('meta[name="viewport"]');
+  var asli = vp && vp.getAttribute('content');
+  if (!asli || asli.indexOf('viewport-fit=cover') < 0) return;
+  var ukur = document.createElement('div');
+  ukur.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)';
+  document.body.appendChild(ukur);
+  function periksa() {
+    if (ukur.offsetHeight > 0 || window.innerWidth > window.innerHeight) return;
+    vp.setAttribute('content', asli.replace(/,\s*viewport-fit=cover/, ''));
+    requestAnimationFrame(function () { requestAnimationFrame(function () { vp.setAttribute('content', asli); }); });
+  }
+  window.addEventListener('pageshow', function () { requestAnimationFrame(periksa); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) requestAnimationFrame(periksa); });
+})();
+</script>
 </body>
 </html>
