@@ -1960,9 +1960,11 @@ if ('serviceWorker' in navigator) {
         // Biarkan cara membuka di tab baru bekerja seperti biasa.
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         if (kurangGerak.matches) return;
-        e.preventDefault();
+        // Tirai turun bersamaan dengan perpindahan BIASA dari tautan, bukan
+        // menahan klik lalu pindah lewat JavaScript 240ms kemudian. Di aplikasi
+        // layar utama iOS, perpindahan tertunda itu tak lagi dihitung sebagai
+        // ketukan pengguna dan /app terbuka di lembar Safari (tombol Done).
         tirai.classList.add('on');
-        setTimeout(function () { window.location.href = a.href; }, 240);
       });
     });
     // Menekan tombol kembali dari aplikasi bisa memulihkan halaman ini dari
