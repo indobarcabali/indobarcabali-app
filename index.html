@@ -152,6 +152,7 @@ if ('serviceWorker' in navigator) {
 <meta property="og:url" content="https://indobarcabali.id/">
 <meta property="og:image" content="https://indobarcabali.id/foto/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="aset/dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="aset/logo.png">
 <style>
   /* Font ditanam lokal, bukan ditarik dari Google Fonts: menghapus satu
@@ -161,6 +162,7 @@ if ('serviceWorker' in navigator) {
     font-family:'Familjen Grotesk'; font-style:normal; font-weight:400 700;
     font-display:swap; src:url(aset/fg.woff2) format('woff2');
   }
+  @font-face{font-family:'DM Sans'; font-style:normal; font-weight:400 800; font-display:swap; src:url(aset/dm.woff2) format('woff2');}
 
   :root{
     /* --latar: navy tua footer, dipakai juga untuk latar halaman, bilah
@@ -229,7 +231,7 @@ if ('serviceWorker' in navigator) {
      .permukaan, yang membungkus section-section di bawah hero. */
   body{
     margin:0; background:var(--latar); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
   .permukaan{background:var(--bg);}
@@ -250,21 +252,14 @@ if ('serviceWorker' in navigator) {
      itu juga tidak: strip yang menempel ke navy terbaca sebagai garis tepinya. */
   .galeri::before,.sponsor::before,.sponsor + section::before{content:none;}
 
-  /* Judul dan nama di kartu memakai keluarga huruf yang sama. */
-  h1,h2,h3,.keg-pill .nm,.tw-nm,.eyebrow{
-    font-family:'Familjen Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-weight:700; letter-spacing:-.01em;
-  }
+  /* Satu keluarga huruf untuk seluruh halaman: DM Sans (pilihan pemilik,
+     2026-12-13). Familjen Grotesk hanya untuk nama komunitas & tagline. */
+  .keg-pill .nm,.tw-nm,.eyebrow{font-weight:700; letter-spacing:-.01em;}
+  h1,h2,h3{font-weight:600; letter-spacing:-.035em;}
   /* 1.2 eksplisit: tanpa ini judul memakai 'normal' bawaan font, yang
      berbeda per perangkat. Hero h1 (besar) tetap 1.1 di aturannya sendiri. */
   h1,h2,h3{margin:0; line-height:1.2; text-wrap:balance;}
   .eyebrow,.sponsor-label{line-height:1.2;}
-  /* Sambutan hero saja yang memakai Bebas Neue (SIL OFL 1.1): judul lain
-     Familjen Grotesk supaya halaman tidak serba huruf besar. */
-  @font-face{
-    font-family:'Bebas Neue'; font-style:normal; font-weight:400;
-    font-display:swap; src:url(aset/bebas.woff2) format('woff2');
-  }
   /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
      14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
   p{margin:0; line-height:1.55; letter-spacing:-.01em;}
@@ -467,7 +462,7 @@ if ('serviceWorker' in navigator) {
   }
   .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px var(--sisi) 28px;}
   .hero-text{text-align:center; max-width:640px; margin:0 auto;}
-  .hero-text h1{color:#fff; font-family:'Bebas Neue','Familjen Grotesk',sans-serif; font-weight:400; letter-spacing:.01em; font-size:clamp(38px,11.8vw,78px); line-height:.95; text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .hero-text h1{color:#fff; letter-spacing:-.045em; font-size:clamp(34px,10.4vw,72px); line-height:1.02; text-shadow:0 2px 18px rgba(0,0,0,.35);}
   .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; line-height:1.5; margin:14px auto 0; max-width:48ch;}
   .hero-cta{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center;}
   .hero-stats{display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap;}
@@ -1239,7 +1234,7 @@ if ('serviceWorker' in navigator) {
     </nav>
     <div class="hero-inner">
       <div class="hero-text">
-        <h1>BIENVENIDOS CULÉS!</h1>
+        <h1>Bienvenidos Culés!</h1>
         <p data-en="Hola semeton! Join the official Penya Indobarça Bali chapter — founded in 2012 and recognised by Barça Penyes (FC Barcelona's official supporters' clubs).">Hola semeton! Ayo bergabung bersama komunitas resmi Penya Indobarça chapter Bali — berdiri sejak 2012, dan diakui oleh Barça Penyes (Supporter resmi FC Barcelona).</p>
         <div class="hero-cta">
           <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20gabung%20jadi%20anggota." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%27d%20like%20to%20become%20a%20member." data-en="Become a Member">Gabung Jadi Anggota</a>
