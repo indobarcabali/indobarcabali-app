@@ -1106,7 +1106,7 @@ if ('serviceWorker' in navigator) {
   .faq-item:last-child{border-bottom:none;}
   .faq-item summary{
     cursor:pointer; list-style:none; display:flex; align-items:center;
-    justify-content:space-between; gap:16px; padding:13px 2px;
+    justify-content:space-between; gap:16px; padding:11px 2px;
     font-weight:700; color:var(--navy-900); font-size:14.5px; line-height:1.4;
     /* Tanpa ini peramban HP menyorot seluruh baris dengan blok biru muda
        setiap kali diketuk. Fokus papan ketik tetap ditandai :focus-visible. */
@@ -1140,6 +1140,11 @@ if ('serviceWorker' in navigator) {
   .ajak-inner h2{color:#fff; font-size:clamp(24px,4vw,40px); max-width:13em;}   /* HP 24px = judul section lain; desktop tetap menonjol */
   .ajak-inner p{color:rgba(255,255,255,.85); font-size:15px; max-width:46ch; margin:14px 0 0;}
   .ajak-inner .btn{margin-top:24px;}
+  /* Layar sempit: teks menumpang di atas pola, jadi garis di belakangnya
+     diredam dan baru menyala penuh di tepi kanan. */
+  @media (max-width:760px){
+    .ajak-photo{background-image:linear-gradient(90deg,#08122B 52%,rgba(8,18,43,0)),url(foto/pita-kartu.svg);}
+  }
   @media (max-width:560px){
     .ajak-photo{min-height:auto; aspect-ratio:1000/630;}   /* auto: panel memanjang kalau teksnya tidak muat */
     .ajak-inner{padding:24px 22px;}
@@ -1536,40 +1541,28 @@ if ('serviceWorker' in navigator) {
     </div>
     <div class="faq-list">
       <details class="faq-item">
-        <summary data-en="How do I become a member of Indobarça Bali?">Bagaimana cara gabung jadi anggota Indobarça Bali?</summary>
+        <summary data-en="How do I join Indobarça Bali?">Bagaimana cara gabung Indobarça Bali?</summary>
         <p data-en="Tap the Become a Member button on this page to chat with our Membership team on WhatsApp. We'll guide you all the way — even to becoming an official Penya Indobarça member.">Tekan tombol Gabung Jadi Anggota di halaman ini untuk chat Divisi Membership lewat WhatsApp. Kami bantu dari awal sampai jadi anggota, bahkan member resmi Penya Indobarça.</p>
       </details>
       <details class="faq-item">
-        <summary data-en="Do I need to have been a Culer for a long time to join?">Apakah harus sudah lama jadi Culer untuk bisa gabung?</summary>
-        <p data-en="No. Whatever your background, as long as Blaugrana runs in your blood, Indobarça Bali is your home.">Tidak. Apa pun latar belakangnya, selama Blaugrana mengalir di darah, Indobarça Bali adalah rumahnya.</p>
+        <summary data-en="What are the requirements to join?">Apa saja syarat untuk gabung?</summary>
+        <p data-en="Be an FC Barcelona fan living in Bali — it's open to everyone. You don't need to have been a Culer for long: as long as Blaugrana runs in your blood, Indobarça Bali is your home.">Merupakan fans FC Barcelona, berdomisili di Bali, dan terbuka untuk siapa pun. Tidak harus sudah lama jadi Culer: selama Blaugrana mengalir di darah, Indobarça Bali adalah rumahnya.</p>
       </details>
       <details class="faq-item">
-        <summary data-en="What are the requirements to join?">Apa saja syarat untuk gabung?</summary>
-        <p data-en="Be an FC Barcelona fan living in Bali — it's open to everyone.">Merupakan fans dari FC Barcelona, berdomisili di Bali, dan terbuka untuk siapa pun.</p>
+        <summary data-en="Is there a membership fee?">Ada biaya keanggotaan atau iuran?</summary>
+        <p data-en="It's free! Just join the Official IB Bali WhatsApp Group and you can take part in every activity. Fees or tickets do apply to certain activities such as sports, watch parties, and special events.">Gratis! Cukup masuk Official WA Group IB Bali dan bisa ikut semua kegiatan. Iuran atau HTM tentu ada untuk kegiatan tertentu seperti olahraga, nobar, dan acara tertentu.</p>
       </details>
       <details class="faq-item">
         <summary data-en="What is the Penya Card?">Apa itu Kartu Penya?</summary>
-        <p data-en="The official membership card issued by Penya Indobarça's national office. Once entered by the member and verified by an admin, its details are stored automatically in the app (profile) — no need to carry the physical card for validation at certain IB Bali events.">Kartu keanggotaan resmi yang dikeluarkan oleh Penya Indobarça pusat. Informasinya tersimpan otomatis di aplikasi (profil) jika sudah diinput anggota dan terverifikasi admin — tidak perlu dibawa fisik untuk validasi di event tertentu IB Bali.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-en="What's the difference between a regular member and a Penya Card holder?">Apa bedanya jadi anggota biasa dengan punya Kartu Penya?</summary>
-        <p data-en="Regular membership is free: just join the Official IB Bali WhatsApp Group and you can take part in every activity. The Penya Card is a paid official membership of Penya Indobarça's national office, purchased through IB Bali, with registration open twice a year.">Anggota biasa gratis: cukup masuk Official WA Group IB Bali dan bisa ikut semua kegiatan. Kartu Penya adalah keanggotaan resmi Penya Indobarça pusat yang berbayar, dibeli lewat IB Bali, dan pendaftarannya dibuka 2x setahun.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-en="What activities are held regularly?">Kegiatan apa saja yang rutin diadakan?</summary>
-        <p data-en="There are five: Fun Futsal every Tuesday, Minisoccer, Watch Parties (Nobar), Football, and casual Meetups (Kopdar) outside the sports schedule. Full details are in the Our Regular Activities section above.">Ada lima: Fun Futsal rutin setiap Selasa, Minisoccer, Nobar, Football, dan Kopdar santai di luar jadwal olahraga. Detail lengkapnya ada di bagian Kegiatan Rutin Kami di atas.</p>
+        <p data-en="The official membership card issued by Penya Indobarça's national office. Unlike regular membership, which is free, the card is paid, purchased through IB Bali, with registration open twice a year. Once entered by the member and verified by an admin, its details are stored in the app (profile) — no need to carry the physical card for validation at certain IB Bali events.">Kartu keanggotaan resmi dari Penya Indobarça pusat. Berbeda dengan anggota biasa yang gratis, kartu ini berbayar, dibeli lewat IB Bali, dan pendaftarannya dibuka 2x setahun. Setelah diinput anggota dan terverifikasi admin, informasinya tersimpan di aplikasi (profil) — tidak perlu dibawa fisik untuk validasi di event tertentu IB Bali.</p>
       </details>
       <details class="faq-item">
         <summary data-en="What is the Internal Futsal League (IFL)?">Apa itu Internal Futsal League (IFL)?</summary>
         <p data-en="Our very own internal futsal league, held every 4–5 months with a full league format and knockout rounds between teams.">Liga futsal internal kami sendiri, digelar tiap 4–5 bulan sekali dengan format liga penuh dan babak gugur antar tim.</p>
       </details>
       <details class="faq-item">
-        <summary data-en="How do I order IB Bali Store merchandise?">Bagaimana cara pesan merchandise IB Bali Store?</summary>
+        <summary data-en="How do I order merchandise?">Bagaimana cara pesan merchandise?</summary>
         <p data-en="New collections are announced on Instagram @ibbali.store. Once products are available, open the <a href='/store'>IB Bali Store</a>, choose a product and size, fill in your details, then send your order via WhatsApp.">Koleksi terbaru diumumkan di Instagram @ibbali.store. Saat produk tersedia, buka <a href="/store">IB Bali Store</a>, pilih produk dan ukuran, isi data, lalu kirim pesanan lewat WhatsApp.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-en="Is there a membership fee?">Ada biaya keanggotaan atau iuran?</summary>
-        <p data-en="It's free! Joining IB Bali costs nothing at all. Fees or tickets do apply to certain activities such as sports, watch parties, and special events.">Gratis! Bergabung dengan IB Bali tidak dipungut biaya sama sekali. Iuran atau HTM tentu ada untuk kegiatan tertentu seperti olahraga, nobar, dan acara tertentu.</p>
       </details>
     </div>
   </div>
@@ -1627,9 +1620,9 @@ if ('serviceWorker' in navigator) {
         </div>
       </div>
       <div>
-        <div class="foot-h" data-en="Want to Join?">Ingin Bergabung?</div>
-        <p class="foot-lede" style="margin-bottom:16px" data-en="Reach our Membership team on WhatsApp — we'll guide you all the way to official membership.">Hubungi Divisi Membership lewat WhatsApp — kami bantu dari awal sampai jadi anggota resmi.</p>
-        <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20gabung%20jadi%20anggota." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%27d%20like%20to%20become%20a%20member.">
+        <div class="foot-h" data-en="Have a Question?">Ada Pertanyaan?</div>
+        <p class="foot-lede" style="margin-bottom:16px" data-en="Ask about membership, events, or the Penya Card on WhatsApp — the IB Bali admin is happy to help.">Tanya keanggotaan, kegiatan, atau Kartu Penya lewat WhatsApp — admin IB Bali siap membantu.</p>
+        <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20bertanya." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%20have%20a%20question.">
           <!-- 15px, bukan 13px seperti ikon bergaris (Login): lambang WhatsApp
                ini glyph isi-penuh yang mengisi ~83% kotak 24-unitnya,
                sementara ikon bergaris melebar sampai ~92% karena tebal
