@@ -147,6 +147,9 @@
   .produk[hidden]{display:none;}
   .saring[hidden]{display:none;}
   .pesan-kosong{grid-column:1/-1; text-align:center; color:var(--muted); font-size:14px; padding:48px 0;}
+  .pesan-kosong h2{color:var(--navy-900); font-size:26px; margin:0 0 8px;}
+  .pesan-kosong p{max-width:38ch; margin:0 auto; font-size:15px; line-height:1.6;}
+  .pesan-kosong a{color:var(--red); font-weight:700;}
   /* Kerangka kartu selama katalog dimuat: bentuknya sama dengan kartu asli,
      jadi tidak ada yang melompat saat produk tiba. */
   .kerangka .p-foto, .kerangka i{background:linear-gradient(90deg,#E6E9F1 0%,#F1F3F8 50%,#E6E9F1 100%) 0 0/200% 100%; animation:kilau 1.3s linear infinite;}
@@ -585,6 +588,11 @@ var PRODUK = [];
       document.getElementById('grid').innerHTML = keadaan === 'memuat'
         ? '<p class="tersembunyi" role="status">' + (en() ? 'Loading catalogue…' : 'Memuat katalog…') + '</p>' +
           new Array(5).join('<div class="produk kerangka" aria-hidden="true"><div class="p-foto"></div><div class="p-isi"><i></i><i></i><i></i></div></div>')
+        : keadaan === 'siap'
+        ? '<div class="pesan-kosong"><h2>Stay tuned!</h2><p>' + (en()
+            ? 'New Indobarça Bali merchandise is coming soon. Be the first to know on Instagram'
+            : 'Artikel merchandise terbaru Indobarça Bali segera hadir. Pantau kabarnya di Instagram') +
+          ' <a href="https://www.instagram.com/ibbali.store" target="_blank" rel="noopener">@ibbali.store</a>.</p></div>'
         : '<p class="pesan-kosong">' + (en() ? 'The catalogue isn\'t available yet. Message our admin on WhatsApp.' : 'Katalog belum tersedia. Tanyakan ke admin lewat WhatsApp.') + '</p>';
       return;
     }
