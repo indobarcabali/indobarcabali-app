@@ -1129,15 +1129,24 @@ if ('serviceWorker' in navigator) {
   @media (prefers-reduced-motion:reduce){ .faq-item summary::after{transition:none;} }
 
   /* ================= AJAKAN ================= */
+  /* Meniru Kartu Penya di aplikasi (ui_kartu.html): warna dasar, perbandingan
+     sisi, dan sembilan tepi lambang yang sama. Polanya vektor dan tampil utuh
+     setinggi panel di kanan; teks di kiri, di bagian kartu yang gelap. */
   .ajak-photo{
-    height:420px; border-radius:8px; position:relative; overflow:hidden;
-    background:var(--navy-900) url(foto/cta.jpg) center/cover no-repeat;
-    display:flex; align-items:center; justify-content:center; text-align:center;
+    min-height:320px; border-radius:8px; display:flex; align-items:center;
+    background:#08122B url(foto/pita-kartu.svg) right center/auto 100% no-repeat;
   }
-  .ajak-inner{position:relative; z-index:2; padding:0 24px;}
-  .ajak-inner h2{color:#fff; font-size:clamp(24px,4vw,40px);}   /* HP 24px = judul section lain; desktop tetap menonjol */
-  .ajak-inner p{color:rgba(255,255,255,.85); font-size:15px; max-width:46ch; margin:14px auto 0;}
+  .ajak-inner{padding:40px;}
+  .ajak-inner h2{color:#fff; font-size:clamp(24px,4vw,40px); max-width:13em;}   /* HP 24px = judul section lain; desktop tetap menonjol */
+  .ajak-inner p{color:rgba(255,255,255,.85); font-size:15px; max-width:46ch; margin:14px 0 0;}
   .ajak-inner .btn{margin-top:24px;}
+  @media (max-width:560px){
+    .ajak-photo{min-height:auto; aspect-ratio:1000/630;}   /* auto: panel memanjang kalau teksnya tidak muat */
+    .ajak-inner{padding:24px 22px;}
+    .ajak-inner h2{max-width:10em;}
+    .ajak-inner p{font-size:14px; max-width:30ch; margin-top:10px;}
+    .ajak-inner .btn{margin-top:18px;}
+  }
 
   /* ================= FOOTER ================= */
   footer{background:var(--latar); padding:56px 0 32px;}
