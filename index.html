@@ -178,7 +178,7 @@ if ('serviceWorker' in navigator) {
        berbaris di satu garis. Dihitung dari 50% (lebar section, sudah tanpa
        scrollbar) BUKAN 100vw yang ikut menghitung scrollbar dan meleset
        ~8px di desktop. 558px = separuh 1116px isi. */
-    --tepi:max(32px, calc(50% - 558px));
+    --sisi:32px; --tepi:max(var(--sisi), calc(50% - 558px));
     /* Angka yang berdiri sebagai data (statistik, penomoran) pakai monospace
        sistem — tumpukan yang sama dengan nomor Kartu Penya di aplikasi. */
     --font-angka:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
@@ -234,7 +234,8 @@ if ('serviceWorker' in navigator) {
   }
   .permukaan{background:var(--bg);}
   img,svg{max-width:100%;}
-  .container{max-width:1180px;margin:0 auto;padding-left:32px;padding-right:32px;}
+  .container{max-width:1180px;margin:0 auto;padding-left:var(--sisi);padding-right:var(--sisi);}
+  @media (max-width:560px){ :root{--sisi:20px;} }
   section{position:relative;}
   /* Pemisah antar-section: strip biru/merah 50:50 sepanjang isi halaman.
      2px, bukan 1px — di layar rasio piksel 1:1 garis 1px kehilangan warnanya
@@ -387,7 +388,7 @@ if ('serviceWorker' in navigator) {
      empat tautan pendek muat sebaris dan langsung terlihat. */
   @media (max-width:760px){
     .topnav .row{display:grid; grid-template-columns:minmax(0,1fr) auto; row-gap:0;}
-    .navlinks{grid-row:2; grid-column:1/-1; gap:12px; justify-content:space-between; width:100%; max-width:420px; margin:0 auto; color:rgba(255,255,255,.88); text-shadow:0 1px 6px rgba(0,0,0,.6);}
+    .navlinks{grid-row:2; grid-column:1/-1; gap:clamp(12px,13vw - 26px,30px); justify-content:center; color:rgba(255,255,255,.88); text-shadow:0 1px 6px rgba(0,0,0,.6);}
     .navlinks a{margin:0;}
   }
   /* HP: ukuran merek sama dengan header store (36px/16px + tagline). Nama
@@ -464,7 +465,7 @@ if ('serviceWorker' in navigator) {
       rgba(5,12,38,.08) 70%,
       rgba(5,12,38,.5) 100%);
   }
-  .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 32px 28px;}
+  .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px var(--sisi) 28px;}
   .hero-text{text-align:center; max-width:640px; margin:0 auto;}
   .hero-text h1{color:#fff; font-family:'Bebas Neue','Familjen Grotesk',sans-serif; font-weight:400; letter-spacing:.01em; font-size:clamp(38px,11.8vw,78px); line-height:.95; text-shadow:0 2px 18px rgba(0,0,0,.35);}
   .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; line-height:1.5; margin:14px auto 0; max-width:48ch;}
@@ -476,7 +477,7 @@ if ('serviceWorker' in navigator) {
   .hero-stats .div{width:1px; height:30px; background:rgba(255,255,255,.25);}
   /* Statistik di bawah polaroid, di pita navy yang sama. Garis tipis di
      bawahnya memisahkan dari sponsor; jarak atas = bawah (26px). */
-  .hero-bawah{background:var(--latar); display:flex; flex-direction:column; align-items:center; gap:26px; padding:14px 32px 0;}
+  .hero-bawah{background:var(--latar); display:flex; flex-direction:column; align-items:center; gap:26px; padding:14px var(--sisi) 0;}
   .hero-bawah::after{content:''; align-self:stretch; width:100%; max-width:1116px; margin:0 auto; height:1px; background:rgba(255,255,255,.12);}
   .hero-bawah + .sponsor{padding-top:26px;}
   @media (max-width:700px){ .hero-bawah{padding-top:10px;} }
@@ -492,7 +493,7 @@ if ('serviceWorker' in navigator) {
   }
 
   /* ================= TENTANG ================= */
-  .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 32px;}
+  .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 var(--sisi);}
 
   /* ================= GALERI — tepat di bawah hero, di bidang navy yang sama.
      Foto tengah berbingkai polaroid; dua foto samping miring ke belakang
