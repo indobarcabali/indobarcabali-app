@@ -22,8 +22,6 @@
 </script>
 <style>
   @font-face{font-family:'Familjen Grotesk'; font-style:normal; font-weight:400 700; font-display:swap; src:url(aset/fg.woff2) format('woff2');}
-  @font-face{font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url(aset/inter.woff2) format('woff2');}
-  @font-face{font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url(aset/inter-400.woff2) format('woff2');}
   :root{
     --latar:#0A0E22; --navy-900:#071744; --navy:#0A1F62; --red:#E8253C; --yellow:#FDC52C;
     --bg:#F4F5F8; --paper:#FFFFFF; --ink:#0E1330; --muted:#5B6172; --line:#E7E9F2;
@@ -42,7 +40,7 @@
   body{margin:0; background:var(--latar); color:var(--ink); -webkit-font-smoothing:antialiased;
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
   .container{max-width:1180px; margin:0 auto; padding-left:32px; padding-right:32px;}
-  h1,h2,h3{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; letter-spacing:-.015em; margin:0; line-height:1.2; text-wrap:balance;}
+  h1,h2,h3{font-family:'Familjen Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:700; letter-spacing:-.01em; margin:0; line-height:1.2; text-wrap:balance;}
   /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
      14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
   p{margin:0; line-height:1.55; letter-spacing:-.01em;}
@@ -237,7 +235,7 @@
   .langkah li::before{content:counter(l); position:absolute; left:0; top:0; display:grid; place-items:center; width:32px; height:32px; border-radius:50%;
     background:var(--red); color:#fff; font-weight:800; font-size:14px; box-shadow:0 0 0 4px var(--bg);}
   .langkah li:not(:last-child)::after{content:''; position:absolute; left:15px; top:40px; bottom:8px; width:2px; border-radius:1px; background:#CDD2DF;}
-  .langkah b{display:block; color:var(--ink); font-size:15px; line-height:32px; margin-bottom:2px;}
+  .langkah b{display:block; font-family:'Familjen Grotesk',sans-serif; color:var(--ink); font-size:15px; line-height:32px; margin-bottom:2px;}
   @media (min-width:721px){
     .langkah{grid-template-columns:repeat(3,1fr); gap:28px;}
     .langkah li{padding:46px 0 0;}
@@ -305,10 +303,13 @@
   .foot-social{display:flex; gap:10px; margin-top:18px;}
   .foot-social a{width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center;}
   .foot-h{color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:15px;}
-  .foot-links{display:flex; flex-direction:column; gap:11px;}
+  /* Jarak antar-tautan 11px dijadikan padding, bukan gap: tampilannya sama,
+     tapi sela di antaranya ikut bisa diketuk. */
+  .foot-links{display:flex; flex-direction:column; margin:-5.5px 0;}
+  .foot-links a{padding:5.5px 0;}
   footer a{color:rgba(255,255,255,.6); text-decoration:none; font-size:13.5px;}
   footer a:hover{color:#fff;}
-  .foot-legal{display:flex; justify-content:space-between; padding:20px 0; font-size:12px; color:rgba(255,255,255,.4); border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; gap:10px;}
+  .foot-legal{display:flex; justify-content:space-between; padding:20px 0; font-size:12px; color:rgba(255,255,255,.62); border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; gap:10px;}
   /* Kolom ajakan diberi selebar penuh: pada dua kolom ia hanya dapat ~147px
      sementara tombolnya butuh ~167px, jadi tombol itu menyembul keluar
      kolomnya. Sekaligus wajar — isinya ajakan, bukan daftar tautan. */

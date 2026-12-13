@@ -65,6 +65,8 @@
     b = /^(id|in)\b/.test(l) || /bot|crawl|spider/i.test(navigator.userAgent) ? 'id' : 'en';
   }
   document.documentElement.lang = b;
+  /* Foto jauh di bawah baru diunduh saat didekati (lihat html.tunda di CSS). */
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('tunda');
 })();
 
 /* Didaftarkan setelah event load supaya tidak berebut jaringan dengan cat
@@ -159,10 +161,6 @@ if ('serviceWorker' in navigator) {
     font-family:'Familjen Grotesk'; font-style:normal; font-weight:400 700;
     font-display:swap; src:url(aset/fg.woff2) format('woff2');
   }
-  @font-face{
-    font-family:'Inter'; font-style:normal; font-weight:700;
-    font-display:swap; src:url(aset/inter.woff2) format('woff2');
-  }
 
   :root{
     /* --latar: navy tua footer, dipakai juga untuk latar halaman, bilah
@@ -216,6 +214,10 @@ if ('serviceWorker' in navigator) {
   .muncul{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
   .muncul.tampak{opacity:1; transform:none;}
   @media (prefers-reduced-motion:reduce){ .muncul{opacity:1; transform:none; transition:none;} }
+  /* Foto latar tidak mengenal loading="lazy". Kelas .tunda dipasang skrip di
+     <head>; skrip bawah memberi .dekat ±1 layar sebelum section-nya tampak.
+     Tanpa JS kelasnya tidak ada dan semua foto dimuat seperti biasa. */
+  html.tunda section:not(.dekat) :is(.keg-foto,.store-poster,.ajak-photo){background-image:none;}
   /* Latar body sengaja NAVY, sewarna splash dan hero — bukan warna permukaan
      section terang di bawahnya. Di mode aplikasi iOS, pita di belakang home
      indicator (dan area pantulan elastis) dicat sistem memakai warna latar
@@ -248,14 +250,20 @@ if ('serviceWorker' in navigator) {
   .galeri::before,.sponsor::before,.sponsor + section::before{content:none;}
 
   /* Judul dan nama di kartu memakai keluarga huruf yang sama. */
-  h1,h2,h3,.keg-pill .nm,.tw-nm{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-weight:700; letter-spacing:-.015em;
+  h1,h2,h3,.keg-pill .nm,.tw-nm,.eyebrow{
+    font-family:'Familjen Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:700; letter-spacing:-.01em;
   }
   /* 1.2 eksplisit: tanpa ini judul memakai 'normal' bawaan font, yang
      berbeda per perangkat. Hero h1 (besar) tetap 1.1 di aturannya sendiri. */
   h1,h2,h3{margin:0; line-height:1.2; text-wrap:balance;}
   .eyebrow,.sponsor-label{line-height:1.2;}
+  /* Sambutan hero saja yang memakai Bebas Neue (SIL OFL 1.1): judul lain
+     Familjen Grotesk supaya halaman tidak serba huruf besar. */
+  @font-face{
+    font-family:'Bebas Neue'; font-style:normal; font-weight:400;
+    font-display:swap; src:url(aset/bebas.woff2) format('woff2');
+  }
   /* Teks isi 1.55 / −0.01em: rentang standar web sekarang. Huruf sistem di
      14–16px sudah ditata pas oleh pembuatnya, jadi dirapatkan tipis saja. */
   p{margin:0; line-height:1.55; letter-spacing:-.01em;}
@@ -291,6 +299,15 @@ if ('serviceWorker' in navigator) {
   .btn-kuning:hover{filter:brightness(.95);}
   .btn-outline{background:transparent; color:var(--ink); border-color:var(--line);}
   .btn-outline:hover{border-color:var(--ink);}
+
+  /* Area sentuh ±44px tanpa membesarkan tombolnya: bidang tak terlihat yang
+     menjulur keluar tepinya. Jarak samping dijaga kecil supaya bidang dua
+     tombol bersebelahan (EN + Login) tidak bertumpuk. */
+  .btn,.bahasa,.learn,.foot-social a,.sponsor-logo a{position:relative;}
+  .btn::after,.bahasa::after,.learn::after,.foot-social a::after,.sponsor-logo a::after{content:''; position:absolute; inset:-5px -3px;}
+  .learn::after{inset:-12px 0;}
+  .foot-social a::after{inset:-6px -5px;}
+  .sponsor-logo a::after{inset:-8px;}
 
   .arrow-circ{
     width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:none;
@@ -364,9 +381,15 @@ if ('serviceWorker' in navigator) {
   .bahasa[hidden]{display:none;}
   .bahasa:hover{background:rgba(255,255,255,.14);}
   .navlinks{display:flex; gap:30px; font-size:13.5px; font-weight:700; color:rgba(255,255,255,.75);}
-  .navlinks a{color:inherit; text-decoration:none;}
+  .navlinks a{color:inherit; text-decoration:none; padding:14px 0; margin:-14px 0;}
   .navlinks a:hover{color:#fff;}
-  @media (max-width:760px){ .navlinks{display:none;} }
+  /* HP: menu jadi baris sendiri di bawah logo, bukan tombol garis-tiga —
+     empat tautan pendek muat sebaris dan langsung terlihat. */
+  @media (max-width:760px){
+    .topnav .row{display:grid; grid-template-columns:minmax(0,1fr) auto; row-gap:0;}
+    .navlinks{grid-row:2; grid-column:1/-1; gap:12px; justify-content:space-between; width:100%; max-width:420px; margin:0 auto; color:rgba(255,255,255,.88); text-shadow:0 1px 6px rgba(0,0,0,.6);}
+    .navlinks a{margin:0;}
+  }
   /* HP: ukuran merek sama dengan header store (36px/16px + tagline). Nama
      satu baris; supaya muat di samping EN + Login, aturan sempitnya pun
      disalin dari store (EN tanpa bola dunia, jarak lebih rapat). */
@@ -384,6 +407,7 @@ if ('serviceWorker' in navigator) {
     :is(.topnav,.minibar) .brand{gap:7px;} :is(.topnav,.minibar) .brand-logo{width:32px; height:32px;}
     :is(.topnav,.minibar) .brand-name{font-size:13px; letter-spacing:.02em;}
     .bahasa{padding:0 6px;}
+    .nav-aksi .btn{padding:9px 11px;}
   }
 
   /* ================= MINIBAR — nav di hero ikut tergulung habis, jadi
@@ -442,7 +466,7 @@ if ('serviceWorker' in navigator) {
   }
   .hero-inner{position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 32px 28px;}
   .hero-text{text-align:center; max-width:640px; margin:0 auto;}
-  .hero-text h1{color:#fff; font-size:clamp(30px,5vw,50px); line-height:1.1; text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .hero-text h1{color:#fff; font-family:'Bebas Neue','Familjen Grotesk',sans-serif; font-weight:400; letter-spacing:.01em; font-size:clamp(38px,11.8vw,78px); line-height:.95; text-shadow:0 2px 18px rgba(0,0,0,.35);}
   .hero-text p{color:rgba(255,255,255,.88); font-size:15.5px; line-height:1.5; margin:14px auto 0; max-width:48ch;}
   .hero-cta{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center;}
   .hero-stats{display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap;}
@@ -457,9 +481,15 @@ if ('serviceWorker' in navigator) {
   .hero-bawah + .sponsor{padding-top:26px;}
   @media (max-width:700px){ .hero-bawah{padding-top:10px;} }
   /* HP: 520px, bukan hampir selayar, supaya judul About sudah mengintip di layar pertama. */
-  /* HP: foto dinaikkan 30px — tangan teratas berhenti tepat di bawah tombol
-     Login. Celah di dasar foto tertutup gradasi --latar. */
-  @media (max-width:640px){ .hero-photo{height:auto; min-height:520px; background-color:var(--latar); background-position:center calc(50% - 30px);} }
+  /* HP: foto setinggi 520px diturunkan 22px, supaya kepala dan tangan
+     teratas mulai di bawah baris menu. Celah di atas dan dasar foto
+     tertutup gradasi --latar. */
+  @media (max-width:640px){
+    .hero-photo{height:auto; min-height:560px; background-color:var(--latar); background-size:auto 520px; background-position:center 22px;}
+    .hero-photo::after{background:linear-gradient(0deg,
+      var(--latar) 0%, var(--latar) 4%, rgba(5,12,38,.86) 20%, rgba(5,12,38,.58) 38%,
+      rgba(5,12,38,.12) 58%, rgba(5,12,38,.12) 76%, rgba(8,13,34,.72) 88%, var(--latar) 96%);}
+  }
 
   /* ================= TENTANG ================= */
   .about-text{max-width:62ch; margin:0 auto; text-align:center; padding:0 32px;}
@@ -490,8 +520,8 @@ if ('serviceWorker' in navigator) {
   .sponsor-grup{display:flex; flex-direction:column; align-items:center; gap:18px;}
   .sponsor-grup + .sponsor-grup{padding-left:56px; border-left:1px solid rgba(255,255,255,.12);}
   /* Tipis dan huruf biasa seperti label sponsor situs Barça. Font sistem
-     (SF/Roboto) tebal 400 — Inter di halaman ini hanya dimuat tebal 700. */
-  .sponsor-label{font-size:10.5px; font-weight:400; letter-spacing:.01em; color:rgba(255,255,255,.65);}
+     (SF/Roboto) tebal 400. */
+  .sponsor-label{font-size:11px; font-weight:400; letter-spacing:.01em; color:rgba(255,255,255,.65);}
   .sponsor-logo{display:flex; justify-content:center; align-items:center; gap:22px 44px;}
   /* Abu-abu redup seperti deretan sponsor di situs Barça: putih .65 di
      atas --latar jadi ±#A6A8AF — terbaca, tapi tidak bersaing dengan foto
@@ -574,7 +604,7 @@ if ('serviceWorker' in navigator) {
   /* Satu kartu untuk laga utama + laga berikutnya; pembatasnya garis tipis
      menjorok selebar garis "Away" di kartu utama (lihat .jb::before). */
   #jadwal-list{
-    background:var(--paper); border:1px solid var(--line); border-radius:20px;
+    background:var(--paper); border:1px solid var(--line); border-radius:8px;
     overflow:hidden; transition:border-color .3s ease;
   }
   .jh{padding:24px 20px 20px; text-align:center;}
@@ -826,7 +856,7 @@ if ('serviceWorker' in navigator) {
   .kl-tab{display:none;}
   .kl-pil{
     flex:1 1 0; min-width:0; display:flex; align-items:center; gap:9px; text-align:left;
-    padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--paper);
+    padding:12px; border:1px solid var(--line); border-radius:6px; background:var(--paper);
     color:var(--navy-900); font:inherit; font-weight:800; font-size:13.5px; line-height:1.25; cursor:pointer;
   }
   .kl-pil[hidden]{display:none;}
@@ -844,7 +874,7 @@ if ('serviceWorker' in navigator) {
      ±384px dua chip berdampingan tak sampai segitu — tanda + keluar kotak.
      Di layar sesempit itu chip ditumpuk, masing-masing selebar penuh. */
   @media (max-width:384px){ .kl-tab{flex-direction:column;} .kl-pil{flex:none;} }
-  .kl{min-width:0; border:1px solid var(--line); border-radius:14px; background:var(--paper); overflow:hidden;}
+  .kl{min-width:0; border:1px solid var(--line); border-radius:6px; background:var(--paper); overflow:hidden;}
   .kl summary{
     cursor:pointer; list-style:none; display:flex; align-items:center;
     justify-content:space-between; gap:16px; padding:15px 18px;
@@ -860,7 +890,7 @@ if ('serviceWorker' in navigator) {
   .kl[open] summary::after{transform:rotate(45deg);}
   .kl-tabel{width:100%; border-collapse:collapse; font-size:13.5px;}
   .kl-tabel th{
-    text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    text-align:left; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
     color:var(--muted); font-weight:800; padding:10px 8px; border-top:1px solid var(--line);
   }
   .kl-tabel td{padding:9px 8px; border-top:1px solid var(--line); color:var(--ink);}
@@ -921,10 +951,10 @@ if ('serviceWorker' in navigator) {
   .upcoming .head{margin-bottom:16px;}
   .upcoming h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900);}
   .upcoming .head p{color:var(--muted); font-size:15px; margin-top:8px; max-width:46ch;}
-  .keg-foot{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .keg-foot{display:flex; align-items:center; justify-content:space-between; gap:12px;}
   .keg-nav{display:flex; gap:10px; flex:none;}
   .keg-nav button{
-    width:40px; height:40px; border-radius:50%; flex:none; padding:0; font:inherit;
+    width:44px; height:44px; border-radius:50%; flex:none; padding:0; font:inherit;
     border:1.5px solid var(--line); background:var(--paper); color:var(--ink);
     display:grid; place-items:center; cursor:pointer;
     transition:background .15s ease, border-color .15s ease;
@@ -953,7 +983,7 @@ if ('serviceWorker' in navigator) {
   .keg-card{flex:0 0 auto; width:290px; scroll-snap-align:start; padding-bottom:24px; transition:opacity .3s ease;}
   .keg-card.samar{opacity:.3;}
   @media (prefers-reduced-motion:reduce){ .keg-card{transition:none;} }
-  .keg-foto{aspect-ratio:4/5; border-radius:20px; position:relative; overflow:hidden; background:var(--navy-900) center/cover no-repeat;}
+  .keg-foto{aspect-ratio:4/5; border-radius:8px; position:relative; overflow:hidden; background:var(--navy-900) center/cover no-repeat;}
   .keg-foto .arrow-circ{position:absolute; top:16px; left:16px; z-index:2;}
   .keg-foto.k1{background-image:url(foto/keg1-funfutsal.jpg);}
   .keg-foto.k2{background-image:url(foto/keg2-minisoccer.jpg);}
@@ -965,7 +995,7 @@ if ('serviceWorker' in navigator) {
      terpotong garis lurus. 24 + 8 dari scroller = 32px. */
   .keg-pill{
     position:relative; z-index:2; margin:-26px 14px 0; background:var(--paper);
-    border-radius:14px; padding:13px 16px; box-shadow:0 12px 26px rgba(7,23,68,.14);
+    border-radius:6px; padding:13px 16px; box-shadow:0 12px 26px rgba(7,23,68,.14);
   }
   .keg-pill .nm{font-size:16px; color:var(--navy-900);}
   .keg-pill .meta{font-size:12px; color:var(--muted); margin-top:4px; line-height:1.5;}
@@ -975,28 +1005,33 @@ if ('serviceWorker' in navigator) {
     .keg-scroll{gap:14px;}
   }
 
-  /* ================= IB BALI STORE — enam kotak 4:5 rapat seperti feed
-     Instagram: sudut siku dan jarak 3px. Tujuan kliknya memang Instagram,
-     jadi susunan serupa membuat perpindahannya terasa menyambung. ====== */
-  .store-grid{display:grid; grid-template-columns:.9fr 1.5fr; gap:40px; align-items:center;}
-  .store h2{font-size:clamp(24px,3.4vw,32px); color:var(--navy-900); line-height:1.2;}
-  .store .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
-  .store p{color:var(--muted); font-size:15px; margin-top:12px; max-width:44ch;}
-  .store p + p{margin-top:14px;}
-  /* Tetap 3 kolom sampai layar tersempit — begitu jadi 2 atau 1 kolom,
-     kesan "feed" hilang dan berubah jadi daftar produk biasa. */
-  .store-feed{display:grid; grid-template-columns:repeat(3,1fr); gap:3px;}
-  .store-foto{aspect-ratio:4/5; position:relative; overflow:hidden; background:var(--navy-900) center/cover no-repeat;}
-  .store-foto.s1{background-image:url(foto/store1.jpg);}
-  .store-foto.s2{background-image:url(foto/store2.jpg);}
-  .store-foto.s3{background-image:url(foto/store3.jpg);}
-  .store-foto.s4{background-image:url(foto/store4.jpg);}
-  .store-foto.s5{background-image:url(foto/store5.jpg);}
-  .store-foto.s6{background-image:url(foto/store6.jpg);}
-  /* .btn itu inline-flex, dan margin auto tidak memusatkan elemen inline —
-     makanya dipaksa flex + fit-content. */
-  .store-aksi{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px;}
-  @media (max-width:820px){ .store-grid{grid-template-columns:1fr;} }
+  /* ================= IB BALI STORE — satu poster, satu tujuan: /store ====== */
+  .store-poster{
+    position:relative; height:420px; border-radius:8px; overflow:hidden; display:flex; align-items:flex-end;
+    background:#071032 url(foto/store-poster.webp) center 40%/cover no-repeat;
+  }
+  .store-poster::before{content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(7,16,50,.88),rgba(7,16,50,.45) 45%,transparent 75%);}
+  .store-isi{position:relative; padding:40px;}
+  .store .eyebrow{font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--yellow); margin-bottom:10px;}
+  .store h2{color:#fff; font-size:clamp(28px,4vw,42px); max-width:13ch;}
+  .store p{color:rgba(255,255,255,.88); font-size:15px; margin-top:12px; max-width:26ch;}
+  .store-aksi{display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-top:20px;}
+  .store-aksi .btn{font-size:14px; padding:12px 22px; min-height:46px;}
+  .store-ig{display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#fff; font-size:13px; font-weight:700; text-decoration:none;}
+  .store-ig:hover{text-decoration:underline;}
+  .store-ig svg{flex:none;}
+  .store-poster a:focus-visible{outline-color:#fff;}
+  /* HP: foto di atas, teks di bidang navy di bawahnya — kalau teks menimpa
+     foto penuh, jerseynya tertutup. Teks selalu mulai 304px dari atas dan
+     kartunya yang memanjang, jadi baris tambahan tidak naik menimpa foto. */
+  @media (max-width:700px){
+    .store-poster{height:auto; padding-top:304px; background-size:max(100%,493px) auto; background-position:66% 0;}
+    .store-poster::before{background:linear-gradient(transparent 230px,#071032 368px);}
+    .store-isi{padding:22px; min-width:0;}
+    .store-aksi{column-gap:12px;}
+    .store-aksi .btn{padding:12px 18px;}
+    .store p{font-size:14px; max-width:none;}
+  }
 
   /* ================= APLIKASI ANGGOTA ================= */
   .tawaran-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:center;}
@@ -1015,7 +1050,7 @@ if ('serviceWorker' in navigator) {
 
   /* ================= LIGA ================= */
   .liga-panel{
-    border-radius:20px; overflow:hidden; position:relative; min-height:300px;
+    border-radius:8px; overflow:hidden; position:relative; min-height:300px;
     background:linear-gradient(150deg,var(--navy-900) 0%,var(--navy) 100%);
     display:flex; align-items:center; padding:52px;
   }
@@ -1031,7 +1066,7 @@ if ('serviceWorker' in navigator) {
      jadi jeda ritme. Isinya lebih lebar daripada teks IFL dulu. */
   .agenda-inner{max-width:none; width:100%;}
   .agenda-list{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
-  .agenda-item{display:flex; align-items:center; gap:16px; padding:14px 16px; border-radius:14px;
+  .agenda-item{display:flex; align-items:center; gap:16px; padding:14px 16px; border-radius:6px;
     background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);}
   .agenda-tgl{flex:none; width:52px; text-align:center; color:#fff; line-height:1.05;}
   .agenda-tgl b{display:block; font-size:24px; font-family:var(--font-angka);}
@@ -1085,6 +1120,7 @@ if ('serviceWorker' in navigator) {
   }
   .faq-item[open] summary::after{transform:rotate(45deg);}
   .faq-item p{margin:-2px 0 14px; padding-right:34px; color:var(--muted); font-size:14px; line-height:1.6;}
+  .faq-item p a{color:var(--red-700); font-weight:700;}
   /* Di layar lebar judul FAQ pindah ke kiri: daftar tidak lagi menunggu di
      bawah judul, jadi tinggi section tinggal tinggi daftarnya. */
   @media (min-width:900px){
@@ -1095,7 +1131,7 @@ if ('serviceWorker' in navigator) {
 
   /* ================= AJAKAN ================= */
   .ajak-photo{
-    height:420px; border-radius:20px; position:relative; overflow:hidden;
+    height:420px; border-radius:8px; position:relative; overflow:hidden;
     background:var(--navy-900) url(foto/cta.jpg) center/cover no-repeat;
     display:flex; align-items:center; justify-content:center; text-align:center;
   }
@@ -1113,10 +1149,13 @@ if ('serviceWorker' in navigator) {
   .foot-social{display:flex; gap:10px; margin-top:18px;}
   .foot-social a{width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.08); display:grid; place-items:center;}
   .foot-h{color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; margin-bottom:15px;}
-  .foot-links{display:flex; flex-direction:column; gap:11px;}
+  /* Jarak antar-tautan 11px dijadikan padding, bukan gap: tampilannya sama,
+     tapi sela di antaranya ikut bisa diketuk. */
+  .foot-links{display:flex; flex-direction:column; margin:-5.5px 0;}
+  .foot-links a{padding:5.5px 0;}
   footer a{color:rgba(255,255,255,.6); text-decoration:none; font-size:13.5px;}
   footer a:hover{color:#fff;}
-  .foot-legal{display:flex; justify-content:space-between; padding:20px 0; font-size:12px; color:rgba(255,255,255,.4); border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; gap:10px;}
+  .foot-legal{display:flex; justify-content:space-between; padding:20px 0; font-size:12px; color:rgba(255,255,255,.62); border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; gap:10px;}
   /* Kolom ajakan diberi selebar penuh: pada dua kolom ia hanya dapat ~147px
      sementara tombolnya butuh ~167px, jadi tombol itu menyembul keluar
      kolomnya. Sekaligus wajar — isinya ajakan, bukan daftar tautan. */
@@ -1190,7 +1229,7 @@ if ('serviceWorker' in navigator) {
         <h1>BIENVENIDOS CULÉS!</h1>
         <p data-en="Hola semeton! Join the official Penya Indobarça Bali chapter — founded in 2012 and recognised by Barça Penyes (FC Barcelona's official supporters' clubs).">Hola semeton! Ayo bergabung bersama komunitas resmi Penya Indobarça chapter Bali — berdiri sejak 2012, dan diakui oleh Barça Penyes (Supporter resmi FC Barcelona).</p>
         <div class="hero-cta">
-          <a class="btn btn-kuning" href="https://wa.me/6289683532476" data-en="Become a Member">Gabung Jadi Anggota</a>
+          <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20gabung%20jadi%20anggota." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%27d%20like%20to%20become%20a%20member." data-en="Become a Member">Gabung Jadi Anggota</a>
         </div>
       </div>
     </div>
@@ -1249,7 +1288,7 @@ if ('serviceWorker' in navigator) {
 <section class="about muncul" id="tentang">
   <div class="about-text">
     <div class="eyebrow" data-en="About Us">Tentang Kami</div>
-    <h2 data-en="Més Que Un Comunitat <span class='h2-sub'>(More Than Just a Community)</span>">Més Que Un Comunitat <span class="h2-sub">(Lebih dari Sekedar Komunitas)</span></h2>
+    <h2 data-en="Més Que Un Comunitat <span class='h2-sub'>(More Than Just a Community)</span>">Més Que Un Comunitat <span class="h2-sub">(Lebih dari Sekadar Komunitas)</span></h2>
     <div class="about-body">
       <p data-en="<strong>Indobarça Bali</strong> is the official FC Barcelona supporters' community based in Bali. We believe being a Culer isn't just about watching matches — it's the togetherness we carry onto the futsal court, to the watch-party screen, and the other fun events we run every season."><strong>Indobarça Bali</strong> adalah komunitas resmi penggemar FC Barcelona yang berbasis di Bali. Kami percaya jadi Culer bukan cuma soal nonton pertandingan — tapi kebersamaan yang terbawa sampai ke lapangan futsal, layar nobar, dan event seru lainnya yang kami jalankan setiap musim.</p>
       <p data-en="Whatever your background, as long as Blaugrana runs in your blood, this is your home.">Apa pun latar belakangnya, selama Blaugrana mengalir di darah, di sinilah rumahnya.</p>
@@ -1390,32 +1429,26 @@ if ('serviceWorker' in navigator) {
 
 <!-- ================= IB BALI STORE ================= -->
 <section class="store muncul" id="store">
-  <div class="container store-grid">
-    <div>
-      <div class="eyebrow">IB Bali Official Store</div>
-      <h2 data-en="More Than an Identity">Lebih dari sebuah Identitas</h2>
-      <p data-en="The official IB Bali Store merchandise collection is part of our identity and pride in the community we love — jerseys, T-shirts, scarves, and official Indobarça Bali jackets.">Koleksi merchandise resmi IB Bali Store hadir sebagai bagian dari identitas dan kebanggaan kita terhadap komunitas yang kita cintai seperti Jersey, T-shirt, syal, hingga jaket resmi Indobarça Bali.</p>
-      <p data-en="Browse the full catalogue and order online at the IB Bali Store, or follow @ibbali.store on Instagram for new drops. Grab yours now, wear your identity, and show that we're more than a community.">Lihat katalog lengkapnya dan pesan langsung di IB Bali Store online, atau ikuti Instagram @ibbali.store untuk koleksi terbaru. Koleksi sekarang, kenakan identitasmu, dan tunjukkan bahwa kita lebih dari sebuah Komunitas.</p>
-    </div>
-    <div>
-      <div class="store-feed">
-        <div class="store-foto s1" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
-        <div class="store-foto s2" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
-        <div class="store-foto s3" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
-        <div class="store-foto s4" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
-        <div class="store-foto s5" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
-        <div class="store-foto s6" role="img" aria-label="Merchandise resmi IB Bali Store" data-en-label="Official IB Bali Store merchandise"></div>
-      </div>
-      <div class="store-aksi">
-      <a class="btn btn-primary" href="/store">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-        <span data-en="Order Now!">Pesan Sekarang</span>
-      </a>
-      <a class="btn btn-outline" href="https://www.instagram.com/ibbali.store"
-         target="_blank" rel="noopener" aria-label="Instagram IB Bali Store, @ibbali.store">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-        @ibbali.store
-      </a>
+  <div class="container">
+    <div class="store-poster">
+      <div class="store-isi">
+        <div class="eyebrow">IB Bali Official Store</div>
+        <h2 data-en="More Than an Identity">Lebih dari sebuah Identitas</h2>
+        <p data-en="Official jerseys, jackets, and scarves.">Jersey, jaket, dan syal resmi Indobarça Bali.</p>
+        <div class="store-aksi">
+          <!-- Selama katalog kosong. Begitu produk tampil, kembalikan ke:
+               href="/store" tanpa target/rel/aria-label, teks "Lihat Koleksi" / "Shop Now". -->
+          <a class="btn btn-kuning" href="https://www.instagram.com/ibbali.store" target="_blank" rel="noopener"
+             aria-label="Segera Hadir, ikuti kabarnya di Instagram" data-en-label="Coming Soon, follow the news on Instagram">
+            <span data-en="Coming Soon">Segera Hadir</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="store-ig" href="https://www.instagram.com/ibbali.store"
+             target="_blank" rel="noopener" aria-label="Instagram IB Bali Store, @ibbali.store">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            @ibbali.store
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -1474,7 +1507,7 @@ if ('serviceWorker' in navigator) {
           <p class="agenda-kosong" data-en="Loading events…">Memuat agenda…</p>
         </div>
         <div class="liga-cta"><a class="btn btn-kuning" href="https://indobarcabali.id/app/" data-en="Register via the App">Daftar lewat Aplikasi</a></div>
-        <p class="agenda-nb"><span data-en="Registration is for members only. Not a member yet? <a href='https://wa.me/6289683532476'>Chat with our Membership team</a>.">Pendaftaran khusus anggota. Belum jadi anggota? <a href="https://wa.me/6289683532476">Chat Divisi Membership</a>.</span><span id="agenda-waktu"></span></p>
+        <p class="agenda-nb"><span data-en="Registration is for members only. Not a member yet? <a href='https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%27d%20like%20to%20become%20a%20member.'>Chat with our Membership team</a>.">Pendaftaran khusus anggota. Belum jadi anggota? <a href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20gabung%20jadi%20anggota.">Chat Divisi Membership</a>.</span><span id="agenda-waktu"></span></p>
       </div>
     </div>
   </div>
@@ -1527,7 +1560,7 @@ if ('serviceWorker' in navigator) {
       </details>
       <details class="faq-item">
         <summary data-en="How do I order IB Bali Store merchandise?">Bagaimana cara pesan merchandise IB Bali Store?</summary>
-        <p data-en="All collections and how to order are announced on the official IB Bali Store Instagram, @ibbali.store / @indobarca_bali.">Semua koleksi dan cara pemesanannya diumumkan lewat Instagram resmi IB Bali Store, @ibbali.store / @indobarca_bali.</p>
+        <p data-en="New collections are announced on Instagram @ibbali.store. Once products are available, open the <a href='/store'>IB Bali Store</a>, choose a product and size, fill in your details, then send your order via WhatsApp.">Koleksi terbaru diumumkan di Instagram @ibbali.store. Saat produk tersedia, buka <a href="/store">IB Bali Store</a>, pilih produk dan ukuran, isi data, lalu kirim pesanan lewat WhatsApp.</p>
       </details>
       <details class="faq-item">
         <summary data-en="Is there a membership fee?">Ada biaya keanggotaan atau iuran?</summary>
@@ -1544,7 +1577,7 @@ if ('serviceWorker' in navigator) {
       <div class="ajak-inner">
         <h2 data-en="Ready to Join Indobarça Bali?">Siap Gabung Bersama Indobarça Bali?</h2>
         <p data-en="A community that keeps members connected, active, and always with a reason to get together.">Komunitas yang bikin anggota tetap terhubung, aktif, dan selalu punya alasan buat kumpul.</p>
-        <a class="btn btn-kuning" href="https://wa.me/6289683532476" data-en="Become a Member">Gabung Jadi Anggota</a>
+        <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20gabung%20jadi%20anggota." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%27d%20like%20to%20become%20a%20member." data-en="Become a Member">Gabung Jadi Anggota</a>
       </div>
     </div>
   </div>
@@ -1591,7 +1624,7 @@ if ('serviceWorker' in navigator) {
       <div>
         <div class="foot-h" data-en="Want to Join?">Ingin Bergabung?</div>
         <p class="foot-lede" style="margin-bottom:16px" data-en="Reach our Membership team on WhatsApp — we'll guide you all the way to official membership.">Hubungi Divisi Membership lewat WhatsApp — kami bantu dari awal sampai jadi anggota resmi.</p>
-        <a class="btn btn-kuning" href="https://wa.me/6289683532476">
+        <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20gabung%20jadi%20anggota." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%27d%20like%20to%20become%20a%20member.">
           <!-- 15px, bukan 13px seperti ikon bergaris (Login): lambang WhatsApp
                ini glyph isi-penuh yang mengisi ~83% kotak 24-unitnya,
                sementara ikon bergaris melebar sampai ~92% karena tebal
@@ -2090,6 +2123,17 @@ if ('serviceWorker' in navigator) {
     }
   }
 
+  if ('IntersectionObserver' in window) {
+    var pengawasFoto = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('dekat');
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: '400px 0px' });
+    document.querySelectorAll('.upcoming,.store,.ajak').forEach(function (s) { pengawasFoto.observe(s); });
+  }
+
   var rel = document.getElementById('keg-scroll');
   var prev = document.getElementById('keg-prev');
   var next = document.getElementById('keg-next');
@@ -2223,6 +2267,10 @@ if ('serviceWorker' in navigator) {
     document.querySelectorAll('[data-en-label]').forEach(function (el) {
       if (el.dataset.asliLabel == null) el.dataset.asliLabel = el.getAttribute('aria-label');
       el.setAttribute('aria-label', en ? el.dataset.enLabel : el.dataset.asliLabel);
+    });
+    document.querySelectorAll('[data-en-href]').forEach(function (el) {
+      if (el.dataset.asliHref == null) el.dataset.asliHref = el.getAttribute('href');
+      el.setAttribute('href', en ? el.dataset.enHref : el.dataset.asliHref);
     });
     document.title = JUDUL[en ? 'en' : 'id'];
     // Label tombol ditulis dalam bahasa TUJUAN, supaya terbaca oleh orang
