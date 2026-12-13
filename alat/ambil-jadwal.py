@@ -35,31 +35,46 @@ AKAR = pathlib.Path(__file__).resolve().parent.parent
 TUJUAN = AKAR / 'jadwal.json'
 CREST = AKAR / 'crest'
 
-# --- Sumber kedua: TheSportsDB, mengisi yang TIDAK ADA di paket gratis
+# --- Sumber kedua: ESPN, mengisi yang TIDAK ADA di paket gratis
 # football-data.org — Copa del Rey, Supercopa de España, laga persahabatan.
-# Dipastikan lewat pengujian langsung, bukan dokumentasi: paket gratis
-# football-data.org terbukti TIDAK mengembalikan laga-laga itu sama sekali.
 #
-# Kunci "3" adalah kunci UJI publik TheSportsDB, dibagi bersama semua
-# pengguna gratis — bukan kunci produksi. Karena itu sumber ini best-effort
-# murni: dibungkus try/except Exception yang luas (bukan jenis per-jenis
-# seperti football-data di bawah), dan kegagalannya TIDAK PERNAH menjatuhkan
-# keseluruhan pengambilan. football-data.org tetap sumber utama.
-TSDB_TIM = 133739   # id FC Barcelona di TheSportsDB
-TSDB_KUNCI = '3'
-TSDB_WAKTU = 10     # detik — pendek: sumber opsional tidak boleh menyandera Action
+# Sebelumnya TheSportsDB. Kunci umumnya ("3") dimatikan permanen oleh mereka,
+# dan karena sumber ini boleh gagal, Copa del Rey hilang dari landing tanpa
+# ada yang tahu. Kunci penggantinya hanya memberi SATU laga berikutnya.
+#
+# Alamat ESPN ini tanpa kunci tetapi juga tidak resmi, jadi tetap best-effort:
+# gagal satu kompetisi tidak menjatuhkan yang lain maupun football-data.org.
+ESPN_TIM = '83'     # id FC Barcelona di ESPN
+ESPN_WAKTU = 10     # detik — pendek: sumber opsional tidak boleh menyandera Action
 
-# Daftar IZIN, bukan daftar larang: hanya liga di sini yang diterima dari
-# TheSportsDB. LaLiga dan Liga Champions SENGAJA tidak masuk — itu sudah
-# ditangani football-data.org dengan data lebih kaya (matchday, TLA resmi),
-# dan mengizinkannya di sini berisiko menduplikasi laga yang sama dari dua
-# sumber sekaligus.
+# LaLiga dan Liga Champions SENGAJA tidak ada: sudah ditangani
+# football-data.org dengan data lebih kaya (matchday, TLA resmi).
+ESPN_KOMPETISI = {
+    'esp.copa_del_rey': 'Copa del Rey',
+    'esp.super_cup': 'Supercopa',
+    'club.friendly': 'Laga Persahabatan',
+    'uefa.super_cup': 'Piala Super Eropa',
+    'fifa.cwc': 'Piala Dunia Antarklub',
+}
+# --- Cadangan: TheSportsDB, HANYA dipanggil kalau ada kompetisi ESPN yang
+# gagal. Kunci gratis "123" memberi satu laga Barça berikutnya saja, jadi laga
+# piala baru tertangkap saat ia memang laga terdekat.
+TSDB_URL = 'https://www.thesportsdb.com/api/v1/json/123/eventsnext.php?id=133739'
+TSDB_TIM = '133739'
 TSDB_KOMPETISI = {
-    'Club Friendlies': 'Laga Persahabatan',
     'Copa del Rey': 'Copa del Rey',
     'Supercopa de Espana': 'Supercopa',
+    'Club Friendlies': 'Laga Persahabatan',
     'UEFA Super Cup': 'Piala Super Eropa',
     'FIFA Club World Cup': 'Piala Dunia Antarklub',
+}
+# Dimainkan di tempat netral. ESPN tetap menandainya kandang (neutralSite-nya
+# salah untuk Supercopa 2027 di Istanbul), padahal Barça tidak main di rumah.
+NETRAL = {'Supercopa', 'Piala Super Eropa', 'Piala Dunia Antarklub'}
+ESPN_BABAK = {
+    'Round of 64': '64 Besar', 'Round of 32': '32 Besar', 'Round of 16': '16 Besar',
+    'Quarterfinals': 'Perempat Final', 'Semifinals': 'Semifinal', 'Final': 'Final',
+    'Group Stage': 'Fase Grup', 'Third-Place Match': 'Perebutan Tempat Ketiga',
 }
 
 # football-data.org menandai pertandingan yang jam mainnya sudah pasti sebagai
@@ -195,7 +210,7 @@ def ambil_jadwal(kunci: str) -> list:
     for m in sorted(semua, key=lambda x: x.get('utcDate') or ''):
         if m.get('status') in SELESAI:
             continue
-        if len(keluar) >= CALON:   # dipotong ke JUMLAH setelah digabung dgn TSDB
+        if len(keluar) >= CALON:   # dipotong ke JUMLAH setelah digabung dgn ESPN
             break
         rumah = m.get('homeTeam') or {}
         tamu = m.get('awayTeam') or {}
@@ -204,6 +219,8 @@ def ambil_jadwal(kunci: str) -> list:
         lawan = tamu if kandang else rumah
         keluar.append({
             'utc': m.get('utcDate'),
+            # SCHEDULED = tanggalnya ada, jamnya belum ditetapkan (dikirim 00:00).
+            'jam_pasti': m.get('status') != 'SCHEDULED',
             # Kedua tim disimpan utuh dan berurutan, bukan cuma "lawan":
             # tata letaknya menampilkan tuan rumah di kiri dan tamu di kanan,
             # dan urutan itu tidak bisa dipulihkan dari satu nama saja.
@@ -222,59 +239,90 @@ def ambil_jadwal(kunci: str) -> list:
     return keluar
 
 
-def ambil_jadwal_tsdb() -> list:
-    """Laga di luar LaLiga/UCL: Copa del Rey, Supercopa, laga persahabatan.
+def ambil_jadwal_espn() -> list:
+    """Laga di luar LaLiga/UCL. Kegagalan apa pun hanya mengosongkan
+    kompetisi itu, tidak pernah exception yang menjatuhkan football-data."""
+    keluar, gagal = [], False
+    for slug, nama in ESPN_KOMPETISI.items():
+        try:
+            url = ('https://site.api.espn.com/apis/site/v2/sports/soccer/%s'
+                   '/teams/%s/schedule?fixture=true' % (slug, ESPN_TIM))
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=ESPN_WAKTU) as r:
+                acara = json.load(r).get('events') or []
+            print('ESPN %s: %d laga.' % (nama, len(acara)))
+            keluar += [laga_espn(a, nama) for a in acara if a.get('date')]
+        except Exception as e:
+            gagal = True
+            print('::warning::ESPN %s gagal (%s). Memakai cadangan.' % (nama, e))
+    # Laga yang sama dari dua sumber disaring main() lewat tanggalnya.
+    return keluar + (ambil_jadwal_tsdb() if gagal else [])
 
-    Best-effort murni — lihat catatan di TSDB_TIM di atas. Kegagalan apa pun
-    (jaringan, format tak terduga, rate limit) menghasilkan daftar kosong,
-    tidak pernah exception yang menjatuhkan pengambilan football-data.
-    """
+
+def ambil_jadwal_tsdb() -> list:
     try:
-        url = ('https://www.thesportsdb.com/api/v1/json/%s/eventsnext.php'
-               '?id=%d' % (TSDB_KUNCI, TSDB_TIM))
-        req = urllib.request.Request(url)
-        with urllib.request.urlopen(req, timeout=TSDB_WAKTU) as r:
-            data = json.load(r)
-        acara = data.get('events') or []
-        print('TheSportsDB: %d acara mendatang.' % len(acara))
+        with urllib.request.urlopen(TSDB_URL, timeout=ESPN_WAKTU) as r:
+            acara = json.load(r).get('events') or []
+        keluar = [laga_tsdb(a) for a in acara
+                  if a.get('strLeague') in TSDB_KOMPETISI and a.get('strTimestamp')]
+        print('TheSportsDB (cadangan): %d laga piala.' % len(keluar))
+        return keluar
     except Exception as e:
-        print('::warning::TheSportsDB gagal diambil (%s). Dilewati.' % e)
+        print('::warning::TheSportsDB gagal juga (%s).' % e)
         return []
 
-    def sisi(nama, ident, badge):
+
+def laga_tsdb(a: dict) -> dict:
+    def sisi(r):
+        if str(a.get('id%sTeam' % r)) == TSDB_TIM:
+            return {'nama': 'Barça', 'tla': 'FCB', 'crest': 'crest/%d.png' % TIM}
+        return {'nama': a.get('str%sTeam' % r) or '?', 'tla': '',
+                'crest': simpan_lambang(a.get('str%sTeamBadge' % r), a.get('id%sTeam' % r), 'tsdb')}
+    nama = TSDB_KOMPETISI[a['strLeague']]
+    return {
+        'utc': a['strTimestamp'].rstrip('Z').replace(' ', 'T') + 'Z',
+        'jam_pasti': (a.get('strTime') or '00:00:00')[:5] != '00:00',
+        'home': sisi('Home'),
+        'away': sisi('Away'),
+        'kandang': str(a.get('idHomeTeam')) == TSDB_TIM and nama not in NETRAL,
+        'matchday': None,
+        'babak': '',
+        'venue': a.get('strVenue') or '',
+        'kompetisi': nama,
+        'liga_lambang': simpan_lambang(a.get('strLeagueBadge'), a.get('idLeague'), 'tsdb-liga-'),
+    }
+
+
+def laga_espn(acr: dict, nama: str) -> dict:
+    laga = acr['competitions'][0]
+    tim = {t['homeAway']: t['team'] for t in laga['competitors']}
+
+    def sisi(t):
+        if str(t.get('id')) == ESPN_TIM:   # sama persis dengan football-data.org
+            return {'nama': 'Barça', 'tla': 'FCB', 'crest': 'crest/%d.png' % TIM}
+        logo = 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/%s.png&w=200&h=200' % t['id']
         return {
-            'nama': nama or '?',
-            'tla': '',   # TheSportsDB tidak menyediakan singkatan resmi
-            'crest': simpan_lambang(badge, ident, 'tsdb'),
+            'nama': t.get('shortDisplayName') or t.get('displayName') or '?',
+            'tla': t.get('abbreviation') or '',
+            'crest': simpan_lambang(logo, t['id'], 'espn-'),
         }
 
-    keluar = []
-    for acr in acara:
-        liga = acr.get('strLeague') or ''
-        if liga not in TSDB_KOMPETISI:
-            continue   # di luar daftar izin — termasuk menolak LaLiga/UCL
-        utc = acr.get('strTimestamp')
-        if not utc:
-            continue
-        try:
-            babak = ''
-            ronde = acr.get('intRound')
-            if ronde and str(ronde).isdigit() and int(ronde) > 0:
-                babak = 'Babak %s' % ronde
-            keluar.append({
-                'utc': utc.replace(' ', 'T') + ('Z' if not utc.endswith('Z') else ''),
-                'home': sisi(acr.get('strHomeTeam'), acr.get('idHomeTeam'), acr.get('strHomeTeamBadge')),
-                'away': sisi(acr.get('strAwayTeam'), acr.get('idAwayTeam'), acr.get('strAwayTeamBadge')),
-                'kandang': str(acr.get('idHomeTeam')) == str(TSDB_TIM),
-                'matchday': None,
-                'babak': babak,
-                'venue': acr.get('strVenue') or '',
-                'kompetisi': TSDB_KOMPETISI[liga],
-                'liga_lambang': simpan_lambang(acr.get('strLeagueBadge'), acr.get('idLeague'), 'tsdb-liga-'),
-            })
-        except Exception as err:  # satu acara aneh tidak boleh menjatuhkan yang lain
-            print('  acara TheSportsDB dilewati (%s): %s' % (err, acr.get('strEvent')))
-    return keluar
+    babak = (acr.get('seasonType') or {}).get('name') or ''
+    liga = (acr.get('league') or {}).get('alternateId')
+    return {
+        'utc': acr['date'].replace('Z', ':00Z') if acr['date'].count(':') == 1 else acr['date'],
+        'jam_pasti': acr.get('timeValid') is not False,
+        'home': sisi(tim['home']),
+        'away': sisi(tim['away']),
+        'kandang': str(tim['home'].get('id')) == ESPN_TIM and nama not in NETRAL,
+        'matchday': None,
+        'babak': ESPN_BABAK.get(babak, ''),
+        'venue': (laga.get('venue') or {}).get('fullName') or '',
+        'kompetisi': nama,
+        'liga_lambang': simpan_lambang(
+            liga and 'https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500/%s.png&w=200&h=200' % liga,
+            liga, 'espn-liga-'),
+    }
 
 
 def musim_dari(tanggal_iso: str) -> int:
@@ -373,6 +421,26 @@ def uji_stadion() -> None:
     print('uji stadion: lolos.')
 
 
+def uji_espn() -> None:
+    """Bentuk laga ESPN: nama Barça seragam, babak diterjemahkan, netral bukan kandang."""
+    global simpan_lambang
+    asli = simpan_lambang
+    simpan_lambang = lambda url, ident, awalan='': 'crest/%s%s.png' % (awalan, ident) if ident else ''
+    tim = lambda i, n, s, r: {'homeAway': r, 'team': {'id': i, 'displayName': n, 'abbreviation': s}}
+    acr = {'date': '2027-02-02T19:00Z', 'timeValid': False, 'seasonType': {'name': 'Semifinals'},
+           'league': {'alternateId': '431'},
+           'competitions': [{'competitors': [tim('83', 'Barcelona', 'BAR', 'home'), tim('1068', 'Atlético Madrid', 'ATM', 'away')]}]}
+    try:
+        p = laga_espn(acr, 'Supercopa')
+        assert p['home'] == {'nama': 'Barça', 'tla': 'FCB', 'crest': 'crest/81.png'}
+        assert (p['kandang'], p['jam_pasti'], p['babak'], p['venue']) == (False, False, 'Semifinal', '')
+        assert p['utc'] == '2027-02-02T19:00:00Z' and p['away']['tla'] == 'ATM'
+        assert laga_espn(acr, 'Copa del Rey')['kandang'] is True
+    finally:
+        simpan_lambang = asli
+    print('uji ESPN: lolos.')
+
+
 def main() -> None:
     kunci = os.environ.get('FOOTBALL_DATA_KEY', '').strip()
     if not kunci:
@@ -389,8 +457,8 @@ def main() -> None:
         print('::warning::Jadwal gagal diambil (%s). Berkas lama dibiarkan.' % e)
         return
 
-    # TheSportsDB murni tambahan: gagal pun football-data.org tetap terbit.
-    dari_tsdb = ambil_jadwal_tsdb()
+    # ESPN murni tambahan: gagal pun football-data.org tetap terbit.
+    dari_espn = ambil_jadwal_espn()
 
     # Digabung lalu diurut ulang berdasarkan tanggal — hero harus menampilkan
     # laga paling dekat LINTAS SEMUA KOMPETISI, bukan cuma LaLiga/UCL.
@@ -401,7 +469,7 @@ def main() -> None:
     # (matchday, TLA resmi) yang dipertahankan.
     tanggal_terpakai = set()
     pertandingan = []
-    for p in dari_fd + dari_tsdb:
+    for p in dari_fd + dari_espn:
         tgl = (p.get('utc') or '')[:10]
         if not tgl or tgl in tanggal_terpakai:
             if tgl:
@@ -415,8 +483,8 @@ def main() -> None:
     if not pertandingan:
         print('::warning::Tidak ada pertandingan mendatang. Berkas lama dibiarkan.')
         return
-    print('Gabungan: %d dari football-data, %d dari TheSportsDB, %d setelah dedup+potong.'
-          % (len(dari_fd), len(dari_tsdb), len(pertandingan)))
+    print('Gabungan: %d dari football-data, %d dari ESPN, %d setelah dedup+potong.'
+          % (len(dari_fd), len(dari_espn), len(pertandingan)))
 
     # Klasemen boleh gagal sendiri tanpa menjatuhkan jadwal: kompetisi bisa
     # sedang jeda, atau paketnya tidak mencakup liga ini.
@@ -446,5 +514,6 @@ if __name__ == '__main__':
     if '--uji' in sys.argv:
         uji_babak()
         uji_stadion()
+        uji_espn()
     else:
         main()

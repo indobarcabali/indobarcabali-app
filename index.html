@@ -707,7 +707,7 @@ if ('serviceWorker' in navigator) {
     .jadwal-baris .jb > :first-child{grid-column:2;}
     /* Singkatan tiga huruf tak pernah perlu dipotong. Tanpa ini pembulatan
        subpiksel lebar kolom bersama (0,3px kurang) memotong "MAL" jadi "M…".
-       Nama panjang tanpa singkatan (TheSportsDB) tetap boleh menyusut. */
+       Nama panjang tanpa singkatan tetap boleh menyusut. */
     .jadwal-baris .jb-duel b.tla{flex-shrink:0;}
   }
   /* Sela tumbuh LEBIH CEPAT dari lebar kartu (5cqw dikurangi 5,5px), bukan
@@ -1730,8 +1730,11 @@ if ('serviceWorker' in navigator) {
           tandang: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'
         };
 
-        var jamWita = function (t) {
-          return t.toLocaleTimeString(lokal(), gabung(WITA, { hour: '2-digit', minute: '2-digit' }));
+        // Jam yang belum ditetapkan dikirim sebagai 00:00 UTC. Dicetak mentah,
+        // ia menjadi "08.00 WITA" — jam yang tidak pernah diumumkan siapa pun.
+        var jamWita = function (p, akhiran) {
+          if (p.jam_pasti === false) return en() ? 'TBC' : 'Menyusul';
+          return new Date(p.utc).toLocaleTimeString(lokal(), gabung(WITA, { hour: '2-digit', minute: '2-digit' })) + (akhiran || '');
         };
         // Berkas lama belum memuat home/away; selama Actions belum sempat
         // menulis ulang, bentuk lamanya tetap bisa digambar.
@@ -1781,7 +1784,7 @@ if ('serviceWorker' in navigator) {
           '<div class="jh-laga">' + kartuSisi(sisiU[0]) +
             '<span class="jh-tengah">' +
               '<span class="jh-mundur" id="jadwal-mundur">&nbsp;</span>' +
-              '<span class="jh-jam">' + aman(jamWita(tu)) + ' WITA</span>' +
+              '<span class="jh-jam">' + aman(jamWita(utama, ' WITA')) + '</span>' +
               // Tanpa nama stadion, Home/Away duduk di kolom tengah: sendirian
               // di baris bawah ia menggantung dengan kiri-kanan kosong.
               (utama.venue ? '' : '<span class="jh-tempat">' + IKON[arahU] + labelArah + '</span>') +
@@ -1823,7 +1826,7 @@ if ('serviceWorker' in navigator) {
                 (en() ? (p.kandang ? 'Home' : 'Away') : (p.kandang ? 'Kandang' : 'Tandang')) + '">' + IKON[arah] + '</span>' +
               '<span class="jb-pisah jb-duel">' + pihak(sisi[0], false) +
                 '<span class="vs">vs</span>' + pihak(sisi[1], true) + '</span>' +
-              '<span class="jb-kanan"><b>' + aman(jamWita(t)) + '</b>' +
+              '<span class="jb-kanan"><b>' + aman(jamWita(p)) + '</b>' +
                 (babak ? '<span>' + aman(babak) + '</span>' : '') + '</span>' +
             '</div>';
           }).join('') + '</div>';
