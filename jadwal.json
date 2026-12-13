@@ -1,11 +1,12 @@
 {
   "pertandingan": [
     {
-      "utc": "2026-12-12T17:30:00Z",
+      "utc": "2026-12-15T20:00:00Z",
+      "jam_pasti": true,
       "home": {
-        "nama": "Málaga",
-        "tla": "MAL",
-        "crest": "crest/84.png"
+        "nama": "Real Zaragoza",
+        "tla": "ZAR",
+        "crest": "crest/espn-91.png"
       },
       "away": {
         "nama": "Barça",
@@ -13,15 +14,15 @@
         "crest": "crest/81.png"
       },
       "kandang": false,
-      "lawan": "Málaga",
-      "matchday": 16,
-      "babak": "Jornada 16",
-      "venue": "Estadio La Rosaleda",
-      "kompetisi": "LaLiga",
-      "liga_lambang": "crest/liga-PD.png"
+      "matchday": null,
+      "babak": "32 Besar",
+      "venue": "Ibercaja Estadio",
+      "kompetisi": "Copa del Rey",
+      "liga_lambang": "crest/espn-liga-80.png"
     },
     {
       "utc": "2026-12-19T20:00:00Z",
+      "jam_pasti": true,
       "home": {
         "nama": "Barça",
         "tla": "FCB",
@@ -42,6 +43,7 @@
     },
     {
       "utc": "2027-01-02T20:00:00Z",
+      "jam_pasti": true,
       "home": {
         "nama": "Espanyol",
         "tla": "ESP",
@@ -62,6 +64,7 @@
     },
     {
       "utc": "2027-01-10T00:00:00Z",
+      "jam_pasti": false,
       "home": {
         "nama": "Osasuna",
         "tla": "OSA",
@@ -82,6 +85,7 @@
     },
     {
       "utc": "2027-01-17T00:00:00Z",
+      "jam_pasti": false,
       "home": {
         "nama": "Barça",
         "tla": "FCB",
@@ -106,12 +110,12 @@
       "pos": 1,
       "tim": "Barça",
       "crest": "crest/81.png",
-      "main": 16,
-      "menang": 15,
+      "main": 17,
+      "menang": 16,
       "seri": 0,
       "kalah": 1,
-      "sg": 44,
-      "poin": 45,
+      "sg": 50,
+      "poin": 48,
       "kami": true
     },
     {
@@ -142,12 +146,12 @@
       "pos": 4,
       "tim": "Real Betis",
       "crest": "crest/90.png",
-      "main": 15,
+      "main": 16,
       "menang": 9,
-      "seri": 3,
+      "seri": 4,
       "kalah": 3,
       "sg": 5,
-      "poin": 30,
+      "poin": 31,
       "kami": false
     },
     {
@@ -164,6 +168,18 @@
     },
     {
       "pos": 6,
+      "tim": "Villarreal",
+      "crest": "crest/94.png",
+      "main": 16,
+      "menang": 7,
+      "seri": 3,
+      "kalah": 6,
+      "sg": 6,
+      "poin": 24,
+      "kami": false
+    },
+    {
+      "pos": 7,
       "tim": "Athletic",
       "crest": "crest/77.png",
       "main": 15,
@@ -175,7 +191,7 @@
       "kami": false
     },
     {
-      "pos": 7,
+      "pos": 8,
       "tim": "Real Sociedad",
       "crest": "crest/92.png",
       "main": 16,
@@ -187,39 +203,27 @@
       "kami": false
     },
     {
-      "pos": 8,
-      "tim": "Villarreal",
-      "crest": "crest/94.png",
-      "main": 15,
-      "menang": 6,
-      "seri": 3,
-      "kalah": 6,
-      "sg": 4,
-      "poin": 21,
-      "kami": false
-    },
-    {
       "pos": 9,
       "tim": "Alavés",
       "crest": "crest/263.png",
-      "main": 15,
+      "main": 16,
       "menang": 5,
-      "seri": 5,
+      "seri": 6,
       "kalah": 5,
       "sg": 1,
-      "poin": 20,
+      "poin": 21,
       "kami": false
     },
     {
       "pos": 10,
       "tim": "Santander",
       "crest": "crest/5335.png",
-      "main": 15,
+      "main": 16,
       "menang": 6,
-      "seri": 2,
+      "seri": 3,
       "kalah": 7,
       "sg": -11,
-      "poin": 20,
+      "poin": 21,
       "kami": false
     },
     {
@@ -250,11 +254,11 @@
       "pos": 13,
       "tim": "Rayo Vallecano",
       "crest": "crest/87.png",
-      "main": 15,
+      "main": 16,
       "menang": 5,
       "seri": 3,
-      "kalah": 7,
-      "sg": -10,
+      "kalah": 8,
+      "sg": -12,
       "poin": 18,
       "kami": false
     },
@@ -296,6 +300,18 @@
     },
     {
       "pos": 17,
+      "tim": "Levante",
+      "crest": "crest/88.png",
+      "main": 16,
+      "menang": 2,
+      "seri": 7,
+      "kalah": 7,
+      "sg": -8,
+      "poin": 13,
+      "kami": false
+    },
+    {
+      "pos": 18,
       "tim": "Getafe",
       "crest": "crest/82.png",
       "main": 15,
@@ -304,18 +320,6 @@
       "kalah": 8,
       "sg": -16,
       "poin": 13,
-      "kami": false
-    },
-    {
-      "pos": 18,
-      "tim": "Levante",
-      "crest": "crest/88.png",
-      "main": 15,
-      "menang": 2,
-      "seri": 6,
-      "kalah": 7,
-      "sg": -8,
-      "poin": 12,
       "kami": false
     },
     {
@@ -334,11 +338,11 @@
       "pos": 20,
       "tim": "Málaga",
       "crest": "crest/84.png",
-      "main": 15,
+      "main": 16,
       "menang": 0,
       "seri": 5,
-      "kalah": 10,
-      "sg": -21,
+      "kalah": 11,
+      "sg": -27,
       "poin": 5,
       "kami": false
     }
