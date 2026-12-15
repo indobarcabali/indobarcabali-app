@@ -216,7 +216,7 @@
   .produk.kosong .geser > img{filter:grayscale(.85); opacity:.7;}
   .p-isi{padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1;}
   .p-kat{font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .p-isi h3{font-size:16px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .p-isi h3{font-size:16px; line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; min-height:2.6em;}   /* dua baris, tinggi tetap supaya harga sejajar */
   .p-harga{font-size:15px; font-weight:800; color:var(--red);}
   /* Ukuran cukup diringkas satu baris; dipilih di formulir pesanan. */
   .p-uk{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:1.4em; margin-bottom:6px;}
@@ -565,6 +565,11 @@ var PRODUK = [];
   };
   var IKON_WA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.04s.87 2.37 1 2.53c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>';
 
+  /* Kartu produk memakai keranjang, bukan WhatsApp: tombolnya membuka formulir
+     dulu. Ikon WhatsApp baru muncul di tombol kirim formulir. Bentuknya sama
+     dengan ikon menu IB Bali Store di aplikasi (ui_core.html, cart). */
+  var IKON_KERANJANG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
+
   var PANAH = function () {
     return '<button type="button" class="panah kiri" aria-label="' + (en() ? 'Previous photo' : 'Foto sebelumnya') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>' +
       '<button type="button" class="panah kanan" aria-label="' + (en() ? 'Next photo' : 'Foto berikutnya') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
@@ -610,7 +615,7 @@ var PRODUK = [];
       var uk = '<div class="p-uk"' + (daftarUk ? ' title="' + esc(daftarUk) + '"' : '') + '>' + esc(daftarUk) + '</div>';
       var tombol = habis
         ? '<span class="btn btn-mati p-pesan">' + (en() ? 'Sold out' : 'Stok habis') + '</span>'
-        : '<button type="button" class="btn ' + (p.status === 'po' ? 'btn-kuning' : 'btn-primary') + ' p-pesan" data-pesan="' + i + '">' + IKON_WA + (p.status === 'po' ? 'Pre-order' : (en() ? 'Order' : 'Pesan')) + '</button>';
+        : '<button type="button" class="btn ' + (p.status === 'po' ? 'btn-kuning' : 'btn-primary') + ' p-pesan" data-pesan="' + i + '">' + IKON_KERANJANG + (en() ? 'Order' : 'Pesan') + '</button>';
       return '<article class="produk' + (habis ? ' kosong' : '') + (baruTiba ? ' tiba' : '') + '"' + (aktif !== 'Semua' && p.kat !== aktif ? ' hidden' : '') + '>' +
         fotoHtml(p, i) +
         '<div class="p-isi"><h3 title="' + esc(p.nama) + '">' + esc(p.nama) + '</h3>' +
