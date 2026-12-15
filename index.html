@@ -397,12 +397,11 @@ if ('serviceWorker' in navigator) {
     :is(.topnav,.minibar) .row{gap:6px;}
     :is(.topnav,.minibar) .brand{gap:9px;}
     :is(.topnav,.minibar) .nav-aksi{gap:6px;}
-    .bahasa{padding:0 8px;} .bahasa svg{display:none;}
+    .bahasa{width:36px; padding:0; justify-content:center;} .bahasa svg{display:none;}   /* bulat sempurna 36×36 */
   }
   @media (max-width:360px){
     :is(.topnav,.minibar) .brand{gap:7px;} :is(.topnav,.minibar) .brand-logo{width:32px; height:32px;}
     :is(.topnav,.minibar) .brand-name{font-size:13px; letter-spacing:.02em;}
-    .bahasa{padding:0 6px;}
     .nav-aksi .btn{padding:9px 11px;}
   }
 
