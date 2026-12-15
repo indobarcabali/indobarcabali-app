@@ -252,6 +252,18 @@
     },
     {
       "pos": 13,
+      "tim": "Espanyol",
+      "crest": "crest/80.png",
+      "main": 16,
+      "menang": 4,
+      "seri": 6,
+      "kalah": 6,
+      "sg": 0,
+      "poin": 18,
+      "kami": false
+    },
+    {
+      "pos": 14,
       "tim": "Rayo Vallecano",
       "crest": "crest/87.png",
       "main": 16,
@@ -260,18 +272,6 @@
       "kalah": 8,
       "sg": -12,
       "poin": 18,
-      "kami": false
-    },
-    {
-      "pos": 14,
-      "tim": "Espanyol",
-      "crest": "crest/80.png",
-      "main": 15,
-      "menang": 4,
-      "seri": 5,
-      "kalah": 6,
-      "sg": 0,
-      "poin": 17,
       "kami": false
     },
     {
@@ -290,12 +290,12 @@
       "pos": 16,
       "tim": "Celta",
       "crest": "crest/558.png",
-      "main": 15,
+      "main": 16,
       "menang": 2,
-      "seri": 7,
+      "seri": 8,
       "kalah": 6,
       "sg": -5,
-      "poin": 13,
+      "poin": 14,
       "kami": false
     },
     {
