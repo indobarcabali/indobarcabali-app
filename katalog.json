@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-16T05:53:50",
+ "diperbarui": "2026-12-16T05:54:14",
  "wa": "628988816641",
  "pengumuman": [],
  "banner": [
@@ -10,53 +10,5 @@
   "katalog/f-8t48o-fyq.webp",
   "katalog/f-9wk3u-quw.webp"
  ],
- "produk": [
-  {
-   "id": "KAT-ACIXH-IRX",
-   "nama": "Away Jersey Kit 26/27 Indobarca Bali",
-   "kat": "Jersey",
-   "harga": 259000,
-   "foto": [
-    "katalog/f-g7wwd-glj.webp",
-    "katalog/f-g85wq-wy5.webp",
-    "katalog/f-abfdy-ghr.webp",
-    "katalog/f-ab6qf-5x0.webp",
-    "katalog/f-jbsge-tb9.webp",
-    "katalog/f-ab2qq-590.webp",
-    "katalog/f-abbg3-a5y.webp",
-    "katalog/f-aaywq-o74.webp"
-   ],
-   "ukuran": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL",
-    "5XL",
-    "6XL",
-    "7XL",
-    "8XL",
-    "9XL",
-    "10XL"
-   ],
-   "habisUkuran": [],
-   "status": "po",
-   "hargaMember": 249000,
-   "tambahUkuran": {
-    "XXL": 15000,
-    "3XL": 15000,
-    "4XL": 15000,
-    "5XL": 15000,
-    "6XL": 25000,
-    "7XL": 25000,
-    "8XL": 25000,
-    "9XL": 25000,
-    "10XL": 25000
-   },
-   "tambahLengan": 25000,
-   "sizeChart": "katalog/f-jawga-207.webp"
-  }
- ]
+ "produk": []
 }
