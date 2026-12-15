@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-15T12:03:42",
+ "diperbarui": "2026-12-15T12:03:53",
  "wa": "628988816641",
  "pengumuman": [],
  "banner": [
@@ -20,6 +20,29 @@
     "katalog/f-id8pv-lvd.webp",
     "katalog/f-idc7t-bjy.webp",
     "katalog/f-gzacf-xov.webp"
+   ],
+   "ukuran": [
+    "Anak S",
+    "Anak M",
+    "Anak L",
+    "Anak XL"
+   ],
+   "habisUkuran": [],
+   "status": "po",
+   "hargaMember": 229000,
+   "tambahUkuran": {},
+   "tambahLengan": 25000,
+   "sizeChart": ""
+  },
+  {
+   "id": "KAT-GYR3P-O20",
+   "nama": "[Kids] Away Jersey Kit 26/27 Indobarca Bali",
+   "kat": "Jersey",
+   "harga": 239000,
+   "foto": [
+    "katalog/f-ic1su-x88.webp",
+    "katalog/f-ic5nz-vvn.webp",
+    "katalog/f-gx5ye-9ct.webp"
    ],
    "ukuran": [
     "Anak S",
