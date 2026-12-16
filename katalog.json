@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-16T05:54:14",
+ "diperbarui": "2026-12-16T12:23:04",
  "wa": "628988816641",
  "pengumuman": [],
  "banner": [
@@ -10,5 +10,20 @@
   "katalog/f-8t48o-fyq.webp",
   "katalog/f-9wk3u-quw.webp"
  ],
- "produk": []
+ "produk": [
+  {
+   "id": "KAT-MKDB0-JL9",
+   "nama": "IB Bali Scarf 2.0",
+   "kat": "Syal",
+   "harga": 139000,
+   "foto": [],
+   "ukuran": [],
+   "habisUkuran": [],
+   "status": "",
+   "hargaMember": 129000,
+   "tambahUkuran": {},
+   "tambahLengan": 0,
+   "sizeChart": ""
+  }
+ ]
 }
