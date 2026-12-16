@@ -1,26 +1,6 @@
 {
   "pertandingan": [
     {
-      "utc": "2026-12-15T20:00:00Z",
-      "jam_pasti": true,
-      "home": {
-        "nama": "Real Zaragoza",
-        "tla": "ZAR",
-        "crest": "crest/espn-91.png"
-      },
-      "away": {
-        "nama": "Barça",
-        "tla": "FCB",
-        "crest": "crest/81.png"
-      },
-      "kandang": false,
-      "matchday": null,
-      "babak": "32 Besar",
-      "venue": "Ibercaja Estadio",
-      "kompetisi": "Copa del Rey",
-      "liga_lambang": "crest/espn-liga-80.png"
-    },
-    {
       "utc": "2026-12-19T20:00:00Z",
       "jam_pasti": true,
       "home": {
@@ -103,6 +83,27 @@
       "venue": "Camp Nou",
       "kompetisi": "LaLiga",
       "liga_lambang": "crest/liga-PD.png"
+    },
+    {
+      "utc": "2027-01-20T20:00:00Z",
+      "jam_pasti": true,
+      "home": {
+        "nama": "Sporting CP",
+        "tla": "SPO",
+        "crest": "crest/498.png"
+      },
+      "away": {
+        "nama": "Barça",
+        "tla": "FCB",
+        "crest": "crest/81.png"
+      },
+      "kandang": false,
+      "lawan": "Sporting CP",
+      "matchday": 7,
+      "babak": "Fase Liga 7",
+      "venue": "Estádio José Alvalade",
+      "kompetisi": "Champions League",
+      "liga_lambang": "crest/liga-CL.png"
     }
   ],
   "klasemen": [
