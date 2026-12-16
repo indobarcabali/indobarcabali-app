@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-16T12:23:32",
+ "diperbarui": "2026-12-16T12:25:00",
  "wa": "628988816641",
  "pengumuman": [],
  "banner": [
@@ -16,7 +16,14 @@
    "nama": "Indobarca Bali Scarf 2.0",
    "kat": "Syal",
    "harga": 139000,
-   "foto": [],
+   "foto": [
+    "katalog/f-mln2y-3d5.webp",
+    "katalog/f-mm44w-fpf.webp",
+    "katalog/f-mlquq-yvl.webp",
+    "katalog/f-mm7cg-pe6.webp",
+    "katalog/f-mlv0h-ed7.webp",
+    "katalog/f-mlyl8-j6c.webp"
+   ],
    "ukuran": [],
    "habisUkuran": [],
    "status": "",
