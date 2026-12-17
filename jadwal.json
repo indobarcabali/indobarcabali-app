@@ -43,8 +43,8 @@
       "liga_lambang": "crest/liga-PD.png"
     },
     {
-      "utc": "2027-01-10T00:00:00Z",
-      "jam_pasti": false,
+      "utc": "2027-01-10T20:00:00Z",
+      "jam_pasti": true,
       "home": {
         "nama": "Osasuna",
         "tla": "OSA",
