@@ -43,6 +43,26 @@
       "liga_lambang": "crest/liga-PD.png"
     },
     {
+      "utc": "2027-01-06T20:00:00Z",
+      "jam_pasti": false,
+      "home": {
+        "nama": "Gijón",
+        "tla": "RSG",
+        "crest": "crest/espn-3788.png"
+      },
+      "away": {
+        "nama": "Barça",
+        "tla": "FCB",
+        "crest": "crest/81.png"
+      },
+      "kandang": false,
+      "matchday": null,
+      "babak": "16 Besar",
+      "venue": "Estadio El Molinón-Enrique Castro \"Quini\"",
+      "kompetisi": "Copa del Rey",
+      "liga_lambang": "crest/espn-liga-80.png"
+    },
+    {
       "utc": "2027-01-10T20:00:00Z",
       "jam_pasti": true,
       "home": {
@@ -83,27 +103,6 @@
       "venue": "Camp Nou",
       "kompetisi": "LaLiga",
       "liga_lambang": "crest/liga-PD.png"
-    },
-    {
-      "utc": "2027-01-20T20:00:00Z",
-      "jam_pasti": true,
-      "home": {
-        "nama": "Sporting CP",
-        "tla": "SPO",
-        "crest": "crest/498.png"
-      },
-      "away": {
-        "nama": "Barça",
-        "tla": "FCB",
-        "crest": "crest/81.png"
-      },
-      "kandang": false,
-      "lawan": "Sporting CP",
-      "matchday": 7,
-      "babak": "Fase Liga 7",
-      "venue": "Estádio José Alvalade",
-      "kompetisi": "Champions League",
-      "liga_lambang": "crest/liga-CL.png"
     }
   ],
   "klasemen": [
