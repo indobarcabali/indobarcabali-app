@@ -1,4 +1,18 @@
 {
- "diperbarui": "2026-12-18T01:52:21",
- "agenda": []
+ "diperbarui": "2026-12-21T01:09:59",
+ "agenda": [
+  {
+   "judul": "Friendly Futsal - IB Bali vs Nanas Muda",
+   "kategori": "Futsal",
+   "status": "Open",
+   "tanggal": "2026-12-22",
+   "jamMulai": "18:45",
+   "jamSelesai": "21:00",
+   "lokasi": "My Stadium Futsal Arena",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 0,
+   "sisaKuota": null
+  }
+ ]
 }
