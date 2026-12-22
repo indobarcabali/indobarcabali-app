@@ -120,7 +120,7 @@
   }
 
   /* ===== Hero: banner landscape satu per layar — berputar sendiri, bisa digeser =====
-     Desktop setinggi layar, 4:3 di HP (banner yang sama dipotong tengah lewat object-fit). */
+     Desktop setinggi layar, 4:5 di HP (banner yang sama dipotong lewat object-fit; posisinya diatur per banner). */
   .hero{position:relative; overflow:hidden; background:var(--latar); color:#fff;}
   .hero::before{content:''; position:absolute; top:0; left:0; right:0; height:130px; z-index:1; pointer-events:none;
     background:linear-gradient(rgba(10,14,34,.55), rgba(10,14,34,0));}
@@ -149,9 +149,8 @@
   .hk-judul{margin:0; font-size:clamp(38px, 6.5vw, 76px); font-weight:800; text-transform:uppercase; letter-spacing:-.01em; line-height:.95; color:#fff;}
   .hk-sub{margin:8px 0 0; font-size:15px; color:rgba(255,255,255,.85);}
   @media (max-width:699px){
-    .hero .geser{aspect-ratio:4/3;}
+    .hero .geser{aspect-ratio:4/5;}   /* selalu 4:5 = bingkai di Setelan Store, ada teks kampanye atau tidak */
     .hero .geser > img{object-position:var(--x, 50%) 50%;}   /* posisi per banner dari Setelan Store */
-    .hero.ada-kampanye .geser{aspect-ratio:4/5;}
     .hk{padding:90px 0 40px;}
     .hero .titik{bottom:12px;}
     .saring{gap:16px;}
