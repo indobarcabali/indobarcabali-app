@@ -16,7 +16,7 @@
 
    Menaikkan VERSI memaksa seluruh isi tersimpan dibuang dan diambil ulang.
 */
-const VERSI = 'ib-18';
+const VERSI = 'ib-19';
 const INTI = 'inti-' + VERSI;   // kerangka: yang dibutuhkan layar pertama
 const ISI = 'isi-' + VERSI;     // foto dan lambang yang menyusul belakangan
 

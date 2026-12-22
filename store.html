@@ -59,44 +59,51 @@
   .btn-kuning{background:var(--yellow); color:var(--navy-900);}
   .btn-mati{background:var(--line); color:var(--muted); cursor:default;}
 
-  /* ===== Pita pengumuman + header putih — pola tata letak toko klub besar,
-     isi & aset milik IB sendiri ===== */
-  .pengumuman[hidden]{display:none;}
-  .pengumuman{background:var(--latar); color:#fff;}
+  /* ===== Running text kuning di bawah header — pola toko klub besar,
+     isi & aset milik IB sendiri. Isinya diulang dua kali lalu digeser -50%,
+     jadi putarannya menyambung tanpa jeda. ===== */
+  .pita-jalan[hidden]{display:none;}
+  .pita-jalan{background:var(--yellow); color:var(--navy-900); overflow:hidden; height:34px; display:flex; align-items:center;}
+  .pj-isi{display:flex; width:max-content; animation:jalan 32s linear infinite;}
+  .pita-jalan:hover .pj-isi{animation-play-state:paused;}
+  .pj-isi span{white-space:nowrap; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;}
+  .pj-isi b{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--red); margin:0 14px; vertical-align:.22em;}   /* titik pemisah kecil, digambar CSS (glyph ● terlalu besar & beda tiap font) */
+  @keyframes jalan{to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion:reduce){ .pj-isi{animation:none;} }
   /* Mode layar utama iOS (black-translucent): halaman dimulai di piksel paling
-     atas, tepat di bawah jam dan sinyal. Ruang aman dipasang di BODY, bukan di
-     pita pengumuman: pita itu disembunyikan saat kosong, dan header ikut naik
-     ke bawah jam. Penutup tetap menjaga isi yang digulir tidak lewat di balik
+     atas, tepat di bawah jam dan sinyal. Ruang aman dipasang di BODY, supaya
+     header (elemen paling atas) tidak naik ke bawah jam. Penutup tetap menjaga isi yang digulir tidak lewat di balik
      jam; header menempel tepat di bawahnya. Di Safari biasa nilainya nol. */
   body{padding-top:env(safe-area-inset-top,0px);}
   body::before{content:''; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:var(--latar); z-index:60;}
-  .pengumuman .row{display:flex; align-items:center; gap:8px; height:40px;}
-  .pengumuman button{flex:none; width:36px; height:36px; border:0; background:none; color:#fff; display:grid; place-items:center; cursor:pointer; border-radius:50%;}
-  .pengumuman button:hover{background:rgba(255,255,255,.1);}
-  .pengumuman p{flex:1; min-width:0; text-align:center; font-size:13px; font-weight:600; letter-spacing:0; line-height:1.3;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 
-  /* Header = bilah navy landing (warna, kaca, garis bawah, ukuran merek),
-     supaya pindah landing ⇄ store tidak terasa ganti situs. */
-  .kepala-toko{view-transition-name:kepala; position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background:rgba(10,14,34,.9); color:#fff;
-    -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);
-    border-bottom:1px solid rgba(255,255,255,.12);}
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .kepala-toko{background:rgba(10,14,34,.97);} }
+  /* Header melayang transparan di atas banner (pola toko klub besar): foto
+     sampai ke tepi atas. Saat digulir (.padat dari JS)
+     atau disorot, muncul bilah navy kaca yang sama dengan landing, supaya
+     pindah landing ⇄ store tidak terasa ganti situs. Ikon tetap putih. */
+  .kepala-toko{view-transition-name:kepala; position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; z-index:50;
+    background:transparent; color:#fff; border-bottom:1px solid transparent;
+    transition:background-color .25s ease, border-color .25s ease;}
+  .kepala-toko.padat, .kepala-toko:has(:focus-visible){background:rgba(10,14,34,.9); border-bottom-color:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);}
+  @media (hover:hover){ .kepala-toko:hover{background:rgba(10,14,34,.9); border-bottom-color:rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);} }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .kepala-toko.padat{background:rgba(10,14,34,.97);} }
   .kepala-toko .row{display:flex; align-items:center; justify-content:space-between; gap:12px; height:66px;}
-  .ikon-btn{width:40px; height:40px; display:grid; place-items:center; color:#fff; border-radius:50%; text-decoration:none;}
-  .ikon-btn:hover{background:rgba(255,255,255,.14);}
-  .brand{display:flex; align-items:center; gap:12px; min-width:0; text-decoration:none; color:#fff;}
+  .ikon-btn{width:40px; height:40px; display:grid; place-items:center; color:inherit; border-radius:50%; text-decoration:none;}
+  .ikon-btn:hover{background:color-mix(in srgb, currentColor 12%, transparent);}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0; text-decoration:none; color:inherit;}
   .brand-logo{width:42px; height:42px; border-radius:50%; flex:none; border:2px solid rgba(255,255,255,.35); background:url(aset/logo.png) center/cover no-repeat;}
   .brand-teks{font-family:'Familjen Grotesk',sans-serif; line-height:1.05;}
   /* Ukuran & susunan sama dengan merek di nav landing (19px / 12.5px). */
   .brand-teks b{display:block; font-size:19px; font-weight:600; letter-spacing:.04em; line-height:1.15; text-transform:uppercase; white-space:nowrap;}
-  .brand-teks span{display:block; font-size:12.5px; font-weight:400; letter-spacing:.005em; line-height:1.2; color:rgba(255,255,255,.62); margin-top:1px;}
+  .brand-teks span{display:block; font-size:12.5px; font-weight:400; letter-spacing:.005em; line-height:1.2; opacity:.65; margin-top:1px;}
   .nav-aksi{display:flex; align-items:center; gap:2px; flex:none;}
-  .bahasa{display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 11px; flex:none; margin-right:4px;
-    border-radius:99px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:#fff;
+  .bahasa{display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 11px; flex:none; margin-right:9px;   /* = sisa ruang di sisi ikon 40px, supaya jarak ID–chat sama dengan chat–home */
+    border-radius:99px; border:1.5px solid rgba(128,128,128,.45); border-color:color-mix(in srgb, currentColor 35%, transparent); background:transparent; color:inherit;
     font-family:inherit; font-size:12px; font-weight:800; letter-spacing:.04em; cursor:pointer; transition:background .15s ease;}
   .bahasa[hidden]{display:none;}
-  .bahasa:hover{background:rgba(255,255,255,.14);}
+  .bahasa:hover{background:color-mix(in srgb, currentColor 12%, transparent);}
   /* Sama dengan landing di ≤520px: logo 36px, nama 16px (tagline tetap tampil). */
   @media (max-width:520px){
     .brand-logo{width:36px; height:36px;}
@@ -105,20 +112,25 @@
   @media (max-width:420px){
     .kepala-toko .row{gap:6px;}
     .brand{gap:9px;}
-    .bahasa{width:36px; padding:0; margin-right:0; justify-content:center;} .bahasa svg{display:none;}   /* bulat sempurna 36×36 */
+    .bahasa{width:36px; padding:0; justify-content:center;} .bahasa svg{display:none;}   /* bulat sempurna 36×36 */
   }
   @media (max-width:360px){
     .brand{gap:7px;} .brand-logo{width:32px; height:32px;} .brand-teks b{font-size:13px; letter-spacing:.02em;}
-    .ikon-btn{width:30px;}
+    .ikon-btn{width:30px;} .bahasa{margin-right:4px;}
   }
 
   /* ===== Hero: banner landscape satu per layar — berputar sendiri, bisa digeser =====
-     5:2 di desktop, 4:3 di HP (banner yang sama dipotong tengah lewat object-fit). */
+     Desktop setinggi layar, 4:3 di HP (banner yang sama dipotong tengah lewat object-fit). */
   .hero{position:relative; overflow:hidden; background:var(--latar); color:#fff;}
+  .hero::before{content:''; position:absolute; top:0; left:0; right:0; height:130px; z-index:1; pointer-events:none;
+    background:linear-gradient(rgba(10,14,34,.55), rgba(10,14,34,0));}
   .h-bingkai{position:relative;}
   /* Rasio dipasang di WADAH, bukan di gambar: ruangnya sudah tersedia sebelum
      katalog.json tiba, jadi halaman tidak melompat saat banner dipasang. */
-  .hero .geser{height:auto; aspect-ratio:5/2; max-height:600px;}
+  .hero .geser{width:100%; height:auto; aspect-ratio:5/2; max-height:600px;}   /* width tetap 100%: batas tinggi memotong tinggi, bukan menyempitkan lebar */
+  /* Desktop: banner + running text pas satu layar (pola toko klub besar).
+     Banner 5:2 dipotong samping lewat object-fit bila layarnya lebih tinggi. */
+  @media (min-width:700px){ .hero .geser{aspect-ratio:auto; height:calc(100vh - 34px); height:calc(100svh - 34px); min-height:420px; max-height:none;} }
   .hero .geser > img{flex:0 0 100%; min-width:0; width:100%; height:100%; cursor:grab;}
   /* Banner muncul memudar setelah terunduh, bukan muncul mendadak di atas navy. */
   .hero .geser > img{opacity:0; transition:opacity .45s ease;}
@@ -126,9 +138,21 @@
   .hero:hover .panah{display:grid;}
   @media (hover:none){ .hero:hover .panah{display:none;} }
   .tersembunyi{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
-  .hero .titik{bottom:18px; z-index:2;}
+  .hero .titik{bottom:18px; z-index:3;}
+  /* Teks kampanye di atas banner (diisi di Setelan Store). Gradasi gelap di
+     bawah menjaga teks putih terbaca di foto apa pun; tombolnya membuka
+     formulir pesanan produk yang dipilih. */
+  .hk[hidden]{display:none;}
+  .hk{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:110px 0 48px; pointer-events:none;
+    background:linear-gradient(to top, rgba(10,14,34,.92) 0%, rgba(10,14,34,.55) 45%, rgba(10,14,34,0) 100%);}
+  .hk-label{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--yellow); margin-bottom:10px;}
+  .hk-judul{margin:0; font-size:clamp(38px, 6.5vw, 76px); font-weight:800; text-transform:uppercase; letter-spacing:-.01em; line-height:.95; color:#fff;}
+  .hk-sub{margin:8px 0 0; font-size:15px; color:rgba(255,255,255,.85);}
   @media (max-width:699px){
     .hero .geser{aspect-ratio:4/3;}
+    .hero .geser > img{object-position:var(--x, 50%) 50%;}   /* posisi per banner dari Setelan Store */
+    .hero.ada-kampanye .geser{aspect-ratio:4/5;}
+    .hk{padding:90px 0 40px;}
     .hero .titik{bottom:12px;}
     .saring{gap:16px;}
   }
@@ -370,14 +394,6 @@
 </head>
 <body>
 
-<div class="pengumuman" hidden>
-  <div class="container row">
-    <button type="button" data-umum="-1" aria-label="Sebelumnya" data-en-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-    <p id="umum" aria-live="polite"></p>
-    <button type="button" data-umum="1" aria-label="Berikutnya" data-en-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-</div>
-
 <div class="kepala-toko">
   <div class="container row">
     <a class="brand" href="/store">
@@ -398,7 +414,10 @@
     <div class="geser" id="hero-geser"></div>
     <div class="titik" id="hero-titik"></div>
   </div>
+  <div class="hk" id="hk" hidden></div>
 </header>
+
+<div class="pita-jalan" hidden><div class="pj-isi" id="umum"></div></div>
 
 <main class="permukaan" id="katalog">
   <div class="container">
@@ -628,8 +647,10 @@ var WA_STORE = '628988816641';   // admin IB Bali Store; cadangan bila katalog b
    Sama dengan alamat di app/index.html; ganti keduanya bila deployment berganti. */
 var APP_EXEC = 'https://script.google.com/macros/s/AKfycbwYa13TLyaJ3moyHeQn7d4vH4F3P1T3oX9a7Vcb10kCofT8Mq9Sq2dThOAf5nigq_PL/exec';
 var PENGUMUMAN = [];
+var KAMPANYE = null;
 /* Banner cadangan sampai banner asli diunggah lewat Setelan Store. */
 var HERO = ['foto/hero.jpg', 'aset/banner-store.webp', 'foto/cta.jpg'];
+var HERO_POSISI = {};   // {jalur banner: 0–100} — bagian foto yang tampil di HP
 var PRODUK = [];
 
 (function () {
@@ -1131,16 +1152,20 @@ var PRODUK = [];
     window.open(url, '_blank', 'noopener');
   });
 
-  /* ----- Pita pengumuman: berganti tiap 5 detik, panah untuk pindah manual ----- */
-  var nUmum = 0, jamUmum;
+  /* ----- Running text: satu salinan = semua pesan, diulang sampai selebar
+     layar; salinan kedua (aria-hidden) menyambung putarannya. Kecepatan
+     tetap ±50 px/detik, berapa pun panjang teksnya. ----- */
   var tulisUmum = function () {
-    document.querySelector('.pengumuman').hidden = !PENGUMUMAN.length;
-    if (PENGUMUMAN.length) document.getElementById('umum').textContent = PENGUMUMAN[nUmum % PENGUMUMAN.length][en() ? 'en' : 'id'];
+    var pita = document.querySelector('.pita-jalan'), isi = document.getElementById('umum');
+    pita.hidden = !PENGUMUMAN.length;
+    if (!PENGUMUMAN.length) return;
+    var satu = PENGUMUMAN.map(function (u) { return esc(u[en() ? 'en' : 'id']); }).join('<b aria-hidden="true"></b>') + '<b aria-hidden="true"></b>';
+    isi.innerHTML = '<span>' + satu + '</span>';
+    for (var n = 0; isi.offsetWidth < innerWidth && n < 20; n++) isi.insertAdjacentHTML('beforeend', '<span aria-hidden="true">' + satu + '</span>');
+    var lebarSalinan = isi.offsetWidth;
+    isi.insertAdjacentHTML('beforeend', isi.innerHTML.replace(/<span>/g, '<span aria-hidden="true">'));
+    isi.style.animationDuration = Math.max(8, lebarSalinan / 50) + 's';
   };
-  var putarUmum = function () { clearInterval(jamUmum); if (PENGUMUMAN.length < 2) return; jamUmum = setInterval(function () { nUmum = (nUmum + 1) % PENGUMUMAN.length; tulisUmum(); }, 5000); };
-  document.querySelectorAll('[data-umum]').forEach(function (b) {
-    b.addEventListener('click', function () { nUmum = (nUmum + +b.dataset.umum + PENGUMUMAN.length) % PENGUMUMAN.length; tulisUmum(); putarUmum(); });
-  });
   var tulisWA = function () {
     var waTanya = 'https://wa.me/' + WA_STORE + '?text=' + encodeURIComponent(en() ? 'Hi IB Bali Store, I have a question.' : 'Halo IB Bali Store, saya mau tanya.');
     document.getElementById('wa-toko').href = waTanya;
@@ -1153,7 +1178,7 @@ var PRODUK = [];
     b.querySelectorAll('.panah').forEach(function (x) { x.remove(); });
     b.insertAdjacentHTML('beforeend', PANAH());
   };
-  document.addEventListener('ibbahasa', function () { gambar(); tulisUmum(); tulisWA(); pasangPanahHero(); });
+  document.addEventListener('ibbahasa', function () { gambar(); tulisUmum(); tulisWA(); pasangPanahHero(); tulisKampanye(); });
   /* ----- Hero: berputar tiap 4,5 detik; berhenti saat disentuh/di-hover,
      lanjut lagi setelahnya. Tidak berputar sendiri bila pengguna minta
      gerak dikurangi. ----- */
@@ -1161,7 +1186,8 @@ var PRODUK = [];
   // Tanpa loading="lazy": di wadah geser, banner malas baru diunduh saat
   // sudah tampil — yang terlihat sekejap justru kotak kosong.
   var pasangHero = function () {
-    hGeser.innerHTML = HERO.map(function (s) { return '<img src="' + esc(s) + '" alt="" width="2400" height="960" draggable="false" onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')">'; }).join('');
+    hGeser.innerHTML = HERO.map(function (s) { return '<img src="' + esc(s) + '" alt="" width="2400" height="960" draggable="false"' +
+      (HERO_POSISI[s] >= 0 && HERO_POSISI[s] <= 100 ? ' style="--x:' + (+HERO_POSISI[s]) + '%"' : '') + ' onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')">'; }).join('');
     pasangPanahHero();
   };
   var nPosisi = function () { return Math.max(1, HERO.length - Math.round(hGeser.clientWidth / lebar(hGeser)) + 1); };
@@ -1185,6 +1211,23 @@ var PRODUK = [];
   hGeser.addEventListener('touchend', putarHero);
   window.addEventListener('resize', tulisTitik);
 
+  // Teks kampanye di atas banner (Setelan Store).
+  var tulisKampanye = function () {
+    var k = KAMPANYE, hk = document.getElementById('hk'), b = en() ? 'en' : 'id';
+    hero.classList.toggle('ada-kampanye', !!k);
+    hk.hidden = !k;
+    if (!k) return;
+    hk.innerHTML = '<div class="container">' +
+      (k.label ? '<span class="hk-label">' + esc(k.label[b]) + '</span>' : '') +
+      '<h2 class="hk-judul">' + esc(k.judul[b]) + '</h2>' +
+      (k.sub ? '<p class="hk-sub">' + esc(k.sub[b]) + '</p>' : '') + '</div>';
+  };
+
+  var kepala = document.querySelector('.kepala-toko');
+  var cekKepala = function () { kepala.classList.toggle('padat', scrollY > 8); };
+  addEventListener('scroll', cekKepala, { passive: true });
+  cekKepala();
+
   gambar(); tulisUmum(); tulisWA();
   // no-cache = tetap memakai salinan peramban, tapi SELALU bertanya dulu ke
   // server apakah sudah berubah. Tanpa ini GitHub Pages (max-age 600) bisa
@@ -1194,12 +1237,14 @@ var PRODUK = [];
     .then(function (k) {
       PRODUK = Array.isArray(k.produk) ? k.produk : [];
       PENGUMUMAN = Array.isArray(k.pengumuman) ? k.pengumuman : [];
+      KAMPANYE = k.kampanye && k.kampanye.judul ? k.kampanye : null;
       if (/^62\d{8,13}$/.test(k.wa || '')) WA_STORE = k.wa;
       if (Array.isArray(k.banner) && k.banner.length) HERO = k.banner;
+      if (k.bannerPosisi && typeof k.bannerPosisi === 'object') HERO_POSISI = k.bannerPosisi;
       keadaan = 'siap';
     })
     .catch(function () { keadaan = 'gagal'; })
-    .then(function () { pasangHero(); gambar(); tulisUmum(); tulisWA(); tulisTitik(); putarHero(); putarUmum(); });
+    .then(function () { pasangHero(); tulisKampanye(); gambar(); tulisUmum(); tulisWA(); tulisTitik(); putarHero(); });
 })();
 
 /* ===== DUA BAHASA — salinan skrip landing ===== */
