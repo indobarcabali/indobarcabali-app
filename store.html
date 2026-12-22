@@ -544,6 +544,7 @@
     </div>
 
     <h3 class="fp-sub" data-en="Product">Produk</h3>
+    <label id="fp-blok-varian"><span data-en="Variant <b>*</b>">Varian <b>*</b></span><select name="varian"></select></label>
     <div id="fp-blok-ukuran" class="fp-uk">
       <label><span data-en="Size <b>*</b>">Ukuran <b>*</b></span><select name="ukuran"></select></label>
       <button type="button" class="fp-panduan" id="fp-panduan" data-en="Size guide">Panduan ukuran</button>
@@ -697,7 +698,9 @@ var PRODUK = [];
     document.getElementById('grid').innerHTML = PRODUK.map(function (p, i) {
       var habis = p.status === 'habis';
       var ada = habis ? [] : p.ukuran.filter(function (u) { return (p.habisUkuran || []).indexOf(u) === -1; });
-      var daftarUk = ada.map(t).join(' · ');
+      // Tanpa ukuran: baris ini menampilkan varian yang masih tersedia.
+      var daftarUk = (ada.length ? ada.map(t) : habis ? [] : varianDari(p).filter(function (v) {
+        return (p.habisVarian || []).indexOf(v) === -1; })).join(' · ');
       var uk = '<div class="p-uk"' + (daftarUk ? ' title="' + esc(daftarUk) + '"' : '') + '>' + esc(daftarUk) + '</div>';
       var tombol = habis
         ? '<span class="btn btn-mati p-pesan">' + (en() ? 'Sold out' : 'Stok habis') + '</span>'
@@ -806,6 +809,7 @@ var PRODUK = [];
   var fpI = -1, kartu = { data: '', proses: false };
   var adaUkuran = function (p) { return KAT_UKURAN.indexOf(p.kat) > -1 && p.ukuran.length > 0; };
   var jersey = function (p) { return KAT_NAMESET.indexOf(p.kat) > -1; };
+  var varianDari = function (p) { return p.varian || []; };
   var rb = function (n) { var x = fpForm.querySelector('[name=' + n + ']:checked'); return x ? x.value : ''; };
   var ribu = function (n) { return '+' + Math.round(n / 1000) + 'K'; };
   var kodeBaru = function () {
@@ -918,6 +922,13 @@ var PRODUK = [];
     var desk = p.deskripsi || [];
     $fp('desk').innerHTML = desk.map(function (d) { return '<li>' + esc(en() ? d.en : d.id) + '</li>'; }).join('');
     $fp('desk').hidden = !desk.length;
+    $fp('blok-varian').hidden = !varianDari(p).length;
+    fpForm.varian.innerHTML = '<option value="">' + (en() ? 'Choose variant' : 'Pilih varian') + '</option>' +
+      varianDari(p).map(function (v) {
+        var kosong = (p.habisVarian || []).indexOf(v) > -1;
+        return '<option value="' + esc(v) + '"' + (kosong ? ' disabled' : '') + '>' + esc(v) +
+          (kosong ? (en() ? ' — sold out' : ' — habis') : '') + '</option>';
+      }).join('');
     $fp('blok-ukuran').hidden = !adaUkuran(p);
     $fp('panduan').hidden = !p.sizeChart;
     var tu = p.tambahUkuran || {};
@@ -948,6 +959,11 @@ var PRODUK = [];
   fpForm.addEventListener('input', function (e) {
     e.target.classList.remove('fp-salah');
     if (e.target.name === 'namaPunggung') e.target.value = e.target.value.toUpperCase();
+    // Varian ke-n = foto ke-n: tampilkan model yang dipilih di kepala formulir.
+    if (e.target.name === 'varian') {
+      var fv = fotoDari(PRODUK[fpI]), iv = varianDari(PRODUK[fpI]).indexOf(e.target.value);
+      if (fv.length) $fp('foto').src = fv[iv] || fv[0];
+    }
     if (e.target.name === 'kodePos') e.target.value = e.target.value.replace(/\D/g, '');
     // Nomor punggung: angka, atau satu tanda - untuk tanpa nomor (keyboard teks, karena keypad angka iPhone tak punya -).
     if (e.target.name === 'noPunggung') e.target.value = /^\s*-/.test(e.target.value) ? '-' : e.target.value.replace(/\D/g, '');
@@ -1022,6 +1038,7 @@ var PRODUK = [];
     e.preventDefault();
     var p = PRODUK[fpI], f = fpForm;
     var v = {
+      varian: varianDari(p).length ? f.varian.value : '',
       ukuran: adaUkuran(p) ? f.ukuran.value : '',
       lengan: jersey(p) ? (p.tambahLengan > 0 ? rb('lengan') : 'Pendek') : '',
       namaPunggung: jersey(p) ? f.namaPunggung.value.trim().toUpperCase() : '',
@@ -1040,6 +1057,7 @@ var PRODUK = [];
       (f.provinsi.value + ' ' + f.kodePos.value.trim()).trim()].filter(Boolean).join(', ');
     // [syarat gagal, pesan ID, pesan EN, elemen yang disorot]
     var cek = [
+      [varianDari(p).length && !v.varian, 'Pilih varian.', 'Choose a variant.', f.varian],
       [adaUkuran(p) && !v.ukuran, 'Pilih ukuran.', 'Choose a size.', f.ukuran],
       [jersey(p) && !v.namaPunggung, 'Isi nameset, atau - jika tanpa nameset.', 'Fill in the nameset, or - for none.', f.namaPunggung],
       [jersey(p) && v.namaPunggung && !/^[A-Z .'-]+$/.test(v.namaPunggung), 'Nameset hanya huruf.', 'Nameset: letters only.', f.namaPunggung],
@@ -1078,6 +1096,7 @@ var PRODUK = [];
       'Domisili: ' + v.domisili,
       (luar ? 'Alamat: ' : 'Kota/area: ') + v.alamat, '',
       'Produk: ' + p.nama + (p.status === 'po' ? ' (Pre-order)' : ''),
+      !!v.varian && 'Varian: ' + v.varian,
       !!v.ukuran && 'Ukuran: ' + v.ukuran,
       !!(jersey(p) && p.tambahLengan > 0) && 'Lengan: ' + v.lengan,
       !!v.namaPunggung && 'Nameset: ' + (v.namaPunggung === '-' ? '- (tanpa nameset)' : v.namaPunggung),
