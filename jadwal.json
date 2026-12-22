@@ -22,8 +22,8 @@
       "liga_lambang": "crest/liga-PD.png"
     },
     {
-      "utc": "2027-01-06T20:00:00Z",
-      "jam_pasti": false,
+      "utc": "2027-01-07T20:00:00Z",
+      "jam_pasti": true,
       "home": {
         "nama": "Gijón",
         "tla": "RSG",
@@ -146,11 +146,11 @@
       "pos": 4,
       "tim": "Real Betis",
       "crest": "crest/90.png",
-      "main": 16,
+      "main": 17,
       "menang": 9,
       "seri": 4,
-      "kalah": 3,
-      "sg": 5,
+      "kalah": 4,
+      "sg": 4,
       "poin": 31,
       "kami": false
     },
@@ -168,6 +168,18 @@
     },
     {
       "pos": 6,
+      "tim": "Athletic",
+      "crest": "crest/77.png",
+      "main": 17,
+      "menang": 7,
+      "seri": 6,
+      "kalah": 4,
+      "sg": 10,
+      "poin": 27,
+      "kami": false
+    },
+    {
+      "pos": 7,
       "tim": "Villarreal",
       "crest": "crest/94.png",
       "main": 17,
@@ -179,7 +191,7 @@
       "kami": false
     },
     {
-      "pos": 7,
+      "pos": 8,
       "tim": "Real Sociedad",
       "crest": "crest/92.png",
       "main": 18,
@@ -188,18 +200,6 @@
       "kalah": 9,
       "sg": -9,
       "poin": 25,
-      "kami": false
-    },
-    {
-      "pos": 8,
-      "tim": "Athletic",
-      "crest": "crest/77.png",
-      "main": 16,
-      "menang": 6,
-      "seri": 6,
-      "kalah": 4,
-      "sg": 9,
-      "poin": 24,
       "kami": false
     },
     {
