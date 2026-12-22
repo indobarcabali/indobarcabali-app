@@ -1,7 +1,20 @@
 {
- "diperbarui": "2026-12-22T17:45:18",
+ "diperbarui": "2026-12-22T23:34:21",
  "wa": "628988816641",
- "pengumuman": [],
+ "pengumuman": [
+  {
+   "id": "Every Culé must be cool",
+   "en": "Every Culé must be cool"
+  },
+  {
+   "id": "Harga spesial untuk pemegang kartu membership",
+   "en": "Special prices for membership card holders"
+  },
+  {
+   "id": "Pesan online, konfirmasi lewat WhatsApp",
+   "en": "Order online, confirm on WhatsApp"
+  }
+ ],
  "banner": [
   "katalog/f-8szs8-rw5.webp",
   "katalog/f-8srok-9sb.webp",
@@ -10,6 +23,27 @@
   "katalog/f-8t48o-fyq.webp",
   "katalog/f-9wk3u-quw.webp"
  ],
+ "bannerPosisi": {
+  "katalog/f-8szs8-rw5.webp": 52,
+  "katalog/f-8srok-9sb.webp": 54,
+  "katalog/f-8svwd-qk1.webp": 18,
+  "katalog/f-as0v5-bns.webp": 75,
+  "katalog/f-8t48o-fyq.webp": 23
+ },
+ "kampanye": {
+  "label": {
+   "id": "Pre-order · 23 Des – 6 Jan",
+   "en": "Pre-order · 23 Dec – 6 Jan"
+  },
+  "judul": {
+   "id": "Jersey Kit 26/27",
+   "en": "Jersey Kit 26/27"
+  },
+  "sub": {
+   "id": "Home & Away — dewasa dan anak, custom nama & nomor punggung.",
+   "en": "Home & Away — adults and kids, custom name & number."
+  }
+ },
  "produk": [
   {
    "id": "KAT-FRPZ1-24U",
