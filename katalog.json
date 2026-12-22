@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-22T14:21:57",
+ "diperbarui": "2026-12-22T17:43:40",
  "wa": "628988816641",
  "pengumuman": [],
  "banner": [
@@ -62,7 +62,9 @@
      "id": "Pre-order 23 Desember - 6 Jan 2027.",
      "en": "Pre-order 23 Desember - 6 Jan 2027."
     }
-   ]
+   ],
+   "varian": [],
+   "habisVarian": []
   },
   {
    "id": "KAT-ACIXH-IRX",
@@ -70,9 +72,9 @@
    "kat": "Jersey",
    "harga": 259000,
    "foto": [
-    "katalog/f-abfdy-ghr.webp",
     "katalog/f-g7wwd-glj.webp",
     "katalog/f-g85wq-wy5.webp",
+    "katalog/f-abfdy-ghr.webp",
     "katalog/f-ab6qf-5x0.webp",
     "katalog/f-jbsge-tb9.webp",
     "katalog/f-ab2qq-590.webp",
@@ -115,7 +117,9 @@
      "id": "Pre-order 23 Desember - 6 Jan 2027.",
      "en": "Pre-order 23 Desember - 6 Jan 2027."
     }
-   ]
+   ],
+   "varian": [],
+   "habisVarian": []
   },
   {
    "id": "KAT-GZYMT-4SG",
@@ -144,7 +148,9 @@
      "id": "Pre-order 23 Desember - 6 Jan 2027.",
      "en": "Pre-order 23 Desember - 6 Jan 2027."
     }
-   ]
+   ],
+   "varian": [],
+   "habisVarian": []
   },
   {
    "id": "KAT-GYR3P-O20",
@@ -173,7 +179,9 @@
      "id": "Pre-order 23 Desember - 6 Jan 2027.",
      "en": "Pre-order 23 Desember - 6 Jan 2027."
     }
-   ]
+   ],
+   "varian": [],
+   "habisVarian": []
   },
   {
    "id": "KAT-MKDB0-JL9",
@@ -216,7 +224,9 @@
      "id": "✔️ Dimension 140 x 18 cm",
      "en": "✔️ Dimension 140 x 18 cm"
     }
-   ]
+   ],
+   "varian": [],
+   "habisVarian": []
   },
   {
    "id": "KAT-771BQ-F30",
@@ -254,7 +264,9 @@
      "id": "✔️ Dimension 140 x 18 cm",
      "en": "✔️ Dimension 140 x 18 cm"
     }
-   ]
+   ],
+   "varian": [],
+   "habisVarian": []
   }
  ]
 }
