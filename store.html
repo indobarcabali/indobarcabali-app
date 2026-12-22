@@ -1089,12 +1089,14 @@ var PRODUK = [];
 
     var id = kodeBaru(), harga = satuan();
     // Template pesan untuk admin — selalu Bahasa Indonesia, apa pun bahasa halamannya.
-    var teks = ['Halo Admin IB Bali Store, saya mau ' + (p.status === 'po' ? 'pre-order' : 'pesan') + ':', '',
-      'No. Order: ' + id,
+    var teks = ['Halo Admin IB Bali Store, saya mau ' + (p.status === 'po' ? 'pre-order' : 'pesan') + ' 🙌', '',
+      '🧾 *No. Order: ' + id + '*', '',
+      '👤 *Data pemesan*',
       'Nama Lengkap: ' + v.nama,
       'No. WhatsApp: ' + v.wa,
       'Domisili: ' + v.domisili,
       (luar ? 'Alamat: ' : 'Kota/area: ') + v.alamat, '',
+      '🛒 *Pesanan*',
       'Produk: ' + p.nama + (p.status === 'po' ? ' (Pre-order)' : ''),
       !!v.varian && 'Varian: ' + v.varian,
       !!v.ukuran && 'Ukuran: ' + v.ukuran,
@@ -1103,8 +1105,9 @@ var PRODUK = [];
       !!v.namaPunggung && 'No. Punggung: ' + (v.noPunggung === '-' ? '- (tanpa nomor)' : v.noPunggung),
       'Jumlah: ' + v.jumlah,
       !!v.member && 'Membership: ' + (punya ? 'Punya — ' + v.noMember + ' (foto kartu sudah diunggah)' : 'Tidak'),
-      'Total: ' + rupiah(harga * v.jumlah),
-      !!v.catatan && '', !!v.catatan && 'Catatan: ' + v.catatan, '',
+      '',
+      '💰 *Total: ' + rupiah(harga * v.jumlah) + '*',
+      !!v.catatan && '', !!v.catatan && '📝 Catatan: ' + v.catatan, '',
       'Mohon info pembayarannya. Terima kasih!'
     ].filter(function (x) { return x !== false; }).join('\n');
     var url = 'https://wa.me/' + WA_STORE + '?text=' + encodeURIComponent(teks);
