@@ -57,7 +57,6 @@
   .btn-primary{background:var(--red); color:#fff;}
   .btn-primary:hover{filter:brightness(1.08);}
   .btn-kuning{background:var(--yellow); color:var(--navy-900);}
-  .btn-mati{background:var(--line); color:var(--muted); cursor:default;}
 
   /* ===== Running text kuning di bawah header — pola toko klub besar,
      isi & aset milik IB sendiri. Isinya diulang dua kali lalu digeser -50%,
@@ -166,10 +165,11 @@
   .chip:hover{color:var(--navy-900);}
   .chip[aria-pressed="true"]{color:var(--navy-900); border-bottom-color:var(--navy-900); font-weight:500;}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px;}
-  @media (max-width:560px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} }
-  .produk{background:var(--paper); border-radius:0; overflow:hidden; display:flex; flex-direction:column;
-    box-shadow:0 1px 2px rgba(14,19,48,.06);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:24px 12px;}
+  @media (max-width:560px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 8px;} }
+  /* Kartu tanpa kotak: foto + teks langsung di latar, seluruh kartu diketuk untuk memesan. */
+  .produk{display:flex; flex-direction:column; cursor:pointer;}
+  .produk.kosong{cursor:default;}
   .produk[hidden]{display:none;}
   .saring[hidden]{display:none;}
   .pesan-kosong{grid-column:1/-1; text-align:center; color:var(--muted); font-size:14px; padding:48px 0;}
@@ -229,27 +229,37 @@
   .zoom .panah.kiri{left:10px;} .zoom .panah.kanan{right:10px;}
   @media (hover:none){ .zoom .panah{display:none;} }
   .z-petunjuk{font-size:12px; color:rgba(255,255,255,.6); text-align:center; pointer-events:none; padding:0 16px;}
-  .lencana{position:absolute; top:10px; left:10px; font-size:11px; font-weight:800; letter-spacing:.03em;
-    padding:4px 9px; border-radius:99px; color:#3B2A06;
-    /* "Baru" = emas metalik, beda dari kuning tombol Pre-order. */
-    background:linear-gradient(135deg,#F6E3A1 0%,#D4A73C 48%,#B8862B 72%,#E9C96E 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 1px 3px rgba(0,0,0,.3);}
-  .lencana.habis{background:var(--ink); color:#fff;}
-  .lencana.po{background:#1A47C2; color:#fff;}
+  /* Status (Pre-order/Baru/Habis) = pil di kiri bawah foto, merah marun ala
+     Blaugrana; jarang menutupi wajah model. Penanda foto di kanan bawah berupa
+     angka "1/8" (titik tak muat bersama pil di kartu HP ±170px). */
+  .lencana{position:absolute; left:10px; bottom:10px; z-index:1; font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+    padding:4px 8px; border-radius:99px; color:#fff; background:#A50044; pointer-events:none;}
+  .lencana.baru{color:#3B2A06; background:linear-gradient(135deg,#F6E3A1 0%,#D4A73C 48%,#B8862B 72%,#E9C96E 100%);}
+  .lencana.habis{background:var(--ink);}
+  /* Pil abu tipis seukuran pil status: angka putih polos pudar di foto latar terang. */
+  .hitung{position:absolute; right:10px; bottom:10px; font-size:11.5px; font-weight:600; color:#fff; padding:4px 8px; border-radius:99px;
+    background:rgba(5,7,15,.32); pointer-events:none; font-variant-numeric:tabular-nums;}
   .produk.kosong .geser > img{filter:grayscale(.85); opacity:.7;}
-  .p-isi{padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; flex:1;}
+  .p-isi{padding:12px 0 0; display:flex; flex-direction:column; gap:3px; flex:1;}
   .p-kat{font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .p-isi h3{font-size:16px; line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; min-height:2.6em;}   /* dua baris, tinggi tetap supaya harga sejajar */
-  .p-harga{font-size:15px; font-weight:800; color:var(--red);}
-  /* Ukuran cukup diringkas satu baris; dipilih di formulir pesanan. */
-  .p-uk{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-height:1.4em; margin-bottom:6px;}
-  .p-pesan{margin-top:auto; width:100%; border-radius:6px; text-transform:uppercase; letter-spacing:.05em;}   /* kartu siku → tombol hampir siku */
+  /* Pola Barça Store: nama & harga huruf biasa, nama satu baris diakhiri "…" (lengkapnya di formulir). */
+  .p-isi h3{font-size:16px; font-weight:400; line-height:1.35; color:var(--ink);}
+  /* Potong teks di span, bukan h3: tombol (inline-block) mengabaikan line-clamp induknya. */
+  .p-nama{overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1;}
+  /* Tombol tak terlihat di nama produk: jalan keyboard ke formulir pesan. */
+  .p-buka{all:unset; display:block; cursor:pointer;}
+  .p-buka:focus-visible{outline:2px solid var(--navy); outline-offset:2px;}
+  @media (hover:hover){ .produk:not(.kosong):hover h3{text-decoration:underline; text-underline-offset:3px;} }
+  .p-harga{font-size:15px; font-weight:600; color:var(--navy-900);}
+  .p-isi .p-harga{font-size:16px; font-weight:400; color:var(--ink);}
+  .p-isi .p-member{font-size:13.5px;}
   @media (max-width:560px){
-    .p-isi{padding:11px 10px 12px;}
+    .p-isi{padding-top:10px;}
+    .lencana{left:8px; bottom:8px; font-size:10.5px; padding:3px 7px;}
+    .hitung{right:8px; bottom:8px; font-size:10.5px; padding:3px 7px;}
     .p-isi h3{font-size:14px;}
-    .p-harga{font-size:14px;}
-    .p-uk{font-size:11.5px;}
-    .p-pesan{padding:9px 8px;}
+    .p-harga, .p-isi .p-harga{font-size:14px;}
+    .p-isi .p-member{font-size:12px;}
   }
 
   /* ===== Ketentuan — accordion <details> bawaan browser, sama dengan FAQ landing ===== */
@@ -293,7 +303,7 @@
   @media (max-width:560px){ .fp{margin:auto 0 0; width:100vw; border-radius:18px 18px 0 0; padding-bottom:env(safe-area-inset-bottom,0px);} }
   .fp form, .fp .fp-ok{padding:20px 20px 22px; display:flex; flex-direction:column; gap:14px;}
   .fp-kepala{display:flex; gap:12px; align-items:flex-start;}
-  .fp-kepala img{width:56px; height:70px; object-fit:cover; border-radius:8px; flex:none; background:var(--bg);}
+  .fp-kepala img{width:56px; height:70px; object-fit:cover; border-radius:8px; flex:none; background:var(--bg); cursor:zoom-in;}
   .fp-kepala h2{font-size:16px; line-height:1.3;}
   .fp-kepala .p-harga{margin-top:2px;}
   .fp-tutup{margin-left:auto; flex:none; width:36px; height:36px; border:0; border-radius:50%; background:var(--bg); color:var(--ink); cursor:pointer; display:grid; place-items:center;}
@@ -346,7 +356,7 @@
   .kam-jepret:disabled{opacity:.4; cursor:default;}
   .fp-unggah-kotak img{width:64px; height:40px; object-fit:cover; border-radius:6px;}
   .fp-salah{border-color:var(--red) !important;}
-  .p-member{font-size:12px; font-weight:700; color:var(--navy);}
+  .p-member{font-size:12.5px; font-weight:400; color:var(--muted);}
   .fp-total{display:flex; justify-content:space-between; align-items:baseline; font-weight:800; border-top:1px solid var(--line); padding-top:12px;}
   .fp-total b{font-size:18px;}
   .fp .btn{font-size:14px; padding:13px 18px;}
@@ -426,10 +436,10 @@
     <section class="cara">
       <h2 data-en="How to order">Cara pesan</h2>
       <ol class="langkah">
-        <li data-en="<b>Choose a product</b>Swipe the photos and check the available sizes on the card.">
-          <b>Pilih produk</b>Geser fotonya dan cek ukuran yang tersedia di kartu produk.</li>
-        <li data-en="<b>Fill in the order form</b>Tap Order, complete your details, then send — the WhatsApp message is written for you.">
-          <b>Isi formulir pesanan</b>Ketuk Pesan, lengkapi datamu, lalu kirim — pesan WhatsApp-nya sudah tersusun otomatis.</li>
+        <li data-en="<b>Choose a product</b>Swipe the photos, then tap the product to open the order form.">
+          <b>Pilih produk</b>Geser fotonya, lalu ketuk produknya untuk membuka formulir pesanan.</li>
+        <li data-en="<b>Fill in the order form</b>Pick your size, complete your details, then send — the WhatsApp message is written for you.">
+          <b>Isi formulir pesanan</b>Pilih ukuran, lengkapi datamu, lalu kirim — pesan WhatsApp-nya sudah tersusun otomatis.</li>
         <li data-en="<b>Confirm &amp; pay</b>Our admin checks your order, then sends payment details on WhatsApp.">
           <b>Konfirmasi &amp; bayar</b>Admin memeriksa pesanan, lalu mengirim info pembayaran lewat WhatsApp.</li>
       </ol>
@@ -666,16 +676,12 @@ var PRODUK = [];
 
 
   var LENCANA = {
-    baru:  function () { return '<span class="lencana">' + (en() ? 'New' : 'Baru') + '</span>'; },
-    po:    function () { return '<span class="lencana po">Pre-order</span>'; },
+    baru:  function () { return '<span class="lencana baru">' + (en() ? 'New' : 'Baru') + '</span>'; },
+    po:    function () { return '<span class="lencana">Pre-order</span>'; },
     habis: function () { return '<span class="lencana habis">' + (en() ? 'Sold out' : 'Habis') + '</span>'; }
   };
   var IKON_WA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.04s.87 2.37 1 2.53c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>';
 
-  /* Kartu produk memakai keranjang, bukan WhatsApp: tombolnya membuka formulir
-     dulu. Ikon WhatsApp baru muncul di tombol kirim formulir. Bentuknya sama
-     dengan ikon menu IB Bali Store di aplikasi (ui_core.html, cart). */
-  var IKON_KERANJANG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
 
   var PANAH = function () {
     return '<button type="button" class="panah kiri" aria-label="' + (en() ? 'Previous photo' : 'Foto sebelumnya') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>' +
@@ -689,7 +695,7 @@ var PRODUK = [];
     return '<div class="p-foto"><div class="geser">' + f.map(function (s, k) {
         return '<img src="' + esc(s) + '" alt="' + esc(p.nama) + (f.length > 1 ? ' (' + (k + 1) + '/' + f.length + ')' : '') + '" data-i="' + i + '" data-k="' + k + '"' + (k ? ' loading="lazy"' : '') + ' width="520" height="650">';
       }).join('') + '</div>' +
-      (f.length > 1 ? PANAH() + '<div class="titik">' + f.map(function (s, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
+      (f.length > 1 ? PANAH() + '<span class="hitung" aria-hidden="true" data-n="' + f.length + '">1/' + f.length + '</span>' : '') +
       (LENCANA[p.status] ? LENCANA[p.status]() : '') + '</div>';
   };
 
@@ -717,19 +723,13 @@ var PRODUK = [];
 
     document.getElementById('grid').innerHTML = PRODUK.map(function (p, i) {
       var habis = p.status === 'habis';
-      var ada = habis ? [] : p.ukuran.filter(function (u) { return (p.habisUkuran || []).indexOf(u) === -1; });
-      // Tanpa ukuran: baris ini menampilkan varian yang masih tersedia.
-      var daftarUk = (ada.length ? ada.map(t) : habis ? [] : varianDari(p).filter(function (v) {
-        return (p.habisVarian || []).indexOf(v) === -1; })).join(' · ');
-      var uk = '<div class="p-uk"' + (daftarUk ? ' title="' + esc(daftarUk) + '"' : '') + '>' + esc(daftarUk) + '</div>';
-      var tombol = habis
-        ? '<span class="btn btn-mati p-pesan">' + (en() ? 'Sold out' : 'Stok habis') + '</span>'
-        : '<button type="button" class="btn ' + (p.status === 'po' ? 'btn-kuning' : 'btn-primary') + ' p-pesan" data-pesan="' + i + '">' + IKON_KERANJANG + (en() ? 'Order' : 'Pesan') + '</button>';
-      return '<article class="produk' + (habis ? ' kosong' : '') + (baruTiba ? ' tiba' : '') + '"' + (aktif !== 'Semua' && p.kat !== aktif ? ' hidden' : '') + '>' +
+      // Ukuran tidak ditampilkan di kartu: dipilih di formulir (ukuran habis tidak bisa dipilih).
+      var nama = esc(p.nama);
+      return '<article class="produk' + (habis ? ' kosong' : '') + (baruTiba ? ' tiba' : '') + '"' + (habis ? '' : ' data-pesan="' + i + '"') + (aktif !== 'Semua' && p.kat !== aktif ? ' hidden' : '') + '>' +
         fotoHtml(p, i) +
-        '<div class="p-isi"><h3 title="' + esc(p.nama) + '">' + esc(p.nama) + '</h3>' +
+        '<div class="p-isi"><h3 title="' + nama + '">' + (habis ? '<span class="p-nama">' + nama + '</span>' : '<button type="button" class="p-buka"><span class="p-nama">' + nama + '</span></button>') + '</h3>' +
         '<div class="p-harga">' + rupiah(p.harga) + '</div>' +
-        (p.hargaMember > 0 ? '<div class="p-member">Member ' + rupiah(p.hargaMember) + '</div>' : '') + uk + tombol + '</div></article>';
+        (p.hargaMember > 0 ? '<div class="p-member">Member ' + rupiah(p.hargaMember) + '</div>' : '') + '</div></article>';
     }).join('');
   };
 
@@ -804,12 +804,16 @@ var PRODUK = [];
     if (g === zGeser) return tulisJudul();
     var n = posisi(g);
     g.parentNode.querySelectorAll('.titik i').forEach(function (t, k) { t.classList.toggle('on', k === n); });
+    var h = g.parentNode.querySelector('.hitung');
+    if (h) h.textContent = (n + 1) + '/' + h.dataset.n;
   }, true);
 
   document.addEventListener('click', function (e) {
     var pn = e.target.closest('.panah');
+    if (pn && pn.closest('#hero')) { keHero(pn.classList.contains('kiri') ? -1 : 1); putarHero(); return; }   // klik manual: hitungan 6 dtk mulai lagi
     if (pn) { var g = pn.closest('.zoom') ? zGeser : pn.parentNode.querySelector('.geser'); kecilkan(); keFoto(g, pn.classList.contains('kiri') ? -1 : 1); return; }
-    var im = e.target.closest('.p-foto .geser > img');
+    if (e.target.id === 'fp-foto') { bukaZoom(fpI, 0); return; }
+    var im = e.target.closest('.kosong .p-foto .geser > img');
     if (im) { bukaZoom(+im.dataset.i, +im.dataset.k); return; }
     var c = e.target.closest('.chip');
     if (c) { aktif = c.dataset.kat; gambar(); return; }
@@ -1178,7 +1182,7 @@ var PRODUK = [];
     b.insertAdjacentHTML('beforeend', PANAH());
   };
   document.addEventListener('ibbahasa', function () { gambar(); tulisUmum(); tulisWA(); pasangPanahHero(); tulisKampanye(); });
-  /* ----- Hero: berputar tiap 4,5 detik; berhenti saat disentuh/di-hover,
+  /* ----- Hero: berputar tiap 6 detik (umumnya 5–7 dtk di toko online); berhenti saat disentuh/di-hover,
      lanjut lagi setelahnya. Tidak berputar sendiri bila pengguna minta
      gerak dikurangi. ----- */
   var hero = document.getElementById('hero'), hGeser = document.getElementById('hero-geser'), hTitik = document.getElementById('hero-titik');
@@ -1195,14 +1199,16 @@ var PRODUK = [];
     for (var j = 0; j < n; j++) s += '<i' + (j === k ? ' class="on"' : '') + '></i>';
     hTitik.innerHTML = n > 1 ? s : '';
   };
+  // Berputar: lewat foto terakhir kembali ke foto 1, mundur dari foto 1 ke terakhir.
+  var keHero = function (arah) {
+    var n = nPosisi(), k = (posisi(hGeser) + arah + n) % n;
+    hGeser.scrollTo({ left: k * lebar(hGeser), behavior: 'smooth' });
+  };
   var jamHero, gerakKurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var putarHero = function () {
     clearInterval(jamHero);
     if (gerakKurang) return;
-    jamHero = setInterval(function () {
-      var k = posisi(hGeser) + 1;
-      hGeser.scrollTo({ left: (k >= nPosisi() ? 0 : k) * lebar(hGeser), behavior: 'smooth' });
-    }, 4500);
+    jamHero = setInterval(function () { keHero(1); }, 6000);
   };
   hero.addEventListener('mouseenter', function () { clearInterval(jamHero); });
   hero.addEventListener('mouseleave', putarHero);
