@@ -146,7 +146,8 @@
     background:linear-gradient(to top, rgba(10,14,34,.92) 0%, rgba(10,14,34,.55) 45%, rgba(10,14,34,0) 100%);}
   .hk-label{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--yellow); margin-bottom:10px;}
   .hk-judul{margin:0; font-size:clamp(38px, 6.5vw, 76px); font-weight:800; text-transform:uppercase; letter-spacing:-.01em; line-height:.95; color:#fff;}
-  .hk-sub{margin:8px 0 0; font-size:15px; color:rgba(255,255,255,.85);}
+  .hk-sub{margin:10px 0 0; font-size:15px; line-height:1.35; color:rgba(255,255,255,.85); text-wrap:pretty;}   /* lebih rapat dari paragraf biasa (1.55): teks di atas foto */
+  @media (min-width:700px){ .hk-sub{font-size:18px; max-width:52ch;} }   /* desktop: judul sampai 76px, sub 15px terasa catatan kaki; ±52 huruf per baris */
   @media (max-width:699px){
     .hero .geser{aspect-ratio:4/5;}   /* selalu 4:5 = bingkai di Setelan Store, ada teks kampanye atau tidak */
     .hero .geser > img{object-position:var(--x, 50%) 50%;}   /* posisi per banner dari Setelan Store */
