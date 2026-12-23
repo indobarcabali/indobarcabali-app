@@ -173,7 +173,7 @@ if ('serviceWorker' in navigator) {
     /* Strip zona kualifikasi di klasemen. Biru UCL diambil dari gradasi
        pita atas halaman ini, oranye UEL warna baru — sengaja jauh dari
        --red supaya tidak terbaca sebagai zona degradasi. */
-    --ucl:#1A47C2; --uel:#F08A24; --degradasi:#F2708A;
+    --ucl:#1A47C2; --uel:#F08A24; --uecl:#1FA36B; --degradasi:#F2708A;
     --bg:#F4F5F8; --paper:#FFFFFF; --off:#F6F7FB; --ink:#0E1330; --muted:#5B6172; --line:#E7E9F2;
     /* Jarak dari tepi layar ke tepi isi — angka yang sama dipakai .container,
        garis pemisah antar-section, dan padding carousel, supaya semuanya
@@ -841,56 +841,42 @@ if ('serviceWorker' in navigator) {
   }
   .jadwal-nb{font-size:12px; color:var(--muted); margin-top:14px;}
 
-  /* Klasemen sengaja terlipat: 20 baris tabel akan menenggelamkan lima
-     kartu jadwal di atasnya, padahal jadwal yang lebih sering dicari.
-     Memakai <details> bawaan browser — sama seperti FAQ, tanpa JS. */
-  /* Dua klasemen berdampingan di layar lebar, bertumpuk di HP. align-items
-     start: tanpa itu, tabel yang masih terlipat ikut memanjang setinggi
-     tabel tetangganya yang dibuka. */
-  .kl-duo{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; margin-top:22px;}
-  @media (max-width:900px){ .kl-duo{grid-template-columns:1fr; gap:10px;} }
-  .kl-tab{display:none;}
+  /* Klasemen: pil segmen (satu pil panjang, yang aktif berpil putih terang,
+     yang lain redup), lalu SATU tabel. Tabel ringkas = 5 teratas + Barça. */
+  .kl-blok{margin-top:22px; max-width:760px; scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));}
+  .kl-blok[hidden]{display:none;}
+  .kl-seg{display:flex; gap:4px; padding:4px; border-radius:99px; background:#E4E7F0; margin-bottom:10px;}
   .kl-pil{
-    flex:1 1 0; min-width:0; display:flex; align-items:center; gap:9px; text-align:left;
-    padding:12px; border:1px solid var(--line); border-radius:6px; background:var(--paper);
-    color:var(--navy-900); font:inherit; font-weight:800; font-size:13.5px; line-height:1.25; cursor:pointer;
+    flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:9px 12px; border:0; border-radius:99px; background:transparent;
+    color:var(--muted); font:inherit; font-weight:700; font-size:13.5px; line-height:1.2; white-space:nowrap; cursor:pointer;
+    transition:background-color .2s ease, color .2s ease, box-shadow .2s ease;
   }
   .kl-pil[hidden]{display:none;}
-  .kl-pil .kl-liga{width:28px; height:19px;}
-  .kl-pil::after{content:'+'; margin-left:auto; font-size:19px; font-weight:400; color:var(--muted); flex:none; transition:transform .2s ease;}
-  .kl-pil.aktif{border-color:var(--navy-900); box-shadow:inset 0 0 0 1px var(--navy-900);}
-  .kl-pil.aktif::after{transform:rotate(45deg);}
-  @media (max-width:900px){
-    .kl-tab{display:flex; gap:10px; margin-top:22px;}
-    .kl-tab + .kl-duo{margin-top:10px;}
-    .kl-duo .kl summary{display:none;}
-    .kl-duo .kl:not([open]){display:none;}
-  }
-  /* Kata "Champions" tak bisa dipenggal: chip butuh ±148px, dan di bawah
-     ±384px dua chip berdampingan tak sampai segitu — tanda + keluar kotak.
-     Di layar sesempit itu chip ditumpuk, masing-masing selebar penuh. */
-  @media (max-width:384px){ .kl-tab{flex-direction:column;} .kl-pil{flex:none;} }
+  .kl-pil .kl-liga{width:26px; height:17px; opacity:.45; filter:grayscale(1); transition:opacity .2s ease, filter .2s ease;}
+  .kl-pil[aria-selected="true"]{background:#fff; color:var(--navy-900); box-shadow:0 1px 3px rgba(14,19,48,.12);}
+  .kl-pil[aria-selected="true"] .kl-liga{opacity:1; filter:none;}
+  .kl-pil:not([aria-selected="true"]):hover{color:var(--navy-900);}
   .kl{min-width:0; border:1px solid var(--line); border-radius:6px; background:var(--paper); overflow:hidden;}
-  .kl summary{
-    cursor:pointer; list-style:none; display:flex; align-items:center;
-    justify-content:space-between; gap:16px; padding:15px 18px;
-    font-weight:800; color:var(--navy-900); font-size:14px;
-  }
-  .kl summary::-webkit-details-marker{display:none;}
-  .kl-judul{display:flex; align-items:center; gap:10px; min-width:0;}
+  .kl[hidden]{display:none;}
   /* 3:2, sama seperti kotak lambang liga di kartu jadwal: berkas LaLiga
      memuat tulisan "LALIGA" di bawah tandanya, dan aturan cover-dari-atas
      di .lambang-liga[data-liga="PD"] cuma menampilkan tandanya. */
   .kl-liga{width:33px; height:22px;}
-  .kl summary::after{content:'+'; font-size:19px; font-weight:400; color:var(--muted); flex:none; transition:transform .2s ease;}
-  .kl[open] summary::after{transform:rotate(45deg);}
+  .kl-semua{display:block; width:100%; padding:12px; border:0; border-top:1px solid var(--line); background:none;
+    font:inherit; font-size:13.5px; font-weight:700; color:var(--navy); cursor:pointer;}
+  .kl-semua:hover{background:var(--off);}
+  .kl-semua[hidden]{display:none;}
+  /* Ringkas: baris di luar 5 besar disembunyikan, kecuali Barça. */
+  .kl:not(.penuh) .kl-lebih{display:none;}
+  .kl:not(.penuh) .kl-loncat td{border-top:2px dashed var(--line);}   /* Barça di luar 5 besar: tanda ada baris yang dilompati */
   .kl-tabel{width:100%; border-collapse:collapse; font-size:13.5px;}
   .kl-tabel th{
     text-align:left; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
     color:var(--muted); font-weight:800; padding:10px 8px; border-top:1px solid var(--line);
   }
   .kl-tabel td{padding:9px 8px; border-top:1px solid var(--line); color:var(--ink);}
-  .kl-tabel th:first-child,.kl-tabel td:first-child{padding-left:18px;}
+  .kl-tabel th:first-child,.kl-tabel td:first-child{padding-left:18px; padding-right:8px;}
   .kl-tabel th:last-child,.kl-tabel td:last-child{padding-right:18px;}
   /* Semua baris memakai border kiri 3px — yang di luar zona transparan —
      supaya angka peringkatnya tidak bergeser 3px antara baris bertanda dan
@@ -898,11 +884,14 @@ if ('serviceWorker' in navigator) {
      bayangan pada sel tidak dijamin tergambar. */
   .kl-pos{
     font-family:var(--font-angka); font-variant-numeric:tabular-nums; color:var(--muted);
-    width:1px; white-space:nowrap; border-left:3px solid transparent;
+    white-space:nowrap; border-left:3px solid transparent;
+    width:calc(2ch + 29px); min-width:calc(2ch + 29px);   /* tetap selebar 2 digit (+padding +border 3px); min-width perlu karena kolom nama width:100% menekan kolom lain: logo & nama tak bergeser antara tampilan ringkas dan penuh */
   }
   .kl-ucl{border-left-color:var(--ucl);}
   .kl-uel{border-left-color:var(--uel);}
+  .kl-uecl{border-left-color:var(--uecl);}
   .kl-degradasi{border-left-color:var(--degradasi);}
+  .kl-musim{margin-left:auto;}
   .kl-ket{
     display:flex; flex-wrap:wrap; gap:6px 16px; padding:12px 18px;
     border-top:1px solid var(--line); font-size:11.5px; color:var(--muted);
@@ -911,9 +900,13 @@ if ('serviceWorker' in navigator) {
   .kl-ket b{width:3px; height:12px; border-radius:2px; flex:none;}
   .kl-ket .z-ucl{background:var(--ucl);}
   .kl-ket .z-uel{background:var(--uel);}
+  .kl-ket .z-uecl{background:var(--uecl);}
   .kl-ket .z-degradasi{background:var(--degradasi);}
-  .kl-nm{display:flex; align-items:center; gap:9px; font-weight:600;}
+  /* Kolom nama mengambil sisa lebar (width:100% + max-width:0), nama panjang dipotong "…". */
+  .kl-tabel .kl-tim{width:100%; max-width:0; padding-right:8px;}
+  .kl-nm{display:flex; align-items:center; gap:9px; font-weight:600; min-width:0;}
   .kl-nm img{width:20px; height:20px; object-fit:contain; flex:none;}
+  .kl-nm span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   /* Kolom angka dipatok lebarnya, bukan menciut ke isinya: kalau menciut,
      G/M/S/K berdempetan di tepi kanan sementara ruang kosong menumpuk di
      sebelah nama tim. Lebar tetap juga menjaga angka satu & dua digit tetap
@@ -924,23 +917,29 @@ if ('serviceWorker' in navigator) {
      angkanya jadi meleset beberapa piksel. */
   .kl-tabel .kl-ang{
     font-family:var(--font-angka); font-variant-numeric:tabular-nums;
-    text-align:center; width:38px; padding-left:0; padding-right:0; white-space:nowrap;
+    text-align:center; width:44px; min-width:44px; padding-left:0; padding-right:0; white-space:nowrap;
   }
   .kl-tabel th.kl-ang{font-family:inherit;}
-  .kl-tabel .kl-poin{font-weight:800; color:var(--navy-900); width:56px;}
+  .kl-tabel .kl-poin{font-weight:800; color:var(--navy-900); width:52px; min-width:52px;}
+  .kl-tabel.tanpa-gol .kl-gol{display:none;}   /* jadwal.json lama belum memuat GM/GK */
   .kl-tabel th:last-child,.kl-tabel td:last-child{text-align:right;}
   /* Baris Barcelona ditandai supaya tidak perlu dicari satu per satu. */
   .kl-kami{background:rgba(247,195,49,.16);}
   .kl-kami .kl-nm{font-weight:800; color:var(--navy-900);}
   @media (max-width:560px){
-    .kl-sempit{display:none;}   /* selisih gol saja yang dilepas; G/M/S/K muat kalau kolom angkanya dirapatkan */
+    /* Semua kolom tetap tampil; kolom angka dirapatkan, sisa lebar untuk nama tim. */
     .kl-tabel{font-size:12.5px;}
-    .kl-tabel .kl-ang{width:29px;}
-    .kl-tabel .kl-poin{width:46px;}
-    .kl-tabel th:first-child,.kl-tabel td:first-child{padding-left:14px;}
-    .kl-tabel th:last-child,.kl-tabel td:last-child{padding-right:14px;}
-    .kl-nm{gap:6px;}
-    .kl-nm img{width:17px; height:17px;}
+    .kl-tabel th{font-size:10px; letter-spacing:.03em; padding:9px 0;}
+    .kl-tabel td{padding:8px 0;}
+    .kl-tabel .kl-ang{width:24px; min-width:24px;}
+    .kl-tabel .kl-poin{width:34px; min-width:34px;}
+    .kl-tabel th:first-child,.kl-tabel td:first-child{padding-left:10px; padding-right:6px;}
+    .kl-pos{width:calc(2ch + 19px); min-width:calc(2ch + 19px);}
+    .kl-tabel th:last-child,.kl-tabel td:last-child{padding-right:12px;}
+    .kl-nm{gap:6px;} .kl-tabel .kl-tim{padding-right:6px;}
+    .kl-nm img{width:16px; height:16px;}
+    .kl-ket{padding:10px 12px;}
+    .kl-pil{font-size:13px; padding:9px 8px; gap:6px;}
   }
 
   /* ================= KEGIATAN ================= */
@@ -1315,59 +1314,61 @@ if ('serviceWorker' in navigator) {
       <h2 data-en="Barça's Next Matches">Pertandingan Barça Berikutnya</h2>
     </div>
     <div id="jadwal-list"></div>
-    <!-- HP: dua tombol berdampingan; tabel yang dipilih terbuka selebar layar
-         di bawahnya (dua tabel 20 & 36 baris tak muat berdampingan di 390px). -->
-    <div class="kl-tab">
-      <button type="button" class="kl-pil" data-kl="klasemen" aria-expanded="false" hidden><span class="lambang-liga kl-liga" data-liga="PD"><img src="crest/liga-PD.png" alt="" loading="lazy"></span><span>LaLiga</span></button>
-      <button type="button" class="kl-pil" data-kl="klasemen-ucl" aria-expanded="false" hidden><span class="lambang-liga kl-liga" data-liga="CL"><img src="crest/liga-CL.png" alt="" loading="lazy"></span><span data-en="Champions League">Liga Champions</span></button>
+    <!-- Klasemen: pil segmen LaLiga | Liga Champions (satu selalu aktif).
+         Tabel ringkas: 5 teratas + baris Barça, sisanya lewat "Lihat klasemen
+         lengkap" — tabel 20/36 baris tak menenggelamkan bagian di bawahnya. -->
+    <div class="kl-blok" hidden>
+    <div class="kl-seg" role="tablist" aria-label="Klasemen" data-en-label="Standings">
+      <button type="button" class="kl-pil" role="tab" id="tab-klasemen" data-kl="klasemen" aria-controls="klasemen" aria-selected="true" hidden><span class="lambang-liga kl-liga" data-liga="PD"><img src="crest/liga-PD.png" alt="" loading="lazy"></span><span>LaLiga</span></button>
+      <button type="button" class="kl-pil" role="tab" id="tab-klasemen-ucl" data-kl="klasemen-ucl" aria-controls="klasemen-ucl" aria-selected="false" tabindex="-1" hidden><span class="lambang-liga kl-liga" data-liga="CL"><img src="crest/liga-CL.png" alt="" loading="lazy"></span><span data-en="Champions League">Liga Champions</span></button>
     </div>
-    <div class="kl-duo">
-    <details class="kl" id="klasemen" hidden>
-      <summary><span class="kl-judul">
-        <span class="lambang-liga kl-liga" data-liga="PD"><img src="crest/liga-PD.png" alt="" loading="lazy"></span>
-        <span><span data-en="LaLiga Standings">Klasemen LaLiga</span> <span class="kl-musim"></span></span>
-      </span></summary>
-      <div style="overflow-x:auto"><table class="kl-tabel">
+    <div class="kl" id="klasemen" role="tabpanel" aria-labelledby="tab-klasemen" hidden>
+      <table class="kl-tabel">
         <thead><tr>
           <th>#</th><th data-en="Team">Tim</th>
           <th class="kl-ang" data-en="P">G</th>
           <th class="kl-ang" data-en="W">M</th>
           <th class="kl-ang" data-en="D">S</th>
           <th class="kl-ang" data-en="L">K</th>
-          <th class="kl-ang kl-sempit" data-en="GD">SG</th>
-          <th class="kl-ang" data-en="Pts">Poin</th>
+          <th class="kl-ang kl-gol" data-en="GF">GM</th>
+          <th class="kl-ang kl-gol" data-en="GA">GK</th>
+          <th class="kl-ang" data-en="GD">SG</th>
+          <th class="kl-ang kl-poin" data-en="Pts">Poin</th>
         </tr></thead>
         <tbody id="klasemen-isi"></tbody>
-      </table></div>
+      </table>
       <p class="kl-ket">
-        <span data-en="<b class='z-ucl'></b>Champions League"><b class="z-ucl"></b>Liga Champions</span>
-        <span data-en="<b class='z-uel'></b>Europa League"><b class="z-uel"></b>Liga Europa</span>
+        <span title="Liga Champions" data-en="<b class='z-ucl'></b>UCL"><b class="z-ucl"></b>UCL</span>
+        <span title="Liga Europa" data-en="<b class='z-uel'></b>UEL"><b class="z-uel"></b>UEL</span>
+        <span title="Conference League" data-en="<b class='z-uecl'></b>UECL"><b class="z-uecl"></b>UECL</span>
         <span data-en="<b class='z-degradasi'></b>Relegation"><b class="z-degradasi"></b>Degradasi</span>
+        <span class="kl-musim"></span>
       </p>
-    </details>
-    <details class="kl" id="klasemen-ucl" hidden>
-      <summary><span class="kl-judul">
-        <span class="lambang-liga kl-liga" data-liga="CL"><img src="crest/liga-CL.png" alt="" loading="lazy"></span>
-        <span><span data-en="Champions League Standings">Klasemen Liga Champions</span> <span class="kl-musim"></span></span>
-      </span></summary>
-      <div style="overflow-x:auto"><table class="kl-tabel">
+      <button type="button" class="kl-semua" aria-expanded="false"></button>
+    </div>
+    <div class="kl" id="klasemen-ucl" role="tabpanel" aria-labelledby="tab-klasemen-ucl" hidden>
+      <table class="kl-tabel">
         <thead><tr>
           <th>#</th><th data-en="Team">Tim</th>
           <th class="kl-ang" data-en="P">G</th>
           <th class="kl-ang" data-en="W">M</th>
           <th class="kl-ang" data-en="D">S</th>
           <th class="kl-ang" data-en="L">K</th>
-          <th class="kl-ang kl-sempit" data-en="GD">SG</th>
-          <th class="kl-ang" data-en="Pts">Poin</th>
+          <th class="kl-ang kl-gol" data-en="GF">GM</th>
+          <th class="kl-ang kl-gol" data-en="GA">GK</th>
+          <th class="kl-ang" data-en="GD">SG</th>
+          <th class="kl-ang kl-poin" data-en="Pts">Poin</th>
         </tr></thead>
         <tbody id="klasemen-ucl-isi"></tbody>
-      </table></div>
+      </table>
       <p class="kl-ket">
         <span data-en="<b class='z-ucl'></b>Round of 16"><b class="z-ucl"></b>Lolos ke 16 Besar</span>
         <span data-en="<b class='z-uel'></b>Knockout play-off"><b class="z-uel"></b>Playoff gugur</span>
         <span data-en="<b class='z-degradasi'></b>Eliminated"><b class="z-degradasi"></b>Tersingkir</span>
+        <span class="kl-musim"></span>
       </p>
-    </details>
+      <button type="button" class="kl-semua" aria-expanded="false"></button>
+    </div>
     </div>
     <p class="jadwal-nb" data-en="Bali time (WITA). Fixtures are subject to change — watch-party announcements are still shared in the WhatsApp group.">Waktu Bali (WITA). Jadwal dapat berubah sewaktu-waktu — pengumuman nobar tetap lewat grup WhatsApp.</p>
   </div>
@@ -1918,31 +1919,45 @@ if ('serviceWorker' in navigator) {
           var isi = document.getElementById(id + '-isi');
           if (!kl || !kl.length || !tabel || !isi) return;
           var mus = tabel.querySelector('.kl-musim');
-          if (mus) mus.textContent = musim;
+          if (mus) mus.textContent = musim ? (akar.lang === 'en' ? 'Season ' : 'Musim ') + musim : '';
+          // Ringkas = 5 teratas + Barça; baris Barça di luar 5 besar diberi garis putus di atasnya.
+          var RINGKAS = 5, sebelumnya = 0;
           isi.innerHTML = kl.map(function (t) {
             var lb = t.crest ? '<img src="' + aman(t.crest) + '" alt="" loading="lazy">' : '';
             var sg = (typeof t.sg === 'number' && t.sg > 0 ? '+' : '') + aman(t.sg);
             var zona = zonaDari(t.pos, kl.length);
-            return '<tr' + (t.kami ? ' class="kl-kami"' : '') + '>' +
+            var lebih = t.pos > RINGKAS && !t.kami, loncat = t.kami && t.pos > RINGKAS + 1;
+            var kls = [t.kami ? 'kl-kami' : '', lebih ? 'kl-lebih' : '', loncat ? 'kl-loncat' : ''].filter(Boolean).join(' ');
+            return '<tr' + (kls ? ' class="' + kls + '"' : '') + '>' +
               '<td class="kl-pos' + (zona ? ' kl-' + zona : '') + '">' + aman(t.pos) + '</td>' +
-              '<td><span class="kl-nm">' + lb + aman(t.tim) + '</span></td>' +
+              '<td class="kl-tim"><span class="kl-nm">' + lb + '<span>' + aman(t.tim) + '</span></span></td>' +
               '<td class="kl-ang">' + ang(t.main) + '</td>' +
               '<td class="kl-ang">' + ang(t.menang) + '</td>' +
               '<td class="kl-ang">' + ang(t.seri) + '</td>' +
               '<td class="kl-ang">' + ang(t.kalah) + '</td>' +
-              '<td class="kl-ang kl-sempit">' + sg + '</td>' +
+              '<td class="kl-ang kl-gol">' + ang(t.gm) + '</td>' +
+              '<td class="kl-ang kl-gol">' + ang(t.gk) + '</td>' +
+              '<td class="kl-ang">' + sg + '</td>' +
               '<td class="kl-ang kl-poin">' + aman(t.poin) + '</td>' +
             '</tr>';
           }).join('');
-          tabel.hidden = false;
+          tabel.querySelector('.kl-tabel').classList.toggle('tanpa-gol', kl[0].gm == null);
+          var semua = tabel.querySelector('.kl-semua');
+          semua.hidden = kl.length <= RINGKAS + 1;
+          semua.dataset.n = kl.length;
+          tulisSemua(tabel);
           var pil = document.querySelector('.kl-pil[data-kl="' + id + '"]');
           if (pil) pil.hidden = false;
+          document.querySelector('.kl-blok').hidden = false;
+          pilihKlasemen(KL_AKTIF);
         };
-        // Jatah Eropa tidak ikut dikirim API, jadi batasnya dipatok di sini:
-        // 1-5 ke Liga Champions, 6-7 ke Liga Europa. Degradasi dihitung dari
+        // Jatah Eropa tidak ikut dikirim API, jadi dipatok jatah STANDAR Spanyol:
+        // 1-4 Liga Champions, 5 Liga Europa, 6 Conference League. Jatah bonus
+        // koefisien UEFA (tim ke-5 ke UCL) dan juara Copa baru pasti akhir musim,
+        // jadi tidak ditandai. Degradasi dihitung dari
         // BAWAH: 3 tim terakhir, berapa pun jumlah pesertanya.
         isiKlasemen('klasemen', d.klasemen, function (pos, n) {
-          return pos <= 5 ? 'ucl' : pos <= 7 ? 'uel' : pos > n - 3 ? 'degradasi' : '';
+          return pos <= 4 ? 'ucl' : pos === 5 ? 'uel' : pos === 6 ? 'uecl' : pos > n - 3 ? 'degradasi' : '';
         });
         // Fase liga UCL (format sejak 2024/25): 1-8 langsung 16 Besar,
         // 9-24 playoff gugur, 25-36 tersingkir. Warnanya meminjam strip LaLiga.
@@ -1953,21 +1968,46 @@ if ('serviceWorker' in navigator) {
       .catch(function () { /* diam: lebih baik tidak tampil daripada salah */ });
     };
 
-    // Tombol klasemen di HP: membuka tabel pilihannya, menutup yang lain.
-    // Keadaan tombol mengikuti peristiwa toggle, jadi ikut benar juga saat
-    // tabel dibuka/ditutup lewat ringkasannya di desktop.
+    // Pil segmen klasemen: satu selalu aktif. Bila klasemen yang dipilih tak
+    // tersedia (paket API / jeda kompetisi), pakai yang ada.
+    var KL_AKTIF = 'klasemen';
+    function pilihKlasemen(id) {
+      var pil = document.querySelector('.kl-pil[data-kl="' + id + '"]');
+      if (!pil || pil.hidden) {
+        pil = document.querySelector('.kl-pil:not([hidden])');
+        if (!pil) return;
+        id = pil.getAttribute('data-kl');
+      }
+      KL_AKTIF = id;
+      document.querySelectorAll('.kl-pil').forEach(function (b) {
+        var on = b === pil;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('.kl-blok .kl').forEach(function (k) { k.hidden = k.id !== id; });
+    }
+    function tulisSemua(k) {
+      var b = k.querySelector('.kl-semua'), penuh = k.classList.contains('penuh'), en = akar.lang === 'en';
+      b.setAttribute('aria-expanded', String(penuh));
+      b.textContent = penuh ? (en ? 'Show less' : 'Tampilkan ringkas')
+        : (en ? 'See full standings (' + b.dataset.n + ' teams)' : 'Lihat klasemen lengkap (' + b.dataset.n + ' tim)');
+    }
     document.querySelectorAll('.kl-pil').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var d = document.getElementById(b.getAttribute('data-kl'));
-        var buka = !d.open;
-        document.querySelectorAll('.kl-duo .kl').forEach(function (x) { x.open = false; });
-        d.open = buka;
+      b.addEventListener('click', function () { pilihKlasemen(b.getAttribute('data-kl')); });
+      // Panah kiri/kanan berpindah tab (pola tablist).
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var lain = [].filter.call(document.querySelectorAll('.kl-pil'), function (x) { return x !== b && !x.hidden; })[0];
+        if (lain) { pilihKlasemen(lain.getAttribute('data-kl')); lain.focus(); }
       });
     });
-    document.querySelectorAll('.kl-duo .kl').forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        var b = document.querySelector('.kl-pil[data-kl="' + d.id + '"]');
-        if (b) { b.classList.toggle('aktif', d.open); b.setAttribute('aria-expanded', String(d.open)); }
+    document.querySelectorAll('.kl-semua').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.closest('.kl');
+        k.classList.toggle('penuh');
+        tulisSemua(k);
+        // Saat diringkas, kembali ke awal klasemen (pil liga) supaya tidak tertinggal di tengah halaman.
+        if (!k.classList.contains('penuh')) gulirKe(k.closest('.kl-blok'));
       });
     });
 

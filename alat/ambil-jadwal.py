@@ -370,6 +370,8 @@ def ambil_klasemen(kunci: str, musim: int, liga: str = LIGA) -> list:
             'menang': b.get('won'),
             'seri': b.get('draw'),
             'kalah': b.get('lost'),
+            'gm': b.get('goalsFor'),
+            'gk': b.get('goalsAgainst'),
             'sg': b.get('goalDifference'),
             'poin': b.get('points'),
             'kami': tim.get('id') == TIM,
