@@ -114,6 +114,8 @@
       "menang": 17,
       "seri": 0,
       "kalah": 1,
+      "gm": 71,
+      "gk": 18,
       "sg": 53,
       "poin": 51,
       "kami": true
@@ -126,6 +128,8 @@
       "menang": 14,
       "seri": 1,
       "kalah": 3,
+      "gm": 47,
+      "gk": 14,
       "sg": 33,
       "poin": 43,
       "kami": false
@@ -138,6 +142,8 @@
       "menang": 12,
       "seri": 2,
       "kalah": 4,
+      "gm": 39,
+      "gk": 22,
       "sg": 17,
       "poin": 38,
       "kami": false
@@ -150,6 +156,8 @@
       "menang": 9,
       "seri": 4,
       "kalah": 4,
+      "gm": 29,
+      "gk": 25,
       "sg": 4,
       "poin": 31,
       "kami": false
@@ -162,6 +170,8 @@
       "menang": 8,
       "seri": 5,
       "kalah": 4,
+      "gm": 32,
+      "gk": 23,
       "sg": 9,
       "poin": 29,
       "kami": false
@@ -174,6 +184,8 @@
       "menang": 7,
       "seri": 6,
       "kalah": 4,
+      "gm": 28,
+      "gk": 18,
       "sg": 10,
       "poin": 27,
       "kami": false
@@ -186,6 +198,8 @@
       "menang": 8,
       "seri": 3,
       "kalah": 6,
+      "gm": 29,
+      "gk": 21,
       "sg": 8,
       "poin": 27,
       "kami": false
@@ -198,6 +212,8 @@
       "menang": 8,
       "seri": 1,
       "kalah": 9,
+      "gm": 28,
+      "gk": 37,
       "sg": -9,
       "poin": 25,
       "kami": false
@@ -210,6 +226,8 @@
       "menang": 6,
       "seri": 6,
       "kalah": 5,
+      "gm": 27,
+      "gk": 24,
       "sg": 3,
       "poin": 24,
       "kami": false
@@ -222,6 +240,8 @@
       "menang": 5,
       "seri": 6,
       "kalah": 6,
+      "gm": 19,
+      "gk": 17,
       "sg": 2,
       "poin": 21,
       "kami": false
@@ -234,6 +254,8 @@
       "menang": 6,
       "seri": 3,
       "kalah": 8,
+      "gm": 21,
+      "gk": 32,
       "sg": -11,
       "poin": 21,
       "kami": false
@@ -246,6 +268,8 @@
       "menang": 6,
       "seri": 3,
       "kalah": 8,
+      "gm": 25,
+      "gk": 40,
       "sg": -15,
       "poin": 21,
       "kami": false
@@ -258,6 +282,8 @@
       "menang": 4,
       "seri": 7,
       "kalah": 6,
+      "gm": 20,
+      "gk": 27,
       "sg": -7,
       "poin": 19,
       "kami": false
@@ -270,6 +296,8 @@
       "menang": 5,
       "seri": 4,
       "kalah": 8,
+      "gm": 17,
+      "gk": 32,
       "sg": -15,
       "poin": 19,
       "kami": false
@@ -282,6 +310,8 @@
       "menang": 4,
       "seri": 5,
       "kalah": 8,
+      "gm": 15,
+      "gk": 25,
       "sg": -10,
       "poin": 17,
       "kami": false
@@ -294,6 +324,8 @@
       "menang": 4,
       "seri": 4,
       "kalah": 9,
+      "gm": 9,
+      "gk": 26,
       "sg": -17,
       "poin": 16,
       "kami": false
@@ -306,6 +338,8 @@
       "menang": 2,
       "seri": 8,
       "kalah": 7,
+      "gm": 14,
+      "gk": 21,
       "sg": -7,
       "poin": 14,
       "kami": false
@@ -318,6 +352,8 @@
       "menang": 2,
       "seri": 7,
       "kalah": 8,
+      "gm": 22,
+      "gk": 31,
       "sg": -9,
       "poin": 13,
       "kami": false
@@ -330,6 +366,8 @@
       "menang": 2,
       "seri": 6,
       "kalah": 9,
+      "gm": 17,
+      "gk": 28,
       "sg": -11,
       "poin": 12,
       "kami": false
@@ -342,6 +380,8 @@
       "menang": 0,
       "seri": 5,
       "kalah": 12,
+      "gm": 15,
+      "gk": 43,
       "sg": -28,
       "poin": 5,
       "kami": false
@@ -356,6 +396,8 @@
       "menang": 6,
       "seri": 0,
       "kalah": 0,
+      "gm": 22,
+      "gk": 10,
       "sg": 12,
       "poin": 18,
       "kami": false
@@ -368,6 +410,8 @@
       "menang": 5,
       "seri": 0,
       "kalah": 1,
+      "gm": 20,
+      "gk": 8,
       "sg": 12,
       "poin": 15,
       "kami": true
@@ -380,6 +424,8 @@
       "menang": 4,
       "seri": 2,
       "kalah": 0,
+      "gm": 23,
+      "gk": 8,
       "sg": 15,
       "poin": 14,
       "kami": false
@@ -392,6 +438,8 @@
       "menang": 4,
       "seri": 1,
       "kalah": 1,
+      "gm": 20,
+      "gk": 6,
       "sg": 14,
       "poin": 13,
       "kami": false
@@ -404,6 +452,8 @@
       "menang": 4,
       "seri": 1,
       "kalah": 1,
+      "gm": 10,
+      "gk": 6,
       "sg": 4,
       "poin": 13,
       "kami": false
@@ -416,6 +466,8 @@
       "menang": 4,
       "seri": 1,
       "kalah": 1,
+      "gm": 10,
+      "gk": 7,
       "sg": 3,
       "poin": 13,
       "kami": false
@@ -428,6 +480,8 @@
       "menang": 4,
       "seri": 0,
       "kalah": 2,
+      "gm": 18,
+      "gk": 12,
       "sg": 6,
       "poin": 12,
       "kami": false
@@ -440,6 +494,8 @@
       "menang": 3,
       "seri": 2,
       "kalah": 1,
+      "gm": 10,
+      "gk": 6,
       "sg": 4,
       "poin": 11,
       "kami": false
@@ -452,6 +508,8 @@
       "menang": 3,
       "seri": 2,
       "kalah": 1,
+      "gm": 11,
+      "gk": 8,
       "sg": 3,
       "poin": 11,
       "kami": false
@@ -464,6 +522,8 @@
       "menang": 3,
       "seri": 1,
       "kalah": 2,
+      "gm": 13,
+      "gk": 8,
       "sg": 5,
       "poin": 10,
       "kami": false
@@ -476,6 +536,8 @@
       "menang": 3,
       "seri": 1,
       "kalah": 2,
+      "gm": 15,
+      "gk": 11,
       "sg": 4,
       "poin": 10,
       "kami": false
@@ -488,6 +550,8 @@
       "menang": 3,
       "seri": 1,
       "kalah": 2,
+      "gm": 12,
+      "gk": 12,
       "sg": 0,
       "poin": 10,
       "kami": false
@@ -500,6 +564,8 @@
       "menang": 3,
       "seri": 0,
       "kalah": 3,
+      "gm": 11,
+      "gk": 8,
       "sg": 3,
       "poin": 9,
       "kami": false
@@ -512,6 +578,8 @@
       "menang": 3,
       "seri": 0,
       "kalah": 3,
+      "gm": 9,
+      "gk": 8,
       "sg": 1,
       "poin": 9,
       "kami": false
@@ -524,6 +592,8 @@
       "menang": 3,
       "seri": 0,
       "kalah": 3,
+      "gm": 12,
+      "gk": 12,
       "sg": 0,
       "poin": 9,
       "kami": false
@@ -536,6 +606,8 @@
       "menang": 3,
       "seri": 0,
       "kalah": 3,
+      "gm": 13,
+      "gk": 16,
       "sg": -3,
       "poin": 9,
       "kami": false
@@ -548,6 +620,8 @@
       "menang": 2,
       "seri": 3,
       "kalah": 1,
+      "gm": 9,
+      "gk": 13,
       "sg": -4,
       "poin": 9,
       "kami": false
@@ -560,6 +634,8 @@
       "menang": 2,
       "seri": 2,
       "kalah": 2,
+      "gm": 16,
+      "gk": 12,
       "sg": 4,
       "poin": 8,
       "kami": false
@@ -572,6 +648,8 @@
       "menang": 2,
       "seri": 2,
       "kalah": 2,
+      "gm": 7,
+      "gk": 6,
       "sg": 1,
       "poin": 8,
       "kami": false
@@ -584,6 +662,8 @@
       "menang": 2,
       "seri": 2,
       "kalah": 2,
+      "gm": 11,
+      "gk": 11,
       "sg": 0,
       "poin": 8,
       "kami": false
@@ -596,6 +676,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 7,
+      "gk": 5,
       "sg": 2,
       "poin": 7,
       "kami": false
@@ -608,6 +690,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 12,
+      "gk": 12,
       "sg": 0,
       "poin": 7,
       "kami": false
@@ -620,6 +704,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 7,
+      "gk": 7,
       "sg": 0,
       "poin": 7,
       "kami": false
@@ -632,6 +718,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 12,
+      "gk": 14,
       "sg": -2,
       "poin": 7,
       "kami": false
@@ -644,6 +732,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 10,
+      "gk": 14,
       "sg": -4,
       "poin": 7,
       "kami": false
@@ -656,6 +746,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 9,
+      "gk": 13,
       "sg": -4,
       "poin": 7,
       "kami": false
@@ -668,6 +760,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 7,
+      "gk": 11,
       "sg": -4,
       "poin": 7,
       "kami": false
@@ -680,6 +774,8 @@
       "menang": 2,
       "seri": 1,
       "kalah": 3,
+      "gm": 5,
+      "gk": 13,
       "sg": -8,
       "poin": 7,
       "kami": false
@@ -692,6 +788,8 @@
       "menang": 1,
       "seri": 3,
       "kalah": 2,
+      "gm": 12,
+      "gk": 10,
       "sg": 2,
       "poin": 6,
       "kami": false
@@ -704,6 +802,8 @@
       "menang": 2,
       "seri": 0,
       "kalah": 4,
+      "gm": 9,
+      "gk": 19,
       "sg": -10,
       "poin": 6,
       "kami": false
@@ -716,6 +816,8 @@
       "menang": 1,
       "seri": 2,
       "kalah": 3,
+      "gm": 5,
+      "gk": 10,
       "sg": -5,
       "poin": 5,
       "kami": false
@@ -728,6 +830,8 @@
       "menang": 1,
       "seri": 1,
       "kalah": 4,
+      "gm": 10,
+      "gk": 13,
       "sg": -3,
       "poin": 4,
       "kami": false
@@ -740,6 +844,8 @@
       "menang": 1,
       "seri": 1,
       "kalah": 4,
+      "gm": 8,
+      "gk": 15,
       "sg": -7,
       "poin": 4,
       "kami": false
@@ -752,6 +858,8 @@
       "menang": 1,
       "seri": 0,
       "kalah": 5,
+      "gm": 6,
+      "gk": 15,
       "sg": -9,
       "poin": 3,
       "kami": false
@@ -764,6 +872,8 @@
       "menang": 1,
       "seri": 0,
       "kalah": 5,
+      "gm": 7,
+      "gk": 18,
       "sg": -11,
       "poin": 3,
       "kami": false
@@ -776,6 +886,8 @@
       "menang": 0,
       "seri": 0,
       "kalah": 6,
+      "gm": 1,
+      "gk": 22,
       "sg": -21,
       "poin": 0,
       "kami": false
