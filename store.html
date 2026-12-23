@@ -38,7 +38,8 @@
   @keyframes vt-masuk{from{opacity:0; transform:translateY(10px);}}
   @media (prefers-reduced-motion:reduce){ @view-transition{navigation:none;} }
   *{box-sizing:border-box;}
-  html{color-scheme:light; background:var(--latar);}
+  /* Tanpa kotak biru sekejap saat diketuk di HP (semua tautan, tombol, kartu); fokus papan ketik tetap :focus-visible. */
+  html{color-scheme:light; background:var(--latar); -webkit-tap-highlight-color:transparent;}
   body{margin:0; background:var(--latar); color:var(--ink); -webkit-font-smoothing:antialiased;
     font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
   .container{max-width:1180px; margin:0 auto; padding-left:32px; padding-right:32px;}

@@ -195,7 +195,8 @@ if ('serviceWorker' in navigator) {
   @keyframes vt-keluar{to{opacity:0;}}
   @keyframes vt-masuk{from{opacity:0; transform:translateY(10px);}}
   @media (prefers-reduced-motion:reduce){ @view-transition{navigation:none;} }
-  html{color-scheme:light; scroll-behavior:smooth; background:var(--latar);}
+  /* Tanpa kotak biru sekejap saat diketuk di HP (semua tautan, tombol, kartu); fokus papan ketik tetap :focus-visible. */
+  html{color-scheme:light; scroll-behavior:smooth; background:var(--latar); -webkit-tap-highlight-color:transparent;}
   /* Sasaran tautan menu adalah BATAS SECTION — strip biru/merah di
      pangkalnya — supaya pengunjung melihat sectionnya utuh dari awal,
      bukan mendarat di tengah-tengah isinya.
