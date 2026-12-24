@@ -397,6 +397,7 @@
   .yakin-lanjut{background:var(--navy-900); color:#fff;}   /* pilihan aman = navy; merah hanya untuk yang menghapus isian */
   .fp-ok p{color:var(--muted); font-size:14px;}
   .fp-kode{font-family:ui-monospace,Menlo,monospace; font-size:20px; font-weight:800; letter-spacing:.06em; background:var(--bg); border-radius:10px; padding:8px 16px;}
+  #fp-wa-lagi{align-self:stretch;}   /* langkah wajib: tombol paling lebar di layar ini */
   .fp-ok .fp-lagi{margin-top:4px; font-size:13px;}
   .fp-ok .btn-garis{background:var(--paper); color:var(--navy); box-shadow:inset 0 0 0 1.5px var(--navy);}
   .fp-teks{border:0; background:none; padding:8px; font:inherit; font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; min-height:44px;}
@@ -648,10 +649,10 @@
     <button type="submit" class="btn btn-primary" id="fp-kirim"></button>
   </form>
   <div class="fp-ok" id="fp-ok" hidden>
-    <h2 data-en="Order received!">Pesanan tercatat!</h2>
-    <p data-en="One last step: send your order to our admin on WhatsApp, so we can send you the payment details. Your order number:">Satu langkah lagi: kirim pesananmu ke admin lewat WhatsApp, supaya kami bisa mengirim info pembayaran. No. order kamu:</p>
+    <h2 data-en="One more step">Satu langkah lagi</h2>
+    <p data-en="Your order is saved. Now confirm it with our admin on WhatsApp — that's where we'll send your payment details. Your order number:">Pesananmu sudah tercatat. Sekarang konfirmasi ke admin lewat WhatsApp — info pembayaran kami kirim di chat itu. No. order kamu:</p>
     <div class="fp-kode" id="fp-kode"></div>
-    <a class="btn btn-primary" id="fp-wa-lagi" target="_blank" rel="noopener"><span data-en="Send to WhatsApp">Kirim ke WhatsApp</span></a>
+    <a class="btn btn-primary" id="fp-wa-lagi" target="_blank" rel="noopener"><span data-en="Confirm on WhatsApp">Konfirmasi via WhatsApp</span></a>
     <p class="fp-lagi" data-en="Want another item, or a jersey with a different nameset? Order again — your details are already filled in, and we'll combine everything into one bill.">Mau produk lain, atau jersey dengan nameset berbeda? Pesan lagi — data dirimu sudah terisi, dan tagihannya kami gabung jadi satu.</p>
     <button type="button" class="btn btn-garis" id="fp-pesan-lain" data-en="Order another item">Pesan produk lain</button>
     <button type="button" class="fp-teks" data-fp-tutup data-en="Close">Tutup</button>
@@ -1231,6 +1232,10 @@ var PRODUK = [];
         $fp('wa-lagi').href = url;
         fpForm.hidden = true; $fp('ok').hidden = false;
         fp.scrollTop = 0;
+        // Coba buka WhatsApp sendiri. Chrome masih menganggapnya bagian dari
+        // ketukan tadi (beberapa detik); Safari & browser Instagram biasanya
+        // menolak, dan tombol di layar ini tetap jadi jalannya.
+        try { window.open(url, '_blank', 'noopener'); } catch (er) {}
       })
       .catch(function (er) {
         galat.innerHTML = er && er.tolak != null
