@@ -381,7 +381,8 @@
   .fp-total b{font-size:18px;}
   .fp .btn{font-size:14px; padding:13px 18px;}
   .fp-galat{color:var(--red); font-size:13px; font-weight:600;}
-  #fp-kirim svg{width:20px; height:20px;}
+  .fp-galat a{color:inherit; text-decoration:underline;}
+  #fp-kirim svg, #fp-wa-lagi svg{width:20px; height:20px;}
   .fp-cek{margin:0; font-size:13px; color:var(--muted); text-align:center;}
   .fp-jebak{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
   .fp-ok{text-align:center; align-items:center;}
@@ -647,10 +648,10 @@
     <button type="submit" class="btn btn-primary" id="fp-kirim"></button>
   </form>
   <div class="fp-ok" id="fp-ok" hidden>
-    <h2 data-en="Almost done!">Tinggal satu langkah!</h2>
-    <p data-en="Hit <b>send</b> in WhatsApp. Our admin will check your order and send payment details. Your order number:">Tekan <b>kirim</b> di WhatsApp. Admin akan memeriksa pesanan dan mengirim info pembayaran. No. order kamu:</p>
+    <h2 data-en="Order received!">Pesanan tercatat!</h2>
+    <p data-en="One last step: send your order to our admin on WhatsApp, so we can send you the payment details. Your order number:">Satu langkah lagi: kirim pesananmu ke admin lewat WhatsApp, supaya kami bisa mengirim info pembayaran. No. order kamu:</p>
     <div class="fp-kode" id="fp-kode"></div>
-    <a class="btn btn-primary" id="fp-wa-lagi" target="_blank" rel="noopener" data-en="WhatsApp didn't open? Tap here">WhatsApp tidak terbuka? Ketuk di sini</a>
+    <a class="btn btn-primary" id="fp-wa-lagi" target="_blank" rel="noopener"><span data-en="Send to WhatsApp">Kirim ke WhatsApp</span></a>
     <p class="fp-lagi" data-en="Want another item, or a jersey with a different nameset? Order again — your details are already filled in, and we'll combine everything into one bill.">Mau produk lain, atau jersey dengan nameset berbeda? Pesan lagi — data dirimu sudah terisi, dan tagihannya kami gabung jadi satu.</p>
     <button type="button" class="btn btn-garis" id="fp-pesan-lain" data-en="Order another item">Pesan produk lain</button>
     <button type="button" class="fp-teks" data-fp-tutup data-en="Close">Tutup</button>
@@ -871,6 +872,8 @@ var PRODUK = [];
   var varianDari = function (p) { return p.varian || []; };
   var rb = function (n) { var x = fpForm.querySelector('[name=' + n + ']:checked'); return x ? x.value : ''; };
   var ribu = function (n) { return '+' + Math.round(n / 1000) + 'K'; };
+  var fpId = '';
+  $fp('wa-lagi').insertAdjacentHTML('afterbegin', IKON_WA);
   var kodeBaru = function () {
     var a = new Uint8Array(6), h = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // tanpa O/0/I/1 yang mirip
     crypto.getRandomValues(a);
@@ -969,7 +972,7 @@ var PRODUK = [];
   };
   var bukaPesan = function (i) {
     var p = PRODUK[i];
-    fpI = i;
+    fpI = i; fpId = '';
     fpForm.reset();
     kartu = { data: '', proses: false }; tulisKartu();
     fpForm.querySelectorAll('.fp-salah').forEach(function (x) { x.classList.remove('fp-salah'); });
@@ -1006,7 +1009,7 @@ var PRODUK = [];
     fpForm.provinsi.innerHTML = '<option value="">' + (en() ? 'Choose province' : 'Pilih provinsi') + '</option>' +
       PROVINSI.map(function (x) { return '<option>' + x + '</option>'; }).join('');
     isiData();
-    $fp('kirim').innerHTML = IKON_WA + (en() ? 'Send Order via WhatsApp' : 'Kirim Pesanan via WhatsApp');
+    $fp('kirim').textContent = en() ? 'Send Order' : 'Kirim Pesanan';
     $fp('cek').textContent = jersey(p)
       ? (en() ? 'Double-check your size, nameset & number before sending.' : 'Cek lagi ukuran, nameset & nomor punggung sebelum kirim.')
       : (en() ? 'Double-check your order details before sending.' : 'Cek lagi data pesananmu sebelum kirim.');
@@ -1180,7 +1183,9 @@ var PRODUK = [];
       return;
     }
 
-    var id = kodeBaru(), harga = satuan();
+    // No. Order dipakai ulang saat kirim ulang: server menganggap nomor yang sama
+    // sebagai pesanan yang sama, jadi koneksi putus lalu kirim lagi tidak dobel.
+    var id = fpId || (fpId = kodeBaru()), harga = satuan();
     // Template pesan untuk admin — selalu Bahasa Indonesia, apa pun bahasa halamannya.
     var teks = ['Halo Admin IB Bali Store, saya mau ' + (p.status === 'po' ? 'pre-order' : 'pesan') + ' 🙌', '',
       '🧾 *No. Order: ' + id + '*', '',
@@ -1205,23 +1210,40 @@ var PRODUK = [];
     ].filter(function (x) { return x !== false; }).join('\n');
     var url = 'https://wa.me/' + WA_STORE + '?text=' + encodeURIComponent(teks);
 
-    // Salinan ke aplikasi: tidak ditunggu (WhatsApp harus dibuka saat itu juga,
-    // selagi masih dalam ketukan pembeli — kalau tidak, peramban memblokirnya).
-    // keepalive = tetap terkirim walau tab berpindah ke WhatsApp (maks 64 KB,
-    // karena itu foto kartu dikecilkan di bawah 48 rb huruf).
+    // Pesanan dicatat dulu di aplikasi, BARU WhatsApp. Dulu WhatsApp dibuka
+    // seketika dan salinan ke aplikasi dikirim tanpa ditunggu, sehingga bisa
+    // hilang (mis. dari browser dalam Instagram): WA sampai, pesanan tidak
+    // tercatat. Membuka WhatsApp setelah menunggu diblokir peramban, jadi
+    // pembeli mengetuk tombol WhatsApp di layar sukses.
     v.action = 'store.pesan'; v.id = id; v.produkId = p.id || ''; v.produk = p.nama; v.situs = f.situs.value;
     if (punya) v.fotoMember = kartu.data;
-    try {
-      fetch(APP_EXEC, { method: 'POST', mode: 'no-cors', keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(v) }).catch(function () {});
-    } catch (er) {}
-
-    simpanData();
-    $fp('kode').textContent = id;
-    $fp('wa-lagi').href = url;
-    fpForm.hidden = true; $fp('ok').hidden = false;
-    fp.scrollTop = 0;
-    window.open(url, '_blank', 'noopener');
+    var tombol = $fp('kirim'), galat = $fp('galat');
+    tombol.disabled = true; tombol.textContent = en() ? 'Sending order…' : 'Mengirim pesanan…';
+    galat.hidden = true;
+    var putus = new AbortController(), jam = setTimeout(function () { putus.abort(); }, 25000);
+    fetch(APP_EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(v), signal: putus.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) { fpId = ''; throw { tolak: r.error || '' }; }   // ditolak = pasti tidak tersimpan
+        simpanData();
+        $fp('kode').textContent = id;
+        $fp('wa-lagi').href = url;
+        fpForm.hidden = true; $fp('ok').hidden = false;
+        fp.scrollTop = 0;
+      })
+      .catch(function (er) {
+        galat.innerHTML = er && er.tolak != null
+          ? (en() ? 'Order not saved: ' : 'Pesanan belum tercatat: ') + esc(er.tolak)
+          : (en() ? 'Connection problem, your order isn\u2019t saved yet. Please send again, or <a href="' + esc(url) + '" target="_blank" rel="noopener">send via WhatsApp only</a>.'
+                  : 'Koneksi bermasalah, pesanan belum tercatat. Coba kirim lagi, atau <a href="' + esc(url) + '" target="_blank" rel="noopener">kirim lewat WhatsApp saja</a>.');
+        galat.hidden = false;
+        galat.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      })
+      .then(function () {
+        clearTimeout(jam);
+        tombol.disabled = false; tombol.textContent = en() ? 'Send Order' : 'Kirim Pesanan';
+      });
   });
 
   /* ----- Running text: satu salinan = semua pesan, diulang sampai selebar
