@@ -205,7 +205,7 @@
   #memuat .versi{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom, 0px));
     font-size:10.5px;color:rgba(255,255,255,.5);}
   @keyframes putar{to{transform:rotate(360deg)}}
-  #memuat svg{animation:putar 2.6s linear infinite;}
+  #memuat svg{animation:putar 2.6s linear infinite;animation-delay:var(--fase,0s);}
 
   /* Jalan keluar, muncul hanya bila aplikasi tak selesai dimuat dalam 12 detik.
      Tanpa ini, iframe yang gagal memuat menyisakan layar biru tanpa penjelasan
@@ -232,7 +232,7 @@
     <!-- Penanda versi halaman pembungkus. Naikkan angkanya setiap kali berkas
          ini diubah: menjawab "yang tampil ini versi baru atau cache lama?".
          Diberi label dan diletakkan di bawah supaya anggota tidak bingung. -->
-    <div class="versi">versi halaman R16</div>
+    <div class="versi">versi halaman R17</div>
   </div>
 </div>
 
@@ -352,6 +352,18 @@
      --------------------------------------------------------------- */
   var peminta = null;
 
+  /* Bola pemuatan aplikasi melanjutkan bola kuning di sini: titik tengahnya
+     dikirim dalam koordinat wadah aplikasi, dan sudut putarnya sama karena
+     keduanya memakai jam yang sama (sisa bagi 2600ms = satu putaran). */
+  var bola = memuat.querySelector('svg');
+  memuat.style.setProperty('--fase', '-' + (Date.now() % 2600) + 'ms');
+
+  function titikBola() {
+    var b = bola.getBoundingClientRect();
+    var w = document.getElementById('bingkai').getBoundingClientRect();
+    return { x: b.left + b.width / 2 - w.left, y: b.top + b.height / 2 - w.top };
+  }
+
   function ruangAmanBawah() {
     var n = parseFloat(getComputedStyle(document.getElementById('ukur')).height);
     n = isNaN(n) ? 0 : Math.round(n);
@@ -381,7 +393,7 @@
   }
 
   function kabari() {
-    if (peminta) peminta.postMessage({ ibb: 'inset', bawah: ruangAmanBawah() }, '*');
+    if (peminta) peminta.postMessage({ ibb: 'inset', bawah: ruangAmanBawah(), bola: titikBola() }, '*');
   }
 
   window.addEventListener('message', function (e) {
