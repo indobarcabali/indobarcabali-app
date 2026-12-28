@@ -1,247 +1,102 @@
-<title>Privacy Policy — Indobarça Bali</title>
-<style>
-  /* Sengaja satu tema saja (selalu terang) — dokumen kebijakan harus selalu
-     terbaca sama, apa pun pengaturan gelap/terang perangkat pembacanya. */
-  :root{
-    --navy:#0A1F62; --navy-900:#071744; --navy-700:#12307F;
-    --red:#E8253C; --red-700:#C4102A;
-    --yellow:#F7C331;
-    --bg:#FFFFFF; --card:#FFFFFF;
-    --ink:#161B33; --muted:#6B7488; --border:#E4E7F0;
-  }
-
-  *{box-sizing:border-box;}
-  html{color-scheme:light; -webkit-tap-highlight-color:transparent;}   /* tanpa kotak biru sekejap saat diketuk di HP */
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:720px;margin:0 auto;padding:56px 24px 80px;position:relative;}
-
-  .langsw{
-    position:absolute; top:56px; right:24px;
-    display:inline-flex; gap:2px; padding:3px; border-radius:99px;
-    background:var(--card); border:1px solid var(--border);
-  }
-  .langsw button{
-    border:none; background:none; font:inherit; cursor:pointer;
-    font-size:12.5px; font-weight:700; letter-spacing:.03em;
-    padding:6px 14px; border-radius:99px; color:var(--muted);
-  }
-  .langsw button.active{background:var(--navy); color:#fff;}
-
-  /* Dua salinan dokumen hidup berdampingan; hanya satu ditampilkan. */
-  .doc[data-doc="id"]{display:none;}
-  body.lang-id .doc[data-doc="en"]{display:none;}
-  body.lang-id .doc[data-doc="id"]{display:block;}
-
-  .brand{display:flex;align-items:center;gap:14px;margin-bottom:40px;}
-  .crest{
-    width:46px;height:46px;border-radius:50%;flex:none;
-    display:block;
-  }
-  .crest img{width:100%;height:100%;object-fit:contain;display:block;}
-  .brand-name{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);}
-  .brand-sub{font-size:12.5px;color:var(--muted);margin-top:1px;}
-
-  h1{
-    font-size:clamp(28px,5vw,36px); line-height:1.15; font-weight:700;
-    color:var(--ink); margin:0 0 10px; text-wrap:balance;
-    letter-spacing:-.01em;
-  }
-  .lede{color:var(--muted); font-size:15.5px; line-height:1.6; max-width:60ch; margin:0 0 8px;}
-  .tanggal{
-    display:inline-block; margin-top:18px; font-size:12px; font-weight:600;
-    letter-spacing:.06em; text-transform:uppercase; color:var(--red-700);
-    background:color-mix(in srgb, var(--red) 10%, transparent);
-    padding:5px 12px; border-radius:99px;
-  }
-
-  section{margin-top:44px;}
-  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:14px;}
-  .sec-num{
-    font-size:13px; font-weight:700; color:var(--navy); flex:none;
-    font-variant-numeric:tabular-nums; opacity:.55;
-  }
-  h2{font-size:19px; font-weight:700; margin:0; color:var(--ink); text-wrap:balance;}
-
-  p{line-height:1.68; font-size:15px; color:var(--ink); margin:0 0 14px;}
-  p:last-child{margin-bottom:0;}
-  strong{font-weight:600;}
-  a{color:var(--navy); text-decoration-color:color-mix(in srgb, var(--navy) 40%, transparent);}
-
-  ul{margin:0 0 14px; padding-left:20px;}
-  li{line-height:1.65; font-size:15px; margin-bottom:7px;}
-  li:last-child{margin-bottom:0;}
-
-  .card{
-    background:var(--card); border:1px solid var(--border); border-radius:16px;
-    padding:22px 24px; margin-top:16px;
-  }
-  .note{
-    border-left:3px solid var(--yellow); background:color-mix(in srgb, var(--yellow) 12%, var(--card));
-    border-radius:0 12px 12px 0; padding:14px 18px; margin-top:16px;
-  }
-  .note p{font-size:14px; color:var(--ink);}
-
-  .tbl-wrap{overflow-x:auto; margin-top:16px; border:1px solid var(--border); border-radius:14px;}
-  table{width:100%; border-collapse:collapse; font-size:14px; min-width:440px;}
-  th{
-    text-align:left; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
-    color:var(--muted); padding:12px 16px; background:color-mix(in srgb, var(--navy) 5%, var(--card));
-    border-bottom:1px solid var(--border);
-  }
-  td{padding:12px 16px; border-bottom:1px solid var(--border); color:var(--ink); line-height:1.5;}
-  tr:last-child td{border-bottom:none;}
-
-  .tidak{
-    display:inline-flex; align-items:center; gap:7px; font-weight:700; font-size:15.5px;
-    color:var(--red-700); margin:0 0 12px;
-  }
-
-  footer{
-    margin-top:56px; padding-top:24px; border-top:1px solid var(--border);
-    font-size:13px; color:var(--muted); line-height:1.6;
-  }
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kebijakan Privasi — Indobarça Bali</title>
+<meta name="description" content="Data apa yang kami simpan tentang Anda, untuk apa dipakai, siapa yang bisa melihatnya, dan bagaimana kami melindunginya.">
+<meta name="theme-color" content="#0A0E22">
+<link rel="preload" href="/aset/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/aset/logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<script>
+/* Bahasa mengikuti pilihan di halaman muka & store (kunci yang sama); tanpa pilihan ikut bahasa perangkat. */
+(function(){var b;try{b=localStorage.getItem('ib-bahasa');}catch(e){}
+if(b!=='id'&&b!=='en'){var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();b=/^(id|in)\b/.test(l)||/bot|crawl|spider/i.test(navigator.userAgent)?'id':'en';}
+document.documentElement.lang=b;})();
+</script>
+<style>@font-face{font-family:'Familjen Grotesk'; font-style:normal; font-weight:400 700; font-display:swap; src:url(/aset/fg.woff2) format('woff2');}@font-face{font-family:'Plus Jakarta Sans'; font-style:normal; font-weight:400 800; font-display:swap; src:url(/aset/jakarta.woff2) format('woff2');}
+:root{--garnet:#A5123A;--malam:#0A0E22;--abu:#ECEEF4;--muted:#5A6172;--sisi:5vw;}
+*{box-sizing:border-box;} html{color-scheme:light;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:90px;}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
+body{margin:0;background:var(--malam);color:var(--malam);font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.65;word-spacing:.06em;-webkit-font-smoothing:antialiased;}
+.wadah{max-width:calc(1360px + 2*var(--sisi));margin:0 auto;padding:0 var(--sisi);}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px;}
+.pita{position:sticky;top:0;z-index:9;background:var(--malam);color:#fff;padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid rgba(255,255,255,.16);}
+.pita .wadah{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px;}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit;}
+.brand i{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:url(/aset/logo.png) center/cover no-repeat;}
+.brand span{font-family:'Familjen Grotesk',sans-serif;line-height:1.2;font-size:12.5px;color:rgba(255,255,255,.7);word-spacing:0;}
+.brand b{display:block;font-size:19px;font-weight:600;letter-spacing:.04em;line-height:1.15;text-transform:uppercase;white-space:nowrap;color:#fff;}
+.aksi{display:flex;align-items:center;gap:10px;} .rumah{display:grid;place-items:center;width:42px;height:42px;color:#fff;}
+@media (hover:hover){.rumah:hover{color:rgba(255,255,255,.7);}}
+.kepala{color:#fff;padding:clamp(52px,8vw,112px) 0 calc(clamp(40px,6vw,80px) + 28px);}
+h1{font-weight:500;font-size:clamp(46px,8vw,104px);line-height:1;letter-spacing:-.045em;word-spacing:.09em;margin:0;}
+.lede{font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:rgba(255,255,255,.86);max-width:44ch;margin:22px 0 0;}
+.tgl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:26px 0 0;font-size:14px;color:rgba(255,255,255,.7);}
+.lembar{background:#fff;border-radius:28px;margin-top:-28px;padding:clamp(20px,5vw,72px) 0 clamp(48px,6vw,88px);}
+.kisi{display:grid;grid-template-columns:minmax(0,1fr);}
+.toc{display:none;}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:30px 0 34px;border-top:1px solid #D9DCE6;} section:first-child{border-top:0;}
+.no{color:var(--garnet);font-size:17px;font-weight:500;letter-spacing:-.02em;}
+h2{font-weight:550;font-size:clamp(26px,2.5vw,36px);line-height:1.15;letter-spacing:-.04em;word-spacing:.09em;margin:0 0 16px;}
+.isi{min-width:0;max-width:70ch;} .isi>:last-child{margin-bottom:0;}
+p{margin:0 0 14px;} strong{font-weight:650;} .isi a{color:var(--garnet);font-weight:600;overflow-wrap:anywhere;}
+ul{list-style:none;margin:0 0 16px;padding:0;} li{position:relative;padding-left:20px;margin-bottom:10px;} li:last-child{margin-bottom:0;}
+li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--garnet);}
+code{font-family:inherit;font-weight:600;}
+.card,.note{background:var(--abu);border-radius:20px;padding:20px 22px;margin:18px 0;} .card ul,.note p{margin:0;}
+.tidak{font-size:clamp(26px,2.5vw,36px);font-weight:550;letter-spacing:-.04em;color:var(--garnet);line-height:1.15;}
+.tbl-wrap{background:var(--abu);border-radius:20px;padding:6px 22px;margin:18px 0;}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;} th{text-align:left;font-weight:500;font-size:13.5px;color:var(--muted);padding:12px 0;}
+td{padding:13px 0;border-top:1px solid #D3D7E2;vertical-align:top;} th:first-child,td:first-child{width:36%;padding-right:18px;} td:first-child{font-weight:600;}
+.penutup{border-top:1px solid #D9DCE6;padding-top:22px;margin:0;font-size:14px;color:var(--muted);}
+html[lang="id"] .doc[data-doc="en"],html[lang="en"] .doc[data-doc="id"]{display:none;}
+@media (min-width:640px){section{grid-template-columns:64px minmax(0,1fr);} .no{padding-top:.35em;} .penutup{margin-left:72px;}}
+@media (min-width:1024px){
+  .kisi{grid-template-columns:300px minmax(0,1fr);gap:clamp(48px,8vw,140px);}
+  .toc{display:flex;flex-direction:column;align-self:start;position:sticky;top:100px;}
+  .toc a{display:flex;gap:16px;padding:9px 0;color:var(--muted);text-decoration:none;font-size:15px;line-height:1.4;transition:color .3s ease;}
+  .toc a span{flex:none;width:22px;color:var(--garnet);font-weight:500;} .toc a:hover,.toc a[aria-current]{color:var(--malam);} .toc a[aria-current]{font-weight:600;}
+  section{padding:40px 0 44px;} section:first-child{padding-top:0;}
+}
+@media (max-width:760px){.brand{gap:9px;} .brand i{width:36px;height:36px;} .brand b{font-size:16px;}}
+@media (max-width:360px){.brand b{font-size:13px;letter-spacing:.02em;} .brand i{width:32px;height:32px;} .aksi{gap:4px;} .rumah{width:36px;}}
+/* kaki: sama dengan halaman muka */
+footer{background:var(--malam);padding:56px 0 calc(24px + env(safe-area-inset-bottom,0px));color:#fff;}
+footer .container{max-width:calc(1360px + 2*var(--sisi));margin:0 auto;padding:0 var(--sisi);}
+.foot-cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:32px;padding-bottom:36px;}
+.foot-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;margin-bottom:12px;}
+.foot-logo{width:26px;height:26px;border-radius:50%;flex:none;background:url(/aset/logo.png) center/cover no-repeat;}
+.foot-lede{color:rgba(255,255,255,.62);font-size:13px;line-height:1.6;max-width:30ch;margin:0;}
+.foot-social{display:flex;gap:10px;margin-top:18px;} .foot-social a{position:relative;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;} .foot-social a::after{content:"";position:absolute;inset:-6px -5px;}
+.foot-h{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:15px;}
+.foot-links{display:flex;flex-direction:column;margin:-5.5px 0;} .foot-links a{padding:5.5px 0;}
+footer a{color:rgba(255,255,255,.66);text-decoration:none;font-size:13.5px;} footer .btn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--malam);font-weight:700;font-size:13px;border-radius:99px;padding:10px 20px;transition:background-color .3s ease,color .3s ease;}
+@media (hover:hover){footer a:hover{color:#fff;} footer .btn:hover,.foot-social a:hover{background:var(--garnet);color:#fff;}} footer .btn:active{background:var(--garnet);color:#fff;}
+.foot-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0 0;font-size:12px;color:rgba(255,255,255,.62);border-top:1px solid rgba(255,255,255,.1);}
+@media (max-width:760px){.foot-cols{grid-template-columns:1fr 1fr;row-gap:32px;} .foot-cols>div:last-child{grid-column:1/-1;}}
+@media print{.pita,.toc,footer{display:none;} body,.kepala{background:#fff;color:#000;} .lede,.tgl{color:#333;}}
+.bahasa,.bahasa:hover{position:relative; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:0; width:68px; height:30px; padding:2px; box-sizing:border-box; flex:none;
+  border:1px solid rgba(255,255,255,.14); border-radius:99px; background:rgba(255,255,255,.07); cursor:default;}
+.bahasa::after{content:none;}
+.bahasa::before{content:""; position:absolute; left:2px; top:2px; width:31px; height:24px; border-radius:99px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.05); transition:transform .5s cubic-bezier(.22,1,.36,1);}
+html[lang="en"] .bahasa::before{transform:translateX(31px);}
+.bahasa button{position:relative; height:24px; padding:0; border:0; background:none; font-family:inherit; font-size:11px; font-weight:600; line-height:1; letter-spacing:-.03em; color:rgba(255,255,255,.6); cursor:pointer; transition:color .3s ease;}
+.bahasa button::after{content:""; position:absolute; inset:-10px 0;}
+.bahasa button[aria-pressed="true"]{color:#000;}
+.bahasa button:focus-visible{border-radius:99px; outline-offset:1px;}
+@media (hover:hover){.bahasa button[aria-pressed="false"]:hover{color:#fff;}}
 </style>
-
-<div class="wrap">
-  <div class="langsw" role="group" aria-label="Language">
-    <button type="button" data-setlang="en" class="active">EN</button>
-    <button type="button" data-setlang="id">ID</button>
-  </div>
-
-  <div class="brand">
-    <div class="crest"><img src="https://drive.google.com/thumbnail?id=197Ne_Sj_bLQYaKpQFMQywGTz59WIJJo2&amp;sz=w256" alt="Indobarça Bali"></div>
-    <div>
-      <div class="brand-name">Indobarça Bali</div>
-      <div class="brand-sub">Community App</div>
-    </div>
-  </div>
-
-  <!-- ======================= ENGLISH ======================= -->
-  <div class="doc" data-doc="en">
-    <h1>Privacy Policy</h1>
-    <p class="lede">What data we keep about you, what it's used for, who can see it, and how we protect it.</p>
-    <span class="tanggal">Effective — August 7, 2026 · Updated — December 18, 2026</span>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">01</span><h2>Data We Collect</h2></div>
-      <p>When you register and use the App, we store:</p>
-      <ul>
-        <li><strong>Account data</strong> — full name, nickname, email, WhatsApp number</li>
-        <li><strong>Login PIN</strong> — never stored in its original form (see the Security section)</li>
-        <li><strong>Membership data</strong> — member status, membership card validity, join date</li>
-        <li><strong>Activity data</strong> — attendance/RSVP for community events you take part in</li>
-        <li><strong>Avatar</strong> — not a real photo. The system generates an avatar from a random combination of codes (shape, color) stored as a short piece of text, not an image file</li>
-      </ul>
-      <div class="note">
-        <p>For your App account, we do <strong>not</strong> ask for or store: home address, national ID (KTP/NIK), payment card details, or an actual profile photo. Ordering from the IB Bali Store is different — see section 08.</p>
-      </div>
-      <p style="margin-top:14px">For members assigned to manage community funds (Treasurer), the App also records the community's financial transactions — this is organizational data, not your personal data.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">02</span><h2>What This Data Is Used For</h2></div>
-      <ul>
-        <li>Verifying your identity when you sign in to the App</li>
-        <li>Showing you in the member list so fellow Culers recognize each other</li>
-        <li>Recording attendance at community events</li>
-        <li>Letting committee members reach you on WhatsApp when needed — via a <code>wa.me</code> link that opens your own WhatsApp app; your number is <strong>not</strong> sent to any third party for this</li>
-        <li>Emailing you <strong>only</strong> when you request a PIN reset — the code is sent to your own registered email</li>
-      </ul>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">03</span><h2>Who Can See Your Data</h2></div>
-      <p>Access is controlled by role, not shared freely with everyone:</p>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Role</th><th>Can see</th></tr></thead>
-          <tbody>
-            <tr><td>Fellow Members</td><td>Names, nicknames, and membership status of other members</td></tr>
-            <tr><td>Committee (Pengurus)</td><td>The above, plus managing events, inventory, and membership</td></tr>
-            <tr><td>Treasurer</td><td>Community financial transactions (kept separate from members' personal data)</td></tr>
-            <tr><td>Super Admin</td><td>Full access, including changing other committee members' roles</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:16px">Regular members have <strong>no</strong> access to the Inventory or Finance modules at all.</p>
-      <p>The raw data (spreadsheet) is <strong>never shared</strong> with anyone outside this system — not even with committee members. All access goes through the App, following the role rules above.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">04</span><h2>How Your Data Is Protected</h2></div>
-      <ul>
-        <li>Your PIN is <strong>never</strong> stored in a form we — or anyone else — can read. It's protected using strong one-way encryption designed so it can't be reversed back into your PIN</li>
-        <li>Login sessions automatically expire after 14 days, keeping you signed in only as long as needed</li>
-        <li>Repeated failed login attempts are temporarily blocked</li>
-        <li>The Finance page requires a separate additional PIN, and automatically locks again after 20 minutes of inactivity</li>
-        <li>The App is accessed over an encrypted connection (HTTPS)</li>
-      </ul>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">05</span><h2>How Long Data Is Kept</h2></div>
-      <p>Your account data is kept for as long as you remain a member of the App. Old login activity and session records are cleaned up automatically on a regular basis. You can request that your data be deleted at any time — see Your Rights below.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">06</span><h2>Shared With Third Parties?</h2></div>
-      <p class="tidak">✕ No.</p>
-      <p>We do not sell, rent, or share your data with any third party, including for advertising purposes. This App contains no ad trackers or third-party analytics. The only exception is the courier delivering an IB Bali Store order (section 08).</p>
-      <p>Backups are sent via internal email managed by the committee, solely for recovery in case of technical issues — never for sharing.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">07</span><h2>Your Rights</h2></div>
-      <div class="card">
-        <ul style="margin-bottom:0">
-          <li><strong>Access</strong> — see what data we hold about you</li>
-          <li><strong>Correct</strong> — update your own data anytime via the Profile page in the App</li>
-          <li><strong>Delete</strong> — request deletion of your account and data by contacting the committee</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">08</span><h2>IB Bali Store Orders</h2></div>
-      <p>Ordering from the IB Bali Store (<code>indobarcabali.id/store</code>) needs no App account. The order form asks for:</p>
-      <ul>
-        <li><strong>Name and WhatsApp number</strong> — to confirm your order and send payment details</li>
-        <li><strong>Domicile and address</strong> — buyers outside Bali give a full shipping address (street, district, city, province, postcode). Buyers in Bali only give their city or area, because items are picked up by appointment</li>
-        <li><strong>Product details</strong> — size, sleeve, nameset and number</li>
-        <li><strong>Membership number and a photo of your membership card</strong> — only if you choose the member price, so we can verify it</li>
-        <li><strong>Notes</strong> — optional</li>
-      </ul>
-      <p>Your order goes two ways: as a WhatsApp message you send yourself to the store admin, and as a copy saved in the community's order records. Only the Super Admin and Treasurer can see those records, through the App.</p>
-      <div class="card">
-        <ul style="margin-bottom:0">
-          <li><strong>Card photo</strong> — deleted automatically once your order is completed or cancelled</li>
-          <li><strong>Order details</strong> — kept as the store's sales record; ask us to delete them at any time</li>
-          <li><strong>Courier</strong> — for buyers outside Bali, your name, phone number and address are given to the courier only to deliver your package</li>
-          <li><strong>Your device</strong> — the form can remember your details on this device for your next order. Tap "Clear details" on the form to remove them</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">09</span><h2>Contact</h2></div>
-      <p>Questions about your data or this policy? Contact the Indobarça Bali committee at <strong><a href="mailto:indobarca.bali10@gmail.com">indobarca.bali10@gmail.com</a></strong>.</p>
-    </section>
-
-    <footer>This Privacy Policy applies to the Indobarça Bali Community App, its members, and IB Bali Store buyers.</footer>
-  </div>
-
-  <!-- ======================= BAHASA INDONESIA ======================= -->
-  <div class="doc" data-doc="id">
-    <h1>Kebijakan Privasi</h1>
-    <p class="lede">Data apa yang kami simpan tentang Anda, untuk apa dipakai, siapa yang bisa melihatnya, dan bagaimana kami melindunginya.</p>
-    <span class="tanggal">Berlaku sejak — 7 Agustus 2026 · Diperbarui — 18 Desember 2026</span>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">01</span><h2>Data yang Kami Kumpulkan</h2></div>
+</head>
+<body>
+<div class="pita"><div class="wadah"><a class="brand" href="/"><i></i><span><b>Indobarça Bali</b>Official Fans Club</span></a><div class="aksi"><div class="bahasa" role="group" aria-label="Pilih bahasa" data-en-label="Choose language"><button type="button" lang="id" data-bahasa="id" aria-label="Bahasa Indonesia">ID</button><button type="button" lang="en" data-bahasa="en" aria-label="English">EN</button></div><a class="rumah" href="/" aria-label="Beranda Indobarça Bali" data-en-label="Indobarça Bali home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></a></div></div></div>
+<div class="doc" data-doc="id" lang="id">
+<header class="kepala"><div class="wadah"><h1>Kebijakan Privasi</h1><p class="lede">Data apa yang kami simpan tentang Anda, untuk apa dipakai, siapa yang bisa melihatnya, dan bagaimana kami melindunginya.</p><p class="tgl"><span>Berlaku sejak — 7 Agustus 2026</span><span>Diperbarui — 29 Desember 2026</span></p></div></header>
+<main class="lembar"><div class="wadah kisi">
+<nav class="toc" aria-label="Daftar isi"><a href="#id-01"><span>01</span>Data yang Kami Kumpulkan</a><a href="#id-02"><span>02</span>Untuk Apa Data Ini Dipakai</a><a href="#id-03"><span>03</span>Siapa yang Bisa Melihat Data Anda</a><a href="#id-04"><span>04</span>Bagaimana Data Anda Dilindungi</a><a href="#id-05"><span>05</span>Berapa Lama Data Disimpan</a><a href="#id-06"><span>06</span>Dibagikan ke Pihak Ketiga?</a><a href="#id-07"><span>07</span>Hak Anda</a><a href="#id-08"><span>08</span>Pesanan IB Bali Store</a><a href="#id-09"><span>09</span>Kontak</a></nav>
+<article>
+<section id="id-01"><span class="no">01</span><div class="isi"><h2>Data yang Kami Kumpulkan</h2>
       <p>Saat Anda mendaftar dan menggunakan Aplikasi, kami menyimpan:</p>
       <ul>
         <li><strong>Data akun</strong> — nama lengkap, nama panggilan, email, nomor WhatsApp</li>
@@ -253,11 +108,9 @@
       <div class="note">
         <p>Untuk akun Aplikasi, kami <strong>tidak</strong> meminta atau menyimpan: alamat rumah, KTP/NIK, data kartu pembayaran, atau foto profil asli. Pemesanan di IB Bali Store berbeda — lihat bagian 08.</p>
       </div>
-      <p style="margin-top:14px">Untuk anggota yang ditugaskan mengelola kas komunitas (Bendahara), Aplikasi juga mencatat transaksi keuangan komunitas — ini data organisasi, bukan data pribadi Anda.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">02</span><h2>Untuk Apa Data Ini Dipakai</h2></div>
+      <p>Untuk anggota yang ditugaskan mengelola kas komunitas (Bendahara), Aplikasi juga mencatat transaksi keuangan komunitas — ini data organisasi, bukan data pribadi Anda.</p>
+    </div></section>
+<section id="id-02"><span class="no">02</span><div class="isi"><h2>Untuk Apa Data Ini Dipakai</h2>
       <ul>
         <li>Memverifikasi identitas Anda saat masuk ke Aplikasi</li>
         <li>Menampilkan Anda di daftar anggota agar sesama Culer saling mengenal</li>
@@ -265,10 +118,8 @@
         <li>Menghubungkan pengurus dengan Anda lewat WhatsApp bila diperlukan — lewat tautan <code>wa.me</code> yang membuka aplikasi WhatsApp Anda sendiri; nomor Anda <strong>tidak</strong> dikirim ke pihak ketiga mana pun untuk ini</li>
         <li>Mengirim email ke Anda <strong>hanya</strong> saat Anda meminta reset PIN — kode dikirim ke email terdaftar Anda sendiri</li>
       </ul>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">03</span><h2>Siapa yang Bisa Melihat Data Anda</h2></div>
+    </div></section>
+<section id="id-03"><span class="no">03</span><div class="isi"><h2>Siapa yang Bisa Melihat Data Anda</h2>
       <p>Akses diatur berdasarkan peran (role), bukan dibagikan bebas ke semua orang:</p>
       <div class="tbl-wrap">
         <table>
@@ -281,12 +132,10 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-top:16px">Anggota biasa <strong>tidak</strong> memiliki akses ke modul Inventaris maupun Keuangan sama sekali.</p>
+      <p>Anggota biasa <strong>tidak</strong> memiliki akses ke modul Inventaris maupun Keuangan sama sekali.</p>
       <p>Data mentah (spreadsheet) <strong>tidak pernah dibagikan</strong> kepada siapa pun di luar sistem ini — termasuk kepada pengurus sekalipun. Semua akses harus lewat Aplikasi, mengikuti aturan peran di atas.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">04</span><h2>Bagaimana Data Anda Dilindungi</h2></div>
+    </div></section>
+<section id="id-04"><span class="no">04</span><div class="isi"><h2>Bagaimana Data Anda Dilindungi</h2>
       <ul>
         <li>PIN Anda <strong>tidak pernah</strong> disimpan dalam bentuk yang bisa dibaca — oleh kami maupun siapa pun. PIN dilindungi dengan enkripsi satu-arah yang dirancang agar tidak bisa dikembalikan ke PIN aslinya</li>
         <li>Sesi login otomatis berakhir setelah 14 hari, sehingga Anda tetap masuk hanya selama diperlukan</li>
@@ -294,33 +143,26 @@
         <li>Halaman Keuangan memerlukan PIN tambahan terpisah, dan otomatis terkunci lagi setelah 20 menit tidak dipakai</li>
         <li>Aplikasi diakses lewat koneksi terenkripsi (HTTPS)</li>
       </ul>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">05</span><h2>Berapa Lama Data Disimpan</h2></div>
+    </div></section>
+<section id="id-05"><span class="no">05</span><div class="isi"><h2>Berapa Lama Data Disimpan</h2>
       <p>Data akun Anda disimpan selama Anda masih menjadi anggota Aplikasi. Catatan aktivitas login dan sesi lama dibersihkan otomatis secara berkala. Anda bisa meminta data Anda dihapus kapan saja — lihat bagian Hak Anda di bawah.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">06</span><h2>Dibagikan ke Pihak Ketiga?</h2></div>
+    </div></section>
+<section id="id-06"><span class="no">06</span><div class="isi"><h2>Dibagikan ke Pihak Ketiga?</h2>
       <p class="tidak">✕ Tidak.</p>
-      <p>Kami tidak menjual, menyewakan, atau membagikan data Anda ke pihak ketiga mana pun, termasuk untuk keperluan iklan. Aplikasi ini tidak memuat pelacak iklan maupun analitik pihak ketiga. Satu-satunya pengecualian adalah kurir yang mengantar pesanan IB Bali Store (bagian 08).</p>
+      <p>Kami tidak menjual, menyewakan, atau membagikan data Anda ke pihak ketiga mana pun, termasuk untuk keperluan iklan. Satu-satunya pengecualian adalah kurir yang mengantar pesanan IB Bali Store (bagian 08).</p>
+      <p>Halaman depan, IB Bali Store, dan halaman pembuka aplikasi memakai Cloudflare Web Analytics untuk menghitung kunjungan secara gabungan, tanpa cookie dan tanpa melacak Anda secara pribadi. Isi aplikasi dan aktivitas Anda di dalamnya tidak ikut terbaca. Kami tidak memasang pelacak iklan.</p>
       <p>Cadangan data dikirim lewat email internal yang dikelola pengurus, khusus untuk pemulihan bila terjadi masalah teknis — bukan untuk dibagikan.</p>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">07</span><h2>Hak Anda</h2></div>
+    </div></section>
+<section id="id-07"><span class="no">07</span><div class="isi"><h2>Hak Anda</h2>
       <div class="card">
-        <ul style="margin-bottom:0">
+        <ul>
           <li><strong>Melihat</strong> — data apa saja yang kami simpan tentang Anda</li>
           <li><strong>Mengoreksi</strong> — perbarui data Anda sendiri kapan saja lewat halaman Profil di Aplikasi</li>
           <li><strong>Menghapus</strong> — meminta penghapusan akun dan data Anda dengan menghubungi pengurus</li>
         </ul>
       </div>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">08</span><h2>Pesanan IB Bali Store</h2></div>
+    </div></section>
+<section id="id-08"><span class="no">08</span><div class="isi"><h2>Pesanan IB Bali Store</h2>
       <p>Memesan di IB Bali Store (<code>indobarcabali.id/store</code>) tidak memerlukan akun Aplikasi. Formulir pesanan meminta:</p>
       <ul>
         <li><strong>Nama dan nomor WhatsApp</strong> — untuk mengonfirmasi pesanan dan mengirim info pembayaran</li>
@@ -331,32 +173,192 @@
       </ul>
       <p>Pesanan Anda terkirim dua arah: sebagai pesan WhatsApp yang Anda kirim sendiri ke admin store, dan sebagai salinan di catatan pesanan komunitas. Catatan itu hanya bisa dilihat Super Admin dan Bendahara, lewat Aplikasi.</p>
       <div class="card">
-        <ul style="margin-bottom:0">
+        <ul>
           <li><strong>Foto kartu</strong> — dihapus otomatis begitu pesanan selesai atau dibatalkan</li>
           <li><strong>Rincian pesanan</strong> — disimpan sebagai catatan penjualan store; Anda bisa meminta penghapusannya kapan saja</li>
           <li><strong>Kurir</strong> — untuk pembeli luar Bali, nama, nomor telepon, dan alamat diberikan ke kurir hanya untuk mengantar paket</li>
           <li><strong>Perangkat Anda</strong> — formulir bisa mengingat data Anda di perangkat ini untuk pesanan berikutnya. Ketuk "Kosongkan data" di formulir untuk menghapusnya</li>
         </ul>
       </div>
-    </section>
-
-    <section>
-      <div class="sec-head"><span class="sec-num">09</span><h2>Kontak</h2></div>
+    </div></section>
+<section id="id-09"><span class="no">09</span><div class="isi"><h2>Kontak</h2>
       <p>Ada pertanyaan soal data Anda atau kebijakan ini? Hubungi pengurus Indobarça Bali di <strong><a href="mailto:indobarca.bali10@gmail.com">indobarca.bali10@gmail.com</a></strong>.</p>
-    </section>
-
-    <footer>Kebijakan Privasi ini berlaku untuk Indobarça Bali Community App, anggotanya, dan pembeli IB Bali Store.</footer>
+    </div></section>
+<p class="penutup">Kebijakan Privasi ini berlaku untuk Indobarça Bali Community App, anggotanya, dan pembeli IB Bali Store.</p>
+</article></div></main></div>
+<div class="doc" data-doc="en" lang="en">
+<header class="kepala"><div class="wadah"><h1>Privacy Policy</h1><p class="lede">What data we keep about you, what it's used for, who can see it, and how we protect it.</p><p class="tgl"><span>Effective — August 7, 2026</span><span>Updated — December 29, 2026</span></p></div></header>
+<main class="lembar"><div class="wadah kisi">
+<nav class="toc" aria-label="Contents"><a href="#en-01"><span>01</span>Data We Collect</a><a href="#en-02"><span>02</span>What This Data Is Used For</a><a href="#en-03"><span>03</span>Who Can See Your Data</a><a href="#en-04"><span>04</span>How Your Data Is Protected</a><a href="#en-05"><span>05</span>How Long Data Is Kept</a><a href="#en-06"><span>06</span>Shared With Third Parties?</a><a href="#en-07"><span>07</span>Your Rights</a><a href="#en-08"><span>08</span>IB Bali Store Orders</a><a href="#en-09"><span>09</span>Contact</a></nav>
+<article>
+<section id="en-01"><span class="no">01</span><div class="isi"><h2>Data We Collect</h2>
+      <p>When you register and use the App, we store:</p>
+      <ul>
+        <li><strong>Account data</strong> — full name, nickname, email, WhatsApp number</li>
+        <li><strong>Login PIN</strong> — never stored in its original form (see the Security section)</li>
+        <li><strong>Membership data</strong> — member status, membership card validity, join date</li>
+        <li><strong>Activity data</strong> — attendance/RSVP for community events you take part in</li>
+        <li><strong>Avatar</strong> — not a real photo. The system generates an avatar from a random combination of codes (shape, color) stored as a short piece of text, not an image file</li>
+      </ul>
+      <div class="note">
+        <p>For your App account, we do <strong>not</strong> ask for or store: home address, national ID (KTP/NIK), payment card details, or an actual profile photo. Ordering from the IB Bali Store is different — see section 08.</p>
+      </div>
+      <p>For members assigned to manage community funds (Treasurer), the App also records the community's financial transactions — this is organizational data, not your personal data.</p>
+    </div></section>
+<section id="en-02"><span class="no">02</span><div class="isi"><h2>What This Data Is Used For</h2>
+      <ul>
+        <li>Verifying your identity when you sign in to the App</li>
+        <li>Showing you in the member list so fellow Culers recognize each other</li>
+        <li>Recording attendance at community events</li>
+        <li>Letting committee members reach you on WhatsApp when needed — via a <code>wa.me</code> link that opens your own WhatsApp app; your number is <strong>not</strong> sent to any third party for this</li>
+        <li>Emailing you <strong>only</strong> when you request a PIN reset — the code is sent to your own registered email</li>
+      </ul>
+    </div></section>
+<section id="en-03"><span class="no">03</span><div class="isi"><h2>Who Can See Your Data</h2>
+      <p>Access is controlled by role, not shared freely with everyone:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Can see</th></tr></thead>
+          <tbody>
+            <tr><td>Fellow Members</td><td>Names, nicknames, and membership status of other members</td></tr>
+            <tr><td>Committee (Pengurus)</td><td>The above, plus managing events, inventory, and membership</td></tr>
+            <tr><td>Treasurer</td><td>Community financial transactions (kept separate from members' personal data)</td></tr>
+            <tr><td>Super Admin</td><td>Full access, including changing other committee members' roles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Regular members have <strong>no</strong> access to the Inventory or Finance modules at all.</p>
+      <p>The raw data (spreadsheet) is <strong>never shared</strong> with anyone outside this system — not even with committee members. All access goes through the App, following the role rules above.</p>
+    </div></section>
+<section id="en-04"><span class="no">04</span><div class="isi"><h2>How Your Data Is Protected</h2>
+      <ul>
+        <li>Your PIN is <strong>never</strong> stored in a form we — or anyone else — can read. It's protected using strong one-way encryption designed so it can't be reversed back into your PIN</li>
+        <li>Login sessions automatically expire after 14 days, keeping you signed in only as long as needed</li>
+        <li>Repeated failed login attempts are temporarily blocked</li>
+        <li>The Finance page requires a separate additional PIN, and automatically locks again after 20 minutes of inactivity</li>
+        <li>The App is accessed over an encrypted connection (HTTPS)</li>
+      </ul>
+    </div></section>
+<section id="en-05"><span class="no">05</span><div class="isi"><h2>How Long Data Is Kept</h2>
+      <p>Your account data is kept for as long as you remain a member of the App. Old login activity and session records are cleaned up automatically on a regular basis. You can request that your data be deleted at any time — see Your Rights below.</p>
+    </div></section>
+<section id="en-06"><span class="no">06</span><div class="isi"><h2>Shared With Third Parties?</h2>
+      <p class="tidak">✕ No.</p>
+      <p>We do not sell, rent, or share your data with any third party, including for advertising purposes. The only exception is the courier delivering an IB Bali Store order (section 08).</p>
+      <p>The home page, IB Bali Store, and the App's opening page use Cloudflare Web Analytics to count visits in aggregate, without cookies and without tracking you personally. The App's content and your activity inside it are not read. We do not use ad trackers.</p>
+      <p>Backups are sent via internal email managed by the committee, solely for recovery in case of technical issues — never for sharing.</p>
+    </div></section>
+<section id="en-07"><span class="no">07</span><div class="isi"><h2>Your Rights</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Access</strong> — see what data we hold about you</li>
+          <li><strong>Correct</strong> — update your own data anytime via the Profile page in the App</li>
+          <li><strong>Delete</strong> — request deletion of your account and data by contacting the committee</li>
+        </ul>
+      </div>
+    </div></section>
+<section id="en-08"><span class="no">08</span><div class="isi"><h2>IB Bali Store Orders</h2>
+      <p>Ordering from the IB Bali Store (<code>indobarcabali.id/store</code>) needs no App account. The order form asks for:</p>
+      <ul>
+        <li><strong>Name and WhatsApp number</strong> — to confirm your order and send payment details</li>
+        <li><strong>Domicile and address</strong> — buyers outside Bali give a full shipping address (street, district, city, province, postcode). Buyers in Bali only give their city or area, because items are picked up by appointment</li>
+        <li><strong>Product details</strong> — size, sleeve, nameset and number</li>
+        <li><strong>Membership number and a photo of your membership card</strong> — only if you choose the member price, so we can verify it</li>
+        <li><strong>Notes</strong> — optional</li>
+      </ul>
+      <p>Your order goes two ways: as a WhatsApp message you send yourself to the store admin, and as a copy saved in the community's order records. Only the Super Admin and Treasurer can see those records, through the App.</p>
+      <div class="card">
+        <ul>
+          <li><strong>Card photo</strong> — deleted automatically once your order is completed or cancelled</li>
+          <li><strong>Order details</strong> — kept as the store's sales record; ask us to delete them at any time</li>
+          <li><strong>Courier</strong> — for buyers outside Bali, your name, phone number and address are given to the courier only to deliver your package</li>
+          <li><strong>Your device</strong> — the form can remember your details on this device for your next order. Tap "Clear details" on the form to remove them</li>
+        </ul>
+      </div>
+    </div></section>
+<section id="en-09"><span class="no">09</span><div class="isi"><h2>Contact</h2>
+      <p>Questions about your data or this policy? Contact the Indobarça Bali committee at <strong><a href="mailto:indobarca.bali10@gmail.com">indobarca.bali10@gmail.com</a></strong>.</p>
+    </div></section>
+<p class="penutup">This Privacy Policy applies to the Indobarça Bali Community App, its members, and IB Bali Store buyers.</p>
+</article></div></main></div>
+<footer>
+  <div class="container">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">
+          <span class="foot-logo ib-logo"></span>
+          Indobarça Bali
+        </div>
+        <p class="foot-lede" data-en="More than a community — we're a family of Culers living through watch parties, laughter, and friendly matches.">Lebih dari komunitas — kami keluarga Culers yang hidup lewat nobar, tawa, dan pertandingan persahabatan.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/indobarca_bali" target="_blank" rel="noopener" aria-label="Instagram Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.threads.com/@indobarca_bali" target="_blank" rel="noopener" aria-label="Threads Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@indobarca.bali" target="_blank" rel="noopener" aria-label="TikTok Indobarça Bali">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 0h-3.9v15.7a3.1 3.1 0 0 1-3.1 3 3.06 3.06 0 0 1-3.1-3 3.1 3.1 0 0 1 3-3.06V8.7A6.98 6.98 0 0 0 2 15.7a7 7 0 0 0 14 0V7.64a8.55 8.55 0 0 0 5 1.6V5.35a4.85 4.85 0 0 1-4.5-5.35Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Navigation">Navigasi</div>
+        <div class="foot-links">
+          <a href="/#tentang" data-en="About">Tentang</a>
+          <a href="/#kegiatan" data-en="Activities">Kegiatan</a>
+          <a href="/store">Store</a>
+          <a href="/#agenda">Agenda</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Support">Dukungan</div>
+        <div class="foot-links">
+          <a href="/#faq">FAQ</a>
+          <a href="/privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-h" data-en="Have a Question?">Ada Pertanyaan?</div>
+        <p class="foot-lede" style="margin-bottom:16px" data-en="Ask about membership, events, or the Penya Card on WhatsApp — the IB Bali admin is happy to help.">Tanya keanggotaan, kegiatan, atau Kartu Penya lewat WhatsApp — admin IB Bali siap membantu.</p>
+        <a class="btn btn-kuning" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20bertanya." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%20have%20a%20question.">
+          
+          <svg width="18" height="18" style="margin:-1px 0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.85.84-.85 2.04s.87 2.37 1 2.53c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+          <span data-en="Ask Admin">Tanya Admin</span>
+        </a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Indobarça Bali</span>
+      <span>Mes Que Un Comunitat</span>
+    </div>
   </div>
-</div>
-
-<script>
-  document.querySelectorAll('[data-setlang]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var lang = b.getAttribute('data-setlang');
-      document.body.classList.toggle('lang-id', lang === 'id');
-      document.querySelectorAll('[data-setlang]').forEach(function (x) {
-        x.classList.toggle('active', x === b);
-      });
+</footer>
+<script>(function(){
+  var akar=document.documentElement,tb=document.querySelectorAll('[data-bahasa]');
+  document.addEventListener('touchstart',function(){},{passive:true});
+  function terap(){
+    var en=akar.lang==='en';
+    [['data-en',function(e){return e.innerHTML},function(e,v){e.innerHTML=v}],['data-en-label',function(e){return e.getAttribute('aria-label')},function(e,v){e.setAttribute('aria-label',v)}],['data-en-href',function(e){return e.getAttribute('href')},function(e,v){e.setAttribute('href',v)}]].forEach(function(a){
+      document.querySelectorAll('['+a[0]+']').forEach(function(e){var k='asli'+a[0];if(e[k]==null)e[k]=a[1](e);a[2](e,en?e.getAttribute(a[0]):e[k]);});
     });
-  });
-</script>
+    document.title=(en?'Privacy Policy':'Kebijakan Privasi')+' — Indobarça Bali';
+    tb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.bahasa===akar.lang));});
+  }
+  tb.forEach(function(b){b.addEventListener('click',function(){
+    if(akar.lang===b.dataset.bahasa)return;
+    akar.lang=b.dataset.bahasa;try{localStorage.setItem('ib-bahasa',akar.lang);}catch(e){}
+    terap();
+  });});
+  terap();
+  /* Daftar isi (layar lebar) menandai bagian yang sedang dibaca. */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var a=document.querySelector('.toc a[href="#'+e.target.id+'"]');if(!a)return;
+      a.parentNode.querySelectorAll('[aria-current]').forEach(function(x){x.removeAttribute('aria-current');});a.setAttribute('aria-current','true');
+    });},{rootMargin:'-15% 0px -70% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+  }
+})();</script>
+</body>
+</html>
