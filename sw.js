@@ -16,7 +16,7 @@
 
    Menaikkan VERSI memaksa seluruh isi tersimpan dibuang dan diambil ulang.
 */
-const VERSI = 'ib-28';
+const VERSI = 'ib-29';
 const INTI = 'inti-' + VERSI;   // kerangka: yang dibutuhkan layar pertama
 const ISI = 'isi-' + VERSI;     // foto dan lambang yang menyusul belakangan
 
@@ -27,9 +27,9 @@ const ISI = 'isi-' + VERSI;     // foto dan lambang yang menyusul belakangan
 const KERANGKA = [
   '/',
   '/aset/fg.woff2',
-  '/aset/dm.woff2',
+  '/aset/jakarta.woff2',
   '/aset/logo.png',
-  '/foto/hero.jpg',
+  '/foto/hero-hp.jpg',
 ];
 
 self.addEventListener('install', (e) => {
