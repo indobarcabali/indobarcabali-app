@@ -119,9 +119,9 @@
 <meta name="apple-mobile-web-app-title" content="Indobarca Bali">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- Warna bilah status dan pita area aman. Disamakan dengan warna sidebar
-     aplikasi (#001138, palet Barca resmi) agar tampak menyatu. Kalau suatu saat
+     aplikasi (#0A0E22, palet Barca resmi) agar tampak menyatu. Kalau suatu saat
      palet aplikasi diganti, cukup ubah nilai di sini dan di background body. -->
-<meta name="theme-color" content="#001138">
+<meta name="theme-color" content="#0A0E22">
 <meta name="robots" content="noindex">
 <!-- Font judul layar pemuatan, dari domain sendiri (dipakai juga halaman muka).
      Dipramuat supaya sudah siap sebelum layar pertama tergambar — tanpa ini
@@ -138,7 +138,7 @@
      pita di belakang home indicator dan bilah status DICAT oleh sistem memakai
      warna latar body. Jadi inilah satu-satunya tuas yang menentukan warna pita
      itu — elemen apa pun yang digambar di atasnya tidak berpengaruh. */
-  html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:#001138;}
+  html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:#0A0E22;}
 
   /* Aplikasi ditempatkan di dalam area aman, bukan memenuhi layar mentah.
      apple-mobile-web-app-capable menghilangkan seluruh bilah Safari, sehingga
@@ -190,11 +190,20 @@
 
   /* Layar pemuatan, tampil di depan iframe sampai aplikasi selesai dimuat. */
   #memuat{
-    position:fixed;inset:0;z-index:2;display:grid;place-items:center;background:#001138;
+    position:fixed;inset:0;z-index:2;display:grid;place-items:center;background:#0A0E22;
     color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    transition:opacity .4s ease;
   }
-  #memuat.selesai{opacity:0;pointer-events:none;}
+  /* Selesai: tulisan memudar, lalu tirai navy terangkat. Tepi atas aplikasi
+     (bar logo) senavy ini, jadi tirainya terbaca menyatu ke bar itu.
+     Desktop punya bilah samping, bukan bar atas: di sana cukup memudar. */
+  #memuat>div{transition:opacity .2s ease,transform .3s ease;}
+  #memuat.selesai{pointer-events:none;visibility:hidden;transform:translateY(-101%);border-radius:0 0 28px 28px;
+    transition:border-radius .12s linear,transform .6s cubic-bezier(.65,0,.2,1) .12s,visibility 0s .72s;}
+  #memuat.selesai>div{opacity:0;transform:translateY(-14px);}
+  @media (min-width:1025px),(prefers-reduced-motion:reduce){
+    #memuat.selesai{opacity:0;transform:none;border-radius:0;transition:opacity .35s ease .1s,visibility 0s .45s;}
+    #memuat.selesai>div{transform:none;}
+  }
   /* Judul bergaya nama komunitas di halaman muka: Familjen Grotesk kapital
      berjarak, "Community Hub" lebih tipis di bawahnya. */
   #memuat .judul{font-family:'Familjen Grotesk',system-ui,sans-serif;font-size:21px;font-weight:600;
@@ -232,7 +241,7 @@
     <!-- Penanda versi halaman pembungkus. Naikkan angkanya setiap kali berkas
          ini diubah: menjawab "yang tampil ini versi baru atau cache lama?".
          Diberi label dan diletakkan di bawah supaya anggota tidak bingung. -->
-    <div class="versi">versi halaman R17</div>
+    <div class="versi">versi halaman R18</div>
   </div>
 </div>
 
@@ -306,7 +315,7 @@
        sebuah perangkat memakai warna bawaan di bawah; sesudah itu keduanya
        selalu sewarna, tanpa perlu halaman ini diterbitkan ulang. */
     if (/^#[0-9A-Fa-f]{6}$/.test(String(e.data.navy || ''))) {
-      try { localStorage.setItem('ibb_navy', e.data.navy); } catch (err) { /* mode privat */ }
+      try { localStorage.setItem('ibb_navy27', e.data.navy); } catch (err) { /* mode privat */ }
     }
   });
 
@@ -314,7 +323,7 @@
      bawaan lalu berganti di depan mata. */
   (function warnaTersimpan() {
     var w = null;
-    try { w = localStorage.getItem('ibb_navy'); } catch (err) { w = null; }
+    try { w = localStorage.getItem('ibb_navy27'); } catch (err) { w = null; }
     if (!/^#[0-9A-Fa-f]{6}$/.test(String(w || ''))) return;
     document.documentElement.style.background = w;
     document.body.style.background = w;

@@ -312,7 +312,7 @@ if ('serviceWorker' in navigator) {
     background:var(--red); color:#fff; font-size:15px;
   }
 
-  /* Tirai perpindahan ke aplikasi. Warnanya #001138 — persis latar halaman
+  /* Tirai perpindahan ke aplikasi. Warnanya #0A0E22 — persis latar halaman
      /app, bukan navy halaman ini — supaya begitu halaman berganti tidak ada
      perubahan warna yang tertangkap mata. Yang dihilangkan bukan sekadar
      kekakuan, tapi kilatan putih yang muncul di antara dua halaman. */
@@ -334,7 +334,7 @@ if ('serviceWorker' in navigator) {
   @media (prefers-reduced-motion:reduce){ .selubung{transition:none;} }
 
   .tirai{
-    position:fixed; inset:0; z-index:100; background:#001138;
+    position:fixed; inset:0; z-index:100; background:#0A0E22;
     opacity:0; pointer-events:none; transition:opacity .24s ease;
   }
   .tirai.on{opacity:1; pointer-events:auto;}
