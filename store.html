@@ -876,6 +876,7 @@ var PRODUK = [];
     if (zFoto.length > 1) kotak.insertAdjacentHTML('beforeend', PANAH());
     akar.classList.add('kunci-gulir');
     zoom.showModal();
+    catatAtas();
     zGeser.scrollLeft = k * zGeser.clientWidth;
     tulisJudul();
   };
@@ -885,6 +886,7 @@ var PRODUK = [];
   // Formulir pesanan masih terbuka di belakang (size chart) = gulir tetap terkunci.
   var lepasZoom = function () { kecilkan(); if (!fp.open) akar.classList.remove('kunci-gulir'); };
   zoom.addEventListener('close', lepasZoom);
+  zoom.addEventListener('close', function () { buangAtas(); });
   zoom.addEventListener('cancel', lepasZoom);   // tombol Esc
   var tutupZoom = function () { zoom.close(); lepasZoom(); };
   document.getElementById('z-tutup').addEventListener('click', tutupZoom);
@@ -1127,7 +1129,19 @@ var PRODUK = [];
     if (history.state && history.state.formulir) history.back();   // buang langkah riwayat formulir
     else if (setelahTutup) { setelahTutup(); setelahTutup = null; }
   });
+  /* Foto yang diperbesar dan kamera punya langkah riwayat sendiri: tombol
+     kembali menutupnya saja, formulir di bawahnya tetap terbuka. */
+  var lewati = false;
+  function catatAtas() { if (!(history.state && history.state.atas)) history.pushState({ formulir: fp.open ? 1 : 0, atas: 1 }, ''); }
+  function buangAtas() { if (history.state && history.state.atas) { lewati = true; history.back(); } }
+  var tutupAtas = function () {
+    if (lewati) { lewati = false; return true; }
+    if (zoom.open) { tutupZoom(); return true; }
+    if (kam.open) { kam.close(); return true; }
+    return false;
+  };
   window.addEventListener('popstate', function () {
+    if (tutupAtas()) return;
     // Tunda satu putaran: browser memulihkan posisi gulir setelah popstate, yang membatalkan gulir halus.
     if (setelahTutup && !fp.open) { setTimeout(setelahTutup, 0); setelahTutup = null; return; }
     if (!fp.open) return;
@@ -1181,6 +1195,7 @@ var PRODUK = [];
      aplikasi lain) tombolnya jatuh ke input capture bawaan HP. */
   var kam = document.getElementById('kam'), kamVideo = document.getElementById('kam-video'), aliran = null;
   var bisaKamera = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && kam.showModal);
+  kam.addEventListener('close', buangAtas);
   kam.addEventListener('close', function () {
     if (aliran) aliran.getTracks().forEach(function (t) { t.stop(); });
     aliran = null; kamVideo.srcObject = null;
@@ -1193,6 +1208,7 @@ var PRODUK = [];
     document.getElementById('kam-galat').hidden = true;
     document.getElementById('kam-jepret').disabled = true;
     kam.showModal();
+    catatAtas();
     navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } })
       .then(function (s) {
         if (!kam.open) { s.getTracks().forEach(function (t) { t.stop(); }); return; }

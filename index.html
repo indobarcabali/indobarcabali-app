@@ -1245,7 +1245,13 @@ section+section::before{content:none;}
 #jadwal-list,.kl{border:0; border-radius:var(--r); background:var(--abu);}
 .jh{background:var(--malam); color:#fff;} .jh-komp span,.jh-sisi b,.jh-bawah,.jh-tempat{color:#fff;} .jh-tanggal{color:rgba(255,255,255,.7);}
 .jh-komp span{font-weight:600;} .jh-lambang{background:#fff;} .jh-mundur{background:var(--garnet);} .jh-jam{color:#fff; font-family:inherit; font-size:14px;}
-.jh-komp .lambang-liga{background:#fff; border-radius:8px; padding:3px;}
+/* Lambang kompetisi langsung di atas navy. LaLiga warna asli; yang aslinya gelap
+   dipakaikan versi terang: bola UCL putih, Copa putih dengan tulisan merah. */
+.jh-komp .lambang-liga{width:38px; height:38px;} .jh-komp .lambang-liga[data-liga="PD"]{width:45px; height:30px;}
+@media (max-width:480px){.jh-komp{gap:9px;} .jh-komp .lambang-liga{width:32px; height:32px;} .jh-komp .lambang-liga[data-liga="PD"]{width:42px; height:28px;}}
+@media (max-width:380px){.jh-komp>span:last-child{font-size:15px;}}
+.jh-komp .lambang-liga[data-liga="CL"] img{content:url(crest/bola-ucl.png); filter:brightness(0) invert(1);}
+.jh-komp .lambang-liga[data-liga="80"] img{content:url(crest/copa-terang.png);}
 .jh-bawah{border-color:rgba(255,255,255,.16);} .jh-bawah svg{color:#fff;} .jh-bawah .venue{color:rgba(255,255,255,.8); border-color:rgba(255,255,255,.2);}
 .jadwal-baris{background:var(--abu); border:0;} .jb+.jb::before,.jb-pisah{border-color:#D6DAE6;} .jb+.jb::before{background:#D6DAE6;}
 .jb-kanan b{font-family:inherit; color:var(--malam);} .jb-arah svg,.jb-duel .vs{color:var(--garnet);}
@@ -2024,8 +2030,16 @@ h1,h2,.hk-judul{word-spacing:.09em;}
   document.querySelectorAll('[data-menu]').forEach(function (b) { b.addEventListener('click', function () { bukaLaci(b); }); });
   laci.addEventListener('click', function (e) {
     if (e.target === laci || e.target.closest('[data-tutup]')) tutupLaci();
-    else if (e.target.closest('a')) laci.close();
+    else if (e.target.closest('a')) {
+      // Pindah halaman: langkah riwayat laci dilepas tanpa mundur, supaya
+      // history.back() tidak membatalkan perpindahannya.
+      if (e.target.closest('a').target !== '_blank' && history.state && history.state.laci) history.replaceState(null, '');
+      laci.close();
+    }
   });
+  // Tombol kembali / geser dari tepi layar menutup laci, bukan meninggalkan halaman.
+  laci.addEventListener('close', function () { if (history.state && history.state.laci) history.back(); });
+  window.addEventListener('popstate', function () { if (laci.open) laci.close(); });
   laci.addEventListener('cancel', function (e) { e.preventDefault(); tutupLaci(); });
   // Kepala laci dipasang tepat di atas kepala halaman, lalu hanya bagian
   // bawahnya yang terbuka: logo, bahasa, dan tombol menu tidak bergerak.
@@ -2040,6 +2054,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
   function bukaLaci(b) {
     laci.style.setProperty('--atas', Math.max(0, b.getBoundingClientRect().top) + 'px');
     laci.showModal(); gerak(true);
+    history.pushState({ laci: 1 }, '');
   }
   function tutupLaci() { gerak(false).onfinish = function () { laci.close(); }; }
   matchMedia('(min-width:761px)').addEventListener('change', function (e) { if (e.matches) laci.close(); });
@@ -2054,7 +2069,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
       gulirKe(sasaran);
       // Alamat tetap diperbarui supaya tombol kembali dan penyalinan tautan
       // berperilaku seperti tautan biasa.
-      if (history.pushState) history.pushState(null, '', '#' + id);
+      if (history.pushState) history[history.state && history.state.laci ? 'replaceState' : 'pushState'](null, '', '#' + id);
     });
   });
 
