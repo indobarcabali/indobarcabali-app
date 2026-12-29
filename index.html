@@ -1251,7 +1251,7 @@ section+section::before{content:none;}
 .jb-kanan b{font-family:inherit; color:var(--malam);} .jb-arah svg,.jb-duel .vs{color:var(--garnet);}
 .kl-blok{margin:0; max-width:none; background:var(--abu); border-radius:var(--r); padding:10px 0 0; overflow:hidden;} .kl{border-radius:0;}
 .kl-seg{position:relative; gap:0; margin:0; padding:4px; background:#DFE2EC;} .kl-seg::before{content:""; position:absolute; left:4px; top:4px; bottom:4px; width:calc(50% - 4px); border-radius:99px; background:#fff; box-shadow:0 1px 3px rgba(14,19,48,.14); transition:transform .5s cubic-bezier(.22,1,.36,1);}
-.kl-seg:has(#tab-klasemen-ucl[aria-selected="true"])::before{transform:translateX(100%);} .kl-seg:has(#tab-klasemen-ucl[hidden])::before{width:calc(100% - 8px); transform:none;}
+.kl-seg:has(#tab-klasemen-ucl[aria-selected="true"])::before{transform:translateX(100%);}
 .kl-pil{position:relative; padding:8px; min-height:42px; font-weight:600; transition:color .3s ease;} .kl-pil[aria-selected="true"]{background:none; box-shadow:none; color:var(--malam);} .kl-pil:focus-visible{border-radius:99px;} .kl-pil i{font-style:normal;}
 .kl-pil .kl-liga[data-liga="bola"]{width:22px; height:22px;} .kl-pil>svg{flex:none;}
 @media (hover:hover){.kl-pil:not([aria-selected="true"]):hover,.kl-semua:hover{color:var(--garnet);}} .kl-pil:not([aria-selected="true"]):active,.kl-semua:active{color:var(--garnet);}
@@ -1363,6 +1363,8 @@ html:has(.laci[open]){overflow:hidden;}
 .jadwal .jh{grid-row:1/4; display:flex; flex-direction:column; justify-content:center; padding:40px 28px;} .jadwal .jh-bawah{margin-top:34px;} .jadwal .jh-laga{margin-top:26px;}
 .jadwal :is(.kl-seg,.kl,.jadwal-baris,.jadwal-nb){grid-column:2;} .jadwal :is(.kl,.jadwal-baris){grid-row:2;} .jadwal .jadwal-baris{min-height:330px; align-content:stretch;}
 .jadwal .kl-seg::before{width:calc((100% - 8px)/3);} .jadwal .kl-seg:has(#tab-klasemen[aria-selected="true"])::before{transform:translateX(100%);} .jadwal .kl-seg:has(#tab-klasemen-ucl[aria-selected="true"])::before{transform:translateX(200%);}
+/* Tab klasemen yang datanya tidak ada disembunyikan: pilnya selebar tab yang tersisa */
+.jadwal .kl-seg:has([hidden])::before{width:calc((100% - 8px)/2);} .jadwal .kl-seg:has(#tab-klasemen[hidden]):has(#tab-klasemen-ucl[aria-selected="true"])::before{transform:translateX(100%);}
 .jadwal .jd-dua:has(.kl-blok:not([hidden]) #tab-jadwal[aria-selected="false"]) .jadwal-baris{display:none;}
 @media (max-width:900px){
   .jadwal .jd-dua{grid-template-columns:minmax(0,1fr) !important; grid-template-rows:none;} .jadwal .jd-dua>*,.jadwal :is(.jh,.kl-seg,.kl,.jadwal-baris,.jadwal-nb){grid-column:1; grid-row:auto;} .jadwal .jd-kanan{border-left:0; border-top:1px solid #D6DAE6;}

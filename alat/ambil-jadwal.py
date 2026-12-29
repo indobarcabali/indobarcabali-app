@@ -443,6 +443,19 @@ def uji_espn() -> None:
     print('uji ESPN: lolos.')
 
 
+def tabel_lama(teks: str, kunci_json: str) -> list:
+    try:
+        return json.loads(teks).get(kunci_json) or []
+    except ValueError:
+        return []
+
+
+def uji_tabel_lama() -> None:
+    assert tabel_lama('{"klasemen_ucl": [{"pos": 1}]}', 'klasemen_ucl') == [{'pos': 1}]
+    assert tabel_lama('{}', 'klasemen_ucl') == [] and tabel_lama('', 'klasemen') == []
+    print('uji tabel lama: lolos.')
+
+
 def main() -> None:
     kunci = os.environ.get('FOOTBALL_DATA_KEY', '').strip()
     if not kunci:
@@ -492,17 +505,19 @@ def main() -> None:
     # sedang jeda, atau paketnya tidak mencakup liga ini.
     musim = musim_dari(pertandingan[0]['utc'])
     isi = {'pertandingan': pertandingan}
+    lama = TUJUAN.read_text() if TUJUAN.exists() else ''
     for kode, kunci_json in ((LIGA, 'klasemen'), ('CL', 'klasemen_ucl')):
         try:
             tabel = ambil_klasemen(kunci, musim, kode)
         except Exception as e:
-            print('::warning::Klasemen %s gagal diambil (%s). Jadwal tetap diperbarui.' % (kode, e))
-            tabel = []
+            print('::warning::Klasemen %s gagal diambil (%s). Tabel terakhir dipertahankan.' % (kode, e))
+            # Satu gangguan sesaat di sumbernya (HTTP 500, 2026-12-29) pernah
+            # menghapus tabel UCL beserta tabnya dari situs.
+            tabel = tabel_lama(lama, kunci_json)
         if tabel:
             isi[kunci_json] = tabel
 
     baru = json.dumps(isi, ensure_ascii=False, indent=2) + '\n'
-    lama = TUJUAN.read_text() if TUJUAN.exists() else ''
     if baru == lama:
         print('Tidak ada perubahan.')
         return
@@ -517,5 +532,6 @@ if __name__ == '__main__':
         uji_babak()
         uji_stadion()
         uji_espn()
+        uji_tabel_lama()
     else:
         main()

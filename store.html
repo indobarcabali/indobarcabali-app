@@ -319,6 +319,7 @@
   .fp form{position:relative;}
   .fp-galeri{margin:-20px -20px 0;}
   .fp-galeri .geser > img{cursor:zoom-in;}
+  .fp-galeri .p-foto{background:#ECEEF4;} .geser > img[data-src]{color:transparent;}
   /* Sejajar dengan tepi teks formulir (padding 20px): pil kiri, angka kanan, tombol tutup kanan atas. */
   .fp-galeri .lencana{left:20px; bottom:16px;}
   .fp-galeri .hitung{right:20px; bottom:16px;}
@@ -792,11 +793,25 @@ var PRODUK = [];
   };
   var fotoDari = function (p) { return [].concat(p.foto); };
 
+  // Foto produk ada di bawah layar pertama: ditahan sampai banner tampil supaya
+  // tidak berebut internet. Batal ditahan begitu digulir, atau paling lama 3 detik.
+  var bannerSiap = false;
+  var pasangSrc = function (wadah) {
+    wadah.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+  };
+  var lepasFoto = function () { if (bannerSiap) return; bannerSiap = true;
+    var grid = document.getElementById('grid');
+    grid.querySelectorAll('.geser > img:first-child[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    // Foto ke-2 dst. tiap kartu menyusul; kartu yang disentuh langsung lengkap.
+    setTimeout(function () { pasangSrc(grid); }, 2500);
+    grid.addEventListener('touchstart', function (e) { var g = e.target.closest('.geser'); if (g) pasangSrc(g); }, { passive: true });
+  };
+  addEventListener('scroll', lepasFoto, { passive: true, once: true });
   var fotoHtml = function (p, i) {
     var f = fotoDari(p).filter(Boolean);
     if (!f.length) return '<div class="p-foto"><span class="p-tanpa"></span>' + (LENCANA[p.status] ? LENCANA[p.status]() : '') + '</div>';
     return '<div class="p-foto"><div class="geser">' + f.map(function (s, k) {
-        return '<img src="' + esc(s) + '" alt="' + esc(p.nama) + (f.length > 1 ? ' (' + (k + 1) + '/' + f.length + ')' : '') + '" data-i="' + i + '" data-k="' + k + '"' + (k ? ' loading="lazy"' : '') + ' width="520" height="650">';
+        return '<img ' + (bannerSiap ? 'src' : 'data-src') + '="' + esc(s) + '" alt="' + esc(p.nama) + (f.length > 1 ? ' (' + (k + 1) + '/' + f.length + ')' : '') + '" data-i="' + i + '" data-k="' + k + '"' + (k ? ' loading="lazy"' : ' fetchpriority="low"') + ' width="520" height="650">';
       }).join('') + '</div>' +
       (f.length > 1 ? PANAH() + '<span class="hitung" aria-hidden="true" data-n="' + f.length + '">1/' + f.length + '</span>' : '') +
       (LENCANA[p.status] ? LENCANA[p.status]() : '') + '</div>';
@@ -840,7 +855,7 @@ var PRODUK = [];
   var zoom = document.getElementById('zoom'), zGeser = document.getElementById('z-geser'), zJudul = document.getElementById('z-judul');
   var zFoto = [], zNama = '';
   var lebar = function (g) { return (g.firstElementChild && g.firstElementChild.getBoundingClientRect().width) || g.clientWidth || 1; };
-  var keFoto = function (g, arah) { g.scrollBy({ left: arah * lebar(g), behavior: 'smooth' }); };
+  var keFoto = function (g, arah) { pasangSrc(g); g.scrollBy({ left: arah * lebar(g), behavior: 'smooth' }); };
   var posisi = function (g) { return Math.round(g.scrollLeft / lebar(g)); };
   var tulisJudul = function () { zJudul.textContent = zFoto.length > 1 ? (posisi(zGeser) + 1) + '/' + zFoto.length : ''; };
   var kecilkan = function () {
@@ -1044,7 +1059,7 @@ var PRODUK = [];
     kartu = { data: '', proses: false }; tulisKartu();
     fpForm.querySelectorAll('.fp-salah').forEach(function (x) { x.classList.remove('fp-salah'); });
     fpForm.hidden = false; $fp('ok').hidden = true; $fp('galat').hidden = true;
-    $fp('galeri').innerHTML = fotoHtml(p, i);
+    $fp('galeri').innerHTML = fotoHtml(p, i).replace(/<img src=/g, '<img data-src=');
     $fp('galeri').hidden = !fotoDari(p).filter(Boolean).length;
     $fp('kat').textContent = t(p.kat);
     $fp('nama').textContent = p.nama;
@@ -1084,6 +1099,9 @@ var PRODUK = [];
     akar.classList.add('kunci-gulir');
     fp.showModal();
     fp.focus();
+    // Foto besar menyusul satu gambar layar kemudian: digambar bersamaan,
+    // formulir baru muncul setelah fotonya selesai diolah dan ketukan terasa telat.
+    requestAnimationFrame(function () { setTimeout(function () { pasangSrc($fp('galeri')); }); });
     jejakAwal = jejak();
     if (!(history.state && history.state.formulir)) history.pushState({ formulir: 1 }, '');
   };
@@ -1351,10 +1369,16 @@ var PRODUK = [];
   // Tanpa loading="lazy": di wadah geser, banner malas baru diunduh saat
   // sudah tampil — yang terlihat sekejap justru kotak kosong.
   var pasangHero = function () {
-    hGeser.innerHTML = HERO.map(function (s) { return '<img src="' + esc(s) + '" alt="" width="2400" height="960" draggable="false"' +
+    hGeser.innerHTML = HERO.map(function (s, k) { return '<img ' + (k ? 'fetchpriority="low" data-src' : 'fetchpriority="high" src') + '="' + esc(s) + '" alt="" width="2400" height="960" draggable="false"' +
       (HERO_POSISI[s] >= 0 && HERO_POSISI[s] <= 100 ? ' style="--x:' + (+HERO_POSISI[s]) + '%"' : '') + ' onload="this.classList.add(\'ok\')" onerror="this.classList.add(\'ok\')">'; }).join('');
+    var satu = hGeser.querySelector('img');
+    if (satu) { satu.addEventListener('load', bannerTiba); satu.addEventListener('error', bannerTiba); setTimeout(lepasFoto, 3000); } else lepasFoto();
     pasangPanahHero();
   };
+  // Banner 2 dst. menunggu banner pertama selesai (semuanya ±2 MB): diunduh
+  // serentak, yang pertama terlihat justru paling telat. Digeser duluan = langsung dimuat.
+  var muatSisa = function () { lepasFoto(); pasangSrc(hGeser); };
+  var bannerTiba = function () { lepasFoto(); setTimeout(muatSisa, 2500); };   // foto produk dulu, baru banner berikutnya (putaran pertama 6 dtk)
   var nPosisi = function () { return Math.max(1, HERO.length - Math.round(hGeser.clientWidth / lebar(hGeser)) + 1); };
   var tulisTitik = function () {
     var n = nPosisi(), k = Math.min(posisi(hGeser), n - 1), s = '';
@@ -1363,6 +1387,7 @@ var PRODUK = [];
   };
   // Berputar: lewat foto terakhir kembali ke foto 1, mundur dari foto 1 ke terakhir.
   var keHero = function (arah) {
+    muatSisa();
     var n = nPosisi(), k = (posisi(hGeser) + arah + n) % n;
     hGeser.scrollTo({ left: k * lebar(hGeser), behavior: 'smooth' });
   };
@@ -1374,7 +1399,7 @@ var PRODUK = [];
   };
   hero.addEventListener('mouseenter', function () { clearInterval(jamHero); });
   hero.addEventListener('mouseleave', putarHero);
-  hGeser.addEventListener('touchstart', function () { clearInterval(jamHero); }, { passive: true });
+  hGeser.addEventListener('touchstart', function () { clearInterval(jamHero); muatSisa(); }, { passive: true });
   hGeser.addEventListener('touchend', putarHero);
   window.addEventListener('resize', tulisTitik);
 
