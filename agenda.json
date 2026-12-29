@@ -1,4 +1,44 @@
 {
- "diperbarui": "2026-12-23T00:38:01",
- "agenda": []
+ "diperbarui": "2026-12-29T14:55:09",
+ "agenda": [
+  {
+   "judul": "Futsal Fun Match",
+   "kategori": "Futsal",
+   "status": "Coming Soon",
+   "tanggal": "2027-01-12",
+   "jamMulai": "18:50",
+   "jamSelesai": "21:00",
+   "lokasi": "My Stadium Futsal Arena",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 0,
+   "sisaKuota": null
+  },
+  {
+   "judul": "Supercopa de Indobarça Bali 2027 - Special 15th Anniversary",
+   "kategori": "Minisoccer",
+   "status": "Coming Soon",
+   "tanggal": "2027-02-05",
+   "jamMulai": "",
+   "jamSelesai": "",
+   "lokasi": "",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 0,
+   "sisaKuota": null
+  },
+  {
+   "judul": "Nobar El–Clasico Madrid vs Barça",
+   "kategori": "Nonton Bareng",
+   "status": "Coming Soon",
+   "tanggal": "2027-05-10",
+   "jamMulai": "02:00",
+   "jamSelesai": "05:00",
+   "lokasi": "TBC",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 0,
+   "sisaKuota": null
+  }
+ ]
 }
