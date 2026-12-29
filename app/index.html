@@ -187,6 +187,9 @@
      menenggelamkan pil navigasi ke bawah layar). */
   html.layar-utama,html.layar-utama body{height:100lvh;}
   html.layar-utama #bingkai{bottom:auto;height:calc(100lvh - env(safe-area-inset-top, 0px));}
+  /* Layar pemuatan juga: tanpa ini ia ikut berhenti setinggi bilah status
+     sebelum dasar layar, dan aplikasi yang putih mengintip di bawahnya. */
+  html.layar-utama #memuat{bottom:auto;height:100lvh;}
 
   /* Layar pemuatan, tampil di depan iframe sampai aplikasi selesai dimuat. */
   #memuat{
@@ -241,7 +244,7 @@
     <!-- Penanda versi halaman pembungkus. Naikkan angkanya setiap kali berkas
          ini diubah: menjawab "yang tampil ini versi baru atau cache lama?".
          Diberi label dan diletakkan di bawah supaya anggota tidak bingung. -->
-    <div class="versi">versi halaman R18</div>
+    <div class="versi">versi halaman R19</div>
   </div>
 </div>
 
