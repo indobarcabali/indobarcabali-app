@@ -496,7 +496,34 @@ h1,h2,.hk-judul{word-spacing:.09em;}
 
 /* jarak sisi seperti astintech: 5% lebar layar, isi paling lebar 1360px */
 :root{--sisi:5vw;} .container{max-width:calc(1360px + 2*var(--sisi)); padding-left:var(--sisi); padding-right:var(--sisi);}
+/* ===== Foto masuk halus: abu muda selama diunduh, lalu memudar masuk ===== */
+/* #E4E4E4 = latar foto studio produk, jadi yang tampak memudar masuk hanya barangnya. */
+.p-foto,.fp-galeri .p-foto,.z-kotak,.hero .geser{background:#E4E4E4;}
+.kerangka .p-foto{background:linear-gradient(90deg,#E4E4E4 0%,#EFEFEF 50%,#E4E4E4 100%) 0 0/200% 100%;}
+.halus :is(.geser:not(#hero-geser),.slide)>img:not(.ok){opacity:0;}
+.halus :is(.geser:not(#hero-geser),.slide)>img.ok:not(.langsung){animation:foto-masuk .45s ease;}
+@keyframes foto-masuk{from{opacity:0;}}
+@media (prefers-reduced-motion:reduce){.halus :is(.geser:not(#hero-geser),.slide)>img.ok{animation:none;}}
 </style>
+<script>
+/* Foto memudar masuk begitu selesai diunduh (kelas .ok). 'load' tidak
+   menggelembung, jadi didengar di fase capture, dan sejak <head> supaya tidak
+   ada foto yang terlewat. Foto yang sudah pernah tampil langsung muncul tanpa
+   memudar lagi. Tanpa JS kelas .halus tidak ada: foto tampil seperti biasa. */
+(function () {
+  var sudah = {};
+  var tiba = function (e) {
+    var im = e.target;
+    if (!im || im.tagName !== 'IMG') return;
+    if (sudah[im.src]) im.classList.add('langsung');
+    if (e.type === 'load') sudah[im.src] = 1;
+    im.classList.add('ok');
+  };
+  document.addEventListener('load', tiba, true);
+  document.addEventListener('error', tiba, true);
+  document.documentElement.classList.add('halus');
+})();
+</script>
 </head>
 <body>
 

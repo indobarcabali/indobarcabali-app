@@ -42,10 +42,15 @@
      menyandera halaman. */
   setTimeout(tampil, 1600);
   window.addEventListener('load', tampil);
-  if (!window.Promise) return;
+  if (!window.Promise) { akar.className += ' hero-tiba'; return; }
   var tunggu = [new Promise(function (selesai) {
     var im = new Image();
-    im.onload = im.onerror = selesai;
+    // Tiba sebelum selubung dibuka (tersimpan di perangkat / internet cepat):
+    // langsung tampil bersama halaman. Terlambat: memudar masuk.
+    im.onload = im.onerror = function () {
+      if (!sudah) akar.classList.add('hero-langsung');
+      akar.classList.add('hero-tiba'); selesai();
+    };
     im.src = matchMedia('(max-width:480px)').matches ? '/foto/hero-hp.jpg' : '/foto/hero.jpg';
   })];
   if (document.fonts && document.fonts.ready) tunggu.push(document.fonts.ready);
@@ -1643,7 +1648,41 @@ h1,h2,.hk-judul{word-spacing:.09em;}
 .kata .kata-foto{-webkit-mask-image:none; mask-image:none; object-position:60% 100%;} /* kutipan.jpg = tentang3.jpg tanpa lantai; tepi bawahnya jadi patokan */
 @media (min-width:901px){.kata .kata-foto{width:56%;} .kata .container>div{width:38%;}}
 @media (max-width:900px){.kata .kata-foto{margin-bottom:30px;}}
+/* ===== Foto masuk halus: abu muda selama diunduh, lalu memudar masuk.
+   Foto di belakang tulisan putih (turnamen, store, kutipan) tetap berlatar gelap. ===== */
+.lensa{background:#E4E4E4;}
+/* Foto paling atas: penutup sewarna halaman memudar pergi begitu fotonya tiba (.hero-tiba). */
+html.halus .hero-photo::before{content:''; position:absolute; inset:0; background:var(--malam); transition:opacity .7s ease;}
+html.hero-tiba .hero-photo::before{opacity:0;} html.hero-langsung .hero-photo::before{transition:none;}
+@media (prefers-reduced-motion:reduce){html.halus .hero-photo::before{transition:none;}}
+.store-poster{background-image:none;} .store-poster::after{background-image:url(foto/store-poster.webp); background-repeat:no-repeat; background-size:inherit; background-position:inherit;}
+html.tunda .store:not(.dekat) .store-poster::after{background-image:none;}
+html.tunda .store.dekat .store-poster::after{animation:foto-masuk .45s ease;}
+@media (prefers-reduced-motion:reduce){html.tunda .store.dekat .store-poster::after{animation:none;}}
+.halus :is(.lensa,.k-tur,.kata,.jh-lambang,.lambang-liga,.jb,.kl) img:not(.ok){opacity:0;}
+.halus :is(.lensa,.k-tur,.kata,.jh-lambang,.lambang-liga,.jb,.kl) img.ok:not(.langsung){animation:foto-masuk .45s ease;}
+@keyframes foto-masuk{from{opacity:0;}}
+@media (prefers-reduced-motion:reduce){.halus :is(.lensa,.k-tur,.kata,.jh-lambang,.lambang-liga,.jb,.kl) img.ok{animation:none;}}
 </style>
+<script>
+/* Foto memudar masuk begitu selesai diunduh (kelas .ok). 'load' tidak
+   menggelembung, jadi didengar di fase capture, dan sejak <head> supaya tidak
+   ada foto yang terlewat. Foto yang sudah pernah tampil langsung muncul tanpa
+   memudar lagi. Tanpa JS kelas .halus tidak ada: foto tampil seperti biasa. */
+(function () {
+  var sudah = {};
+  var tiba = function (e) {
+    var im = e.target;
+    if (!im || im.tagName !== 'IMG') return;
+    if (sudah[im.src]) im.classList.add('langsung');
+    if (e.type === 'load') sudah[im.src] = 1;
+    im.classList.add('ok');
+  };
+  document.addEventListener('load', tiba, true);
+  document.addEventListener('error', tiba, true);
+  document.documentElement.classList.add('halus');
+})();
+</script>
 </head>
 <body>
 
@@ -2550,8 +2589,13 @@ h1,h2,.hk-judul{word-spacing:.09em;}
     var pengawasFoto = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        e.target.classList.add('dekat');
         obs.unobserve(e.target);
+        var dekat = function () { e.target.classList.add('dekat'); };
+        if (!e.target.classList.contains('store')) return dekat();
+        // Poster store berupa latar CSS: diunduh dulu, baru dipasang & memudar masuk.
+        var poster = new Image();
+        poster.onload = poster.onerror = dekat;
+        poster.src = 'foto/store-poster.webp';
       });
     }, { rootMargin: '400px 0px' });
     document.querySelectorAll('.store,.ajak,.mitra').forEach(function (s) { pengawasFoto.observe(s); });
