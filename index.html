@@ -1252,6 +1252,13 @@ section+section::before{content:none;}
 @media (max-width:380px){.jh-komp>span:last-child{font-size:15px;}}
 .jh-komp .lambang-liga[data-liga="CL"] img{content:url(crest/bola-ucl.png); filter:brightness(0) invert(1);}
 .jh-komp .lambang-liga[data-liga="80"] img{content:url(crest/copa-terang.png);}
+/* Lambang klub tanpa lingkaran; garis terang tipis menjaga bagian hitam
+   (kelelawar Valencia, Levante) tetap terlihat. Garnet di kiri atas saja:
+   sisi kanan menempel ke panel jadwal di desktop. */
+.jh-lambang{background:none; border-radius:0;}
+.jh-lambang img{width:88px; height:88px; filter:drop-shadow(0 0 .6px rgba(255,255,255,.75)) drop-shadow(0 0 .6px rgba(255,255,255,.55));}
+@media (max-width:760px){.jh-lambang img{width:68px; height:68px;}}
+.jh{background:radial-gradient(75% 95% at 0 0,rgba(165,18,58,.62),rgba(165,18,58,.2) 48%,transparent 78%),var(--malam);}
 .jh-bawah{border-color:rgba(255,255,255,.16);} .jh-bawah svg{color:#fff;} .jh-bawah .venue{color:rgba(255,255,255,.8); border-color:rgba(255,255,255,.2);}
 .jadwal-baris{background:var(--abu); border:0;} .jb+.jb::before,.jb-pisah{border-color:#D6DAE6;} .jb+.jb::before{background:#D6DAE6;}
 .jb-kanan b{font-family:inherit; color:var(--malam);} .jb-arah svg,.jb-duel .vs{color:var(--garnet);}
@@ -1807,7 +1814,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
       <button type="button" class="kl-semua" aria-expanded="false"></button>
     </div>
     </div>
-    <p class="jadwal-nb" data-en="Bali time (WITA). Fixtures are subject to change — watch-party announcements are still shared in the WhatsApp group.">Waktu Bali (WITA). Jadwal dapat berubah sewaktu-waktu — pengumuman nobar tetap lewat grup WhatsApp.</p></div></div>
+    <p class="jadwal-nb" data-en="Bali time (WITA). Fixtures are subject to change.">Waktu Bali (WITA). Jadwal dapat berubah sewaktu-waktu.</p></div></div>
   </div>
 </section><section class="store" id="store">
   <div class="container muncul">
