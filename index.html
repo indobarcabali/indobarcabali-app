@@ -1473,6 +1473,160 @@ h1,h2,.hk-judul{word-spacing:.09em;}
 :root{--sisi:5vw;} .container{max-width:calc(1360px + 2*var(--sisi)); padding-left:var(--sisi); padding-right:var(--sisi);}
 /* Setinggi .minibar, store, dan aplikasi, supaya logo tidak bergeser saat pindah halaman. */
 @media (max-width:1024px){.topnav{padding-top:env(safe-area-inset-top,0px);} .topnav .row{height:66px;}}
+
+/* ===== DESKTOP: TIAP SECTION SETINGGI LAYAR =====
+   Hanya min-height: isi yang lebih panjang (klasemen lengkap, FAQ terbuka)
+   tetap memanjang. --isi = ruang antara bar atas dan lengkung section berikut.
+   Dibatasi 1200px supaya monitor tinggi tidak menyisakan ruang kosong. */
+@media (min-width:1151px) and (min-height:600px){
+  :root{--bar:66px; --layar:min(100svh,1200px); --sela:clamp(28px,calc(12svh - 54px),72px);}
+  section[id]{scroll-margin-top:0;}
+  .panel:not([hidden]){display:flex; flex-direction:column; justify-content:center; min-height:calc(var(--layar) + var(--r)) !important;
+    padding:calc(var(--bar) + var(--sela)) 0 calc(var(--sela) + var(--r)) !important;}
+  .panel>.container{width:100%;}
+  .panel h2{font-size:clamp(34px,min(4.7vw,6.6svh),60px) !important;}
+  /* Tentang: kartu angka mengisi sisa ruang */
+  .about>.container{flex:1; display:flex; flex-direction:column;} .kepala2{margin-bottom:clamp(24px,4svh,48px);}
+  .bento{flex:1; min-height:0; grid-template-rows:1.19fr 1fr;} .kt b{font-size:clamp(44px,min(6vw,8.6svh - 14px),80px);} .kt{padding:clamp(16px,2.8svh,26px) 26px;}
+  .k-foto>.lensa{aspect-ratio:auto; max-height:none; height:calc(100% - 154px);} .k-foto>.lensa>img{height:100%; margin-top:0; object-position:50% 62%;}
+  .mitra{margin-top:clamp(20px,3.6svh,44px); display:grid; grid-template-columns:auto auto; justify-content:center; gap:clamp(6px,1.4svh,16px) 48px;} .mitra>.mt-l{grid-column:1/-1; text-align:center;} .mt{gap:20px 48px;} .lg{height:42px;}
+  /* Kegiatan: fotonya meninggi bersama layar */
+  .kg-foto{aspect-ratio:auto; height:clamp(210px,36svh,440px);}
+  /* Agenda kosong: kartu besar bermotif, bukan baris kecil di layar lapang */
+  .agenda-inner:has(.agenda-kosong){align-items:stretch;} .agenda-list:has(>.agenda-kosong){display:flex;}
+  .liga .agenda-kosong{flex:1; min-height:46svh; padding:36px 44% 36px 36px; background:var(--malam) url(foto/cta.jpg) 78% 50%/cover; color:#fff; font-size:20px; line-height:1.45; letter-spacing:-.02em;}
+  .liga .agenda-kosong a{color:#fff;} .agenda-item{padding:24px 26px;} .agenda-list{align-self:center;}
+  /* Pertandingan: kartu laga dan tabel ikut meninggi */
+  .jadwal>.container{flex:1; display:flex; flex-direction:column;} .jadwal .jd-dua{flex:1;} .jadwal-head{margin-bottom:clamp(20px,3.6svh,36px);}
+  /* Store: poster memenuhi layar */
+  .store-poster{height:calc(var(--layar) + var(--r)); max-height:none; min-height:0;}
+  /* FAQ: mulai dari atas, supaya daftar tidak bergeser saat dibuka */
+  .faq.panel{justify-content:flex-start; padding-top:calc(var(--bar) + clamp(40px,12svh,150px)) !important;}
+  /* Ajakan: fotonya yang menyesuaikan */
+  .ajak.panel{min-height:var(--layar) !important; padding-bottom:var(--sela) !important;}
+  .ajak>.container{flex:1; display:flex;} .ajak .ajak-photo{flex:1; display:flex; flex-direction:column;} .ajak .ajak-foto{flex:1; position:relative; min-height:200px; height:auto; aspect-ratio:auto;} .ajak .ajak-foto>img{position:absolute; inset:0;} .ajak .ajak-inner{width:100%; max-width:none; padding:clamp(24px,4svh,40px) 44px;}
+}
+/* Laptop kecil: layar browsernya hanya ±650px */
+@media (min-width:1151px) and (min-height:600px) and (max-height:760px){
+  .kepala2{grid-template-columns:.8fr 1fr; margin-bottom:20px;} .about-body{margin-top:2px;} .about-body p{font-size:14.5px; line-height:1.5; margin-bottom:8px;}
+  .mitra{margin-top:14px;} .lg{height:34px;} .mt a{padding:4px 0;} .mitra>.mt-l{font-size:13px;}
+  .kg-foto{height:30svh; min-height:180px;} .kepala{margin-bottom:22px;} .kg p:last-of-type{margin-bottom:14px;}
+  .tw-item,.tw-item:first-child,.tw-item:last-child{padding:16px 0;} .faq-item summary{padding:10px 0;} .faq.panel{padding-top:calc(var(--bar) + 40px) !important;}
+  .jadwal .jadwal-baris{min-height:250px;} .ajak .ajak-foto{min-height:160px;}
+}
+/* Daftar laga: enam baris di desktop, tetap empat di HP, tablet, dan layar pendek */
+@media (max-width:1150px),(max-height:599px){.jadwal-baris .jb:nth-child(n+5){display:none;}}
+@media (min-width:1151px) and (min-height:600px) and (max-height:760px){.jadwal-baris .jb{padding-top:6px; padding-bottom:6px;}} /* enam laga */
+/* Klasemen ringkas di desktop: jumlah tim mengikuti ruang kartu (±39px per baris),
+   sisanya dibagi rata ke semua baris. HP dan tablet tetap 5 teratas + Barça. */
+@media (min-width:1151px) and (min-height:600px){.jadwal .kl:not([hidden]):not(.penuh){display:flex; flex-direction:column;} .jadwal .kl:not(.penuh) .kl-tabel{flex:1;} .kl-tabel thead tr{height:38px;} .jadwal .kl:not(.penuh) .kl-tabel td{padding-top:6px; padding-bottom:6px;}}
+@media (min-width:1151px) and (min-height:670px){.kl:not(.penuh) .kl-lebih:nth-child(-n+6){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+7) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:720px){.kl:not(.penuh) .kl-lebih:nth-child(-n+7){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+8) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:780px){.kl:not(.penuh) .kl-lebih:nth-child(-n+8){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+9) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:840px){.kl:not(.penuh) .kl-lebih:nth-child(-n+9){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+10) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:900px){.kl:not(.penuh) .kl-lebih:nth-child(-n+10){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+11) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:960px){.kl:not(.penuh) .kl-lebih:nth-child(-n+11){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+12) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:1010px){.kl:not(.penuh) .kl-lebih:nth-child(-n+12){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+13) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:1060px){.kl:not(.penuh) .kl-lebih:nth-child(-n+13){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+14) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:1100px){.kl:not(.penuh) .kl-lebih:nth-child(-n+14){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+15) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:1140px){.kl:not(.penuh) .kl-lebih:nth-child(-n+15){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+16) td{border-top:1px solid #D6DAE6;}}
+@media (min-width:1151px) and (min-height:1170px){.kl:not(.penuh) .kl-lebih:nth-child(-n+16){display:table-row;} .kl:not(.penuh) .kl-loncat:nth-child(-n+17) td{border-top:1px solid #D6DAE6;}}
+
+/* KARTU CONTOH di section aplikasi: salinan kartu dari ui_kartu.html (App IB).
+   Hanya tampil saat susunannya dua kolom; di HP tidak ada ruang kosongnya. */
+.kartu-contoh{display:none;}
+.kp{width:100%;aspect-ratio:1000/630;position:relative;container-type:inline-size;}
+.kp-muka{
+  --kp-dasar:#08122B; --kp-dasar-2:#0C1A3C;
+  position:absolute;inset:0;overflow:hidden;color:#fff;
+  border-radius:17px;border-radius:4.2cqw;
+  background:linear-gradient(103deg,var(--kp-dasar) 0%,var(--kp-dasar) 34%,var(--kp-dasar-2) 100%);
+  box-shadow:0 10px 26px -12px rgba(8,18,43,.5);
+}
+.kp-pita{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.kp-isi{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:12px 18px 17px;padding:2.9cqw 4.4cqw 4.3cqw;
+}
+.kp-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;gap:3cqw;}
+.kp-gembok{display:flex;align-items:center;min-width:0;}
+.kp-gembok-penya{gap:9px;gap:2.2cqw;}
+.kp-gembok-resmi{gap:6px;gap:1.4cqw;}
+.kp-logo{height:31px;height:7.8cqw;width:auto;display:block;flex:none;}
+.kp-gembok-penya .kp-logo{color:#D9203C;}
+.kp-penya-kecil{
+  font-size:9px;font-size:max(9px,2.1cqw);
+  font-weight:600;line-height:1.12;margin-bottom:.3cqw;
+}
+.kp-penya-besar{
+  font-family:'Familjen Grotesk',sans-serif;
+  font-size:17px;font-size:4.2cqw;font-weight:700;letter-spacing:-.014em;line-height:1;
+}
+.kp-resmi{font-size:9px;font-size:max(9px,1.8cqw);font-weight:700;line-height:1.3;}
+.kp-bawah{display:flex;flex-direction:column;gap:9px;gap:2.3cqw;}
+.kp-no{
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  font-size:24px;font-size:5.95cqw;
+  font-weight:400;letter-spacing:-.005em;line-height:1;font-variant-numeric:tabular-nums;
+}
+.kp-masa{display:flex;align-items:center;gap:6px;gap:1.6cqw;}
+.kp-cap{
+  font-size:8px;font-size:max(8px,1.35cqw);
+  font-weight:700;letter-spacing:.05em;line-height:1.2;
+  text-transform:uppercase;color:rgba(255,255,255,.85);
+}
+.kp-nilai{
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  font-size:13px;font-size:3.15cqw;
+  font-weight:400;line-height:1;font-variant-numeric:tabular-nums;
+}
+.kp-namabaris{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;gap:2.5cqw;}
+.kp-nama{
+  font-family:'Familjen Grotesk',sans-serif;
+  font-size:20px;font-size:5cqw;font-weight:700;letter-spacing:-.022em;line-height:1.05;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.kp-chip{
+  flex:none;display:inline-flex;align-items:center;
+  gap:3.4px;gap:.85cqw;
+  padding:4px 7px;padding:max(4px,.95cqw) max(7px,1.7cqw);
+  border-radius:99px;background:rgba(6,13,30,.88);
+  font-size:9.5px;font-size:max(9.5px,1.62cqw);
+  font-weight:700;white-space:nowrap;border:1px solid transparent;
+}
+.kp-chip svg{
+  width:11px;width:max(11px,1.9cqw);height:11px;height:max(11px,1.9cqw);
+  display:block;flex:none;
+}
+.kp-chip.hijau{border-color:rgba(70,224,175,.75);color:#6FE7C2;}
+@media (min-width:901px){
+  .kartu-contoh{display:block; position:relative; width:clamp(300px,min(38vw,62svh - 100px),540px); margin:clamp(34px,6svh,64px) 0 0 14px; transform:rotate(-5deg); transition:transform .6s cubic-bezier(.2,.75,.25,1);}
+  .kartu-contoh::before{content:""; position:absolute; inset:0; border-radius:4.2%/6.67%; background:var(--garnet); transform:rotate(9deg) translate(3%,2%); transition:transform .6s cubic-bezier(.2,.75,.25,1);}
+  .kartu-contoh .kp-muka{box-shadow:0 30px 50px -24px rgba(8,18,43,.55);}
+}
+@media (hover:hover){.kartu-contoh:hover{transform:rotate(-2deg);} .kartu-contoh:hover::before{transform:rotate(12deg) translate(5%,3%);}}
+@media (prefers-reduced-motion:reduce){.kartu-contoh,.kartu-contoh::before{transition:none;}}
+/* Daftar fitur setinggi kolom kiri, kutipan membesar di layar tinggi */
+@media (min-width:1151px) and (min-height:600px){.tawaran-grid{align-items:stretch;} .tawaran .tw-item{flex:1; align-items:center;} .tawaran .tw-nm{font-size:clamp(19px,2.5svh,24px);} .tawaran .tw-meta{font-size:clamp(14px,1.75svh,17px);}
+  .kata .kata-quote{font-size:clamp(30px,min(2.6vw,3.7svh),40px);}}
+/* FAQ: kartu Tanya Admin mengisi kolom kiri; daftar kanan setinggi kartu itu
+   dengan satu jawaban terbuka. Jawaban dibuka bergantian supaya tetap satu layar. */
+.faq-tanya{display:none;}
+@media (min-width:1151px) and (min-height:600px){
+  .faq.panel{--tf:min(calc(var(--layar) - var(--bar) - 2*max(60px,9.5svh)),620px); padding-top:calc(var(--bar) + (var(--layar) - var(--bar) - var(--tf))/2) !important;}
+  .faq-head{height:var(--tf); display:flex; flex-direction:column;}
+  .faq-tanya{display:flex; flex:1; min-height:0; flex-direction:column; justify-content:flex-end; align-items:flex-start; margin-top:clamp(22px,4.4svh,44px); padding:clamp(22px,4svh,36px); border-radius:28px; color:#fff; background:linear-gradient(90deg,#08122B 46%,rgba(8,18,43,0) 80%),#08122B url(foto/pita-kartu.svg) right center/auto 100% no-repeat;}
+  .faq-tanya b{font-size:clamp(22px,3.1svh,30px); font-weight:550; letter-spacing:-.03em; line-height:1.2; max-width:11em;}
+  .faq-tanya p{margin:8px 0 clamp(16px,2.6svh,24px); font-size:15px; line-height:1.5; color:rgba(255,255,255,.82); max-width:19em;}
+  .faq .faq-item summary{padding:0; min-height:calc((var(--tf) - 98px)/6); font-size:clamp(18px,2.2svh,21px);} .faq .faq-item p{margin-top:-6px;}
+}
+
+/* KUTIPAN: foto bertepi tegas di atas garnet, tanpa pudar ke putih */
+.kata.panel{background:var(--garnet);} .kata .kata-tanda{color:#fff; opacity:.55;} .kata .kata-quote,.kata .kata-who,.kata .kata-who b{color:#fff;}
+.kata .kata-foto{-webkit-mask-image:none; mask-image:none; object-position:60% 100%;} /* kutipan.jpg = tentang3.jpg tanpa lantai; tepi bawahnya jadi patokan */
+@media (min-width:901px){.kata .kata-foto{width:56%;} .kata .container>div{width:38%;}}
+@media (max-width:900px){.kata .kata-foto{margin-bottom:30px;}}
 </style>
 </head>
 <body>
@@ -1669,6 +1823,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
       
       <h2 data-en="Meet Indobarça Bali<br>— Community Hub">Kenalkan, Indobarça Bali<br>— Community Hub</h2>
 <a class="tbl navy" href="https://indobarcabali.id/app/"><span data-en="Open the App">Buka Aplikasi</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<div class="kartu-contoh" aria-hidden="true"><div class="kp"><div class="kp-muka"><svg class="kp-pita" viewBox="0 0 1000 630" preserveAspectRatio="none" aria-hidden="true"><defs><path id="kc-tepi" d="M74.64,174.45 C131.88,337.67 79.8,440.1 10.5,515.07 C40.02,729.16 136.26,825.33 318.55,841.07 L373.03,885.31" fill="none"></path><linearGradient id="kc-kabut" x1="0" y1="0" x2="1" y2="0"><stop offset="0.30" stop-color="var(--kp-dasar)" stop-opacity="1"></stop><stop offset="0.54" stop-color="var(--kp-dasar)" stop-opacity="0"></stop></linearGradient></defs><use href="#kc-tepi" stroke="rgb(12,24,54)" stroke-width="9" transform="translate(245,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(42,23,52)" stroke-width="10.3" transform="translate(337,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(73,22,51)" stroke-width="11.5" transform="translate(426.6,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(105,20,49)" stroke-width="12.8" transform="translate(513.7,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(136,19,47)" stroke-width="14" transform="translate(598.4,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(158,25,54)" stroke-width="15.3" transform="translate(680.7,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(179,32,61)" stroke-width="16.5" transform="translate(760.5,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(201,39,69)" stroke-width="17.8" transform="translate(838,-219.5) scale(1.3,1.0864)"></use><use href="#kc-tepi" stroke="rgb(222,46,76)" stroke-width="19" transform="translate(913,-219.5) scale(1.3,1.0864)"></use><rect width="1000" height="630" fill="url(#kc-kabut)"></rect></svg><div class="kp-isi"><div class="kp-atas"><div class="kp-gembok kp-gembok-penya"><svg class="kp-logo" viewBox="0 0 1632 1694" aria-hidden="true"><g transform="matrix(3.61,0,0,3.61,-7.36,-9.15)"><path d="M436.95,280.51C436.43,332.74 409.14,397.25 343.35,429.2C322.36,439.39 297.66,444.12 293.56,444.9C267.45,449.9 265.35,445.59 253.6,456.62C235.28,473.83 227.12,471.82 224.6,471.2C209.22,467.42 207.51,459.4 200.25,454.89C199.29,454.29 193.73,448.42 184.48,447.89C160.95,446.55 107.45,436.71 69.79,399.21C48.47,377.97 36.96,359.93 26.48,327.51C19.56,306.1 19.17,288 19.1,284.51C18.9,275.48 18.12,275.53 18.95,266.55C19.39,261.77 18.11,261.06 7.37,249.61C6.09,248.25 -3.92,234.79 7.31,221.34C14.96,212.17 44.5,171.53 46.09,141.48C49.55,76.17 8.72,68.37 25.88,41.8C39.09,21.33 44.15,19.33 46.46,18.41C59.24,13.35 59.52,20.69 86.52,22.32C91.6,22.63 91.49,23.13 96.5,23.12C137.07,22.99 156.76,-6.41 172.65,5.29C175.42,7.32 200,21.87 212.53,23.15C223.41,24.25 224.03,27.24 248.43,22.09C264.3,18.74 279.38,5.09 290.44,3.08C303.82,0.65 319.49,17.76 345.43,21.98C373.17,26.5 398,15.51 403.4,16.79C421.07,21.01 418.54,27.61 429.68,41.36C442.46,57.15 425.44,73.21 420.26,86.39C414.94,99.91 411.89,105.67 410.69,118.52C407.97,147.42 410.29,162.04 432.91,199.26C447.46,223.2 467.83,231.19 440.62,258.61C433.06,266.22 439.48,269.41 437.51,277.5C437.14,279 437.24,278.95 436.95,280.51ZM430.04,273.5C428.08,291.86 430.27,319.96 406.11,362.29C395.16,381.47 373.14,403.74 353.28,415.1C299.35,445.97 268.47,435.74 257.35,444.3C253.37,447.36 253.1,446.84 249.32,450.29C248.77,450.79 248.7,450.64 242.31,456.28C220.4,475.62 215.1,452.77 196.34,442.84C184.12,436.38 125.89,445.13 70.65,389.35C42.06,360.49 31.26,322.08 28.04,299.56C27.61,296.56 25.64,271.53 25.98,269.52C27.77,259.25 26.25,259.1 21.72,254.31C21.06,253.61 21.14,253.56 13.7,245.32C9.14,240.26 7.71,231.85 13.63,225.61C15.74,223.39 46.24,183.31 51.78,153.55C53.7,143.28 60.54,113.79 35.9,70.29C33.03,65.23 24.45,54.61 32.65,45.63C39.37,38.27 43.56,21.11 58.44,24.89C75.1,29.12 106.28,39.91 152.69,13.88C164.7,7.14 165.85,10.45 186.32,21.86C196.07,27.3 222.36,34.86 233.41,32.22C234.35,32 240.5,31.62 246.4,30.2C284.95,20.9 282.68,4.87 300.62,12.27C315.76,18.51 338.68,40.19 394.55,25.78C408.19,22.27 408.41,25.76 417.29,36.67C417.91,37.43 417.26,37.86 424.28,46.67C434.67,59.71 411.84,71.85 404.07,111.44C400.52,129.54 397.67,157.9 425.86,202.22C442.98,229.12 455.3,232.14 438.36,249.37C437.56,250.18 429.26,259.27 429.23,260.47C429.02,267.11 429.73,266.97 430.04,273.5Z" style="fill-rule:evenodd;fill:currentColor;fill-opacity:0.99;"></path></g><g transform="matrix(3.58,0,0,3.58,-0.71,-3.11)"><path d="M423.97,274.5C425.02,352.76 375.26,393.09 363.2,402.13C320.55,434.08 268.09,434.89 263.41,436.21C248.14,440.53 247.15,446.39 238.78,451.92C233.56,455.37 229.93,463.24 221.28,455.75C215.5,450.75 212.61,448.69 211.82,448.12C211.09,447.6 211.23,447.45 203.29,440.76C192.95,432.04 152.29,437.15 111.29,413.89C16.42,360.05 34.68,260.98 31.28,256.68C21.22,243.95 9.08,238.98 18.25,228.29C19.39,226.97 33.84,207 36,203.23C57.13,166.28 59.62,153.85 59.04,121.51C59.02,120.14 56.28,99.93 48.08,82.69C42.51,70.97 42,71.29 36.03,59.74C32.16,52.26 35.38,51.94 45.86,35.78C53.33,24.27 60.35,32.66 74.47,34C94.87,35.92 108.48,42.4 154.65,18.78C158.57,16.77 162.42,12.63 172.66,20.28C181.35,26.78 215.49,41.65 235.46,37.23C242.01,35.78 253.49,37.38 280.28,22.09C290.35,16.34 291.01,13.49 301.36,18.78C304.91,20.59 340.07,40.86 371.47,35.27C372.34,35.12 372.24,35.22 382.45,34.02C392.79,32.82 403.17,25.14 408.92,34.24C418.28,49.02 426.36,52.04 417.72,63.66C410.8,72.98 397.76,106.05 397.06,120.46C395.51,152.44 401.18,172.54 420.14,202.78C428.95,216.84 429.33,216.48 439.15,229.79C445.55,238.46 434.95,243.74 428.12,253.18C426.64,255.21 426.25,254.75 424.73,256.68C423.64,258.05 423.96,261.7 423.97,274.5ZM246.97,165.5C247.14,153.06 246.98,77.03 247.04,64.49C247.04,64.46 245.09,62.2 253.65,59.99C255.51,59.51 267.96,56.3 276.33,52.16C291.96,44.44 294.53,40.6 295.02,45.54C295.23,47.76 295.19,389.56 295.19,419.48C295.19,423.43 261.54,425.09 257.51,426.52C249.03,429.54 249.19,430.02 248.42,430.08C246.95,430.2 246.97,424.04 246.97,423.5L246.97,165.5ZM158.97,325.5C158.97,67.88 158.75,67.9 158.87,45.5C158.89,40.07 168.49,47.56 171.67,49.16C198.2,62.56 207.18,58.99 207.03,64.5C206.9,69.59 206.99,246.61 206.97,422.5C206.97,427.68 208.34,431.44 203.66,429.14C193.28,424.03 168.24,424.04 159.7,421.06C158.87,420.76 158.97,420.38 158.97,325.5ZM123.03,188.5C123.03,406.3 123.13,406.68 122.26,407.06C120.87,407.67 106.34,397.82 106.31,397.8C103.93,396.04 87.76,384.1 79.21,372.69C76.3,368.81 76.79,368.43 76.79,332.5C76.79,61.82 76.68,61.42 77.65,60.93C80.94,59.28 90.41,65.62 120.55,58.86C124.97,57.87 122.97,61.43 122.97,115.5C122.97,177.29 122.92,177.26 123.03,188.5ZM330.97,324.5C331.06,315.94 331.04,314.68 331.04,114.5C331.04,61.39 329.11,57.89 333.45,58.86C366.41,66.25 375.15,57.96 377.08,61.66C377.86,63.14 377.27,338.43 377.21,362.5C377.19,372.17 375.33,371.67 369.1,379.16C363.9,385.41 363.2,384.64 357.41,390.41C355.42,392.38 341.6,402.04 341.32,402.18C331.76,407.08 331.78,407.08 331.74,407.06C330.86,406.68 330.97,406.28 330.97,324.5Z" style="fill-rule:evenodd;fill:currentColor;fill-opacity:1;"></path></g></svg><div><div class="kp-penya-kecil">Penya Barcelonista</div><div class="kp-penya-besar">INDOBARÇA</div></div></div><div class="kp-gembok kp-gembok-resmi"><svg class="kp-logo" viewBox="0 0 142 144" aria-hidden="true"><g transform="translate(-111.8,-91)"><g transform="matrix(0.2,0,0,0.2,111.7,62.6)"><g transform="translate(2.5,13.6)"><g><path d="M 74.6,174.4 C 124.7,196.4 206.9,193.8 262.1,152.2 C 339.1,208.7 413.3,202.9 484.1,152.2 C 531.2,186.3 603.9,200.9 672,175.2 L 702.5,217.6 C 622.9,324 652.4,425.8 734.5,515.3 L 700,550.3 C 707.8,779.9 530,834.7 427.9,840.4 L 373,885.3 L 318.5,841.1 C 136.3,825.3 40,729.2 46,550.9 L 10.5,515.1 C 79.8,440.1 131.9,337.7 42.9,217.6 L 74.6,174.4 z" style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path><path d="m 78.8,546.3 586.5,0 c 15.4,162.3 -87.7,250 -244.5,258.6 l -99.6,0.3 C 171.2,794.3 59.4,715.1 78.8,546.3 z" style="fill:#004d98;fill-opacity:1;fill-rule:evenodd;stroke:none"></path><rect width="83.1" height="259.4" x="331.7" y="548.2" style="fill:#a50044;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><g transform="translate(-0.1,0)"><rect width="83.1" height="231.8" x="166.4" y="548.2" style="fill:#a50044;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><rect width="54.1" height="23.9" x="195.4" y="768.2" style="fill:#a50044;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect></g><g transform="translate(-0.1,0)"><rect width="83.1" height="231.8" x="496.2" y="548.2" style="fill:#a50044;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><rect width="54.1" height="23.9" x="496.2" y="768.2" style="fill:#a50044;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect></g><path d="M 370.5,228.1 L 370.5,458.5 L 90.5,460.5 L 119.4,349.6 L 83.4,216.9 L 260.6,194.2 L 370.5,228.1 z" style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path><path d="m 374.5,228.1 0,230.4 280,2 L 625.7,349.6 661.6,216.9 484.4,194.2 374.5,228.1 z" style="fill:#ffed02;fill-opacity:1;fill-rule:evenodd;stroke:none"></path><rect width="80.3" height="256.3" x="208.7" y="200.7" style="fill:#db0030;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><rect width="80.3" height="249.8" x="296.3" y="-370.5" transform="matrix(0,1,-1,0,0,0)" style="fill:#db0030;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><g transform="translate(-0.1,0)"><rect width="29.7" height="236.5" x="399.8" y="218.9" style="fill:#db0030;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><rect width="29.7" height="254" x="456.2" y="201.9" style="fill:#db0030;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><rect width="29.7" height="240.2" x="512.9" y="216.3" style="fill:#db0030;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect><rect width="29.7" height="231.2" x="569.1" y="225.1" style="fill:#db0030;fill-opacity:1;fill-rule:nonzero;stroke:none"></rect></g><path d="m 261.6,170.5 c -51.7,37.9 -133.5,41.9 -180.5,22.9 l -18.8,24.2 c 80.7,113.6 34.3,227.8 -29.7,297.8 l 29.5,31.2 C 50.1,717.8 150,816.8 325.6,826.9 l 47.6,39.8 47.5,-40.4 c 102.3,-1.8 281.6,-59.1 262.2,-280 l 29.6,-30.7 C 637.4,432.3 611.5,318.2 684.1,217.6 L 666.5,193.6 c -64.3,21.1 -137.8,9.4 -182,-22.6 -66.3,47.5 -150.6,52.4 -222.9,-0.5 z M 485.1,203 c 39.9,24.8 84,31.8 160,25.2 -38.1,65.8 -42.2,144.3 -8.5,220 l -527.4,-0.3 c 28.4,-67.7 34.9,-145.5 -9.6,-221.2 54.8,8 108.4,6.1 161.8,-23 C 333.8,246.2 408.3,246.9 485.1,203 z m -394.6,345.8 565.5,0 c 14.9,156.5 -84.6,241 -235.8,249.3 l -96.1,0.2 C 179.5,788 71.8,711.6 90.5,548.8 z" style="fill:#edbb00;fill-opacity:1;fill-rule:evenodd;stroke:#deb405;stroke-width:0.9px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path><path d="M 99,227.5 C 143.5,303.1 137,381 108.6,448.7 L 636,449 C 602.3,373.3 606.4,294.8 644.4,229 C 568.4,235.6 524.4,228.6 484.5,203.8 C 407.7,247.8 333.2,247 260.7,204.5 C 207.3,233.5 153.8,235.4 99,227.5 z" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 90.5,548.8 L 656,548.8 C 670.9,705.3 571.4,789.9 420.3,798.2 L 324.2,798.4 C 179.5,788 71.8,711.6 90.5,548.8 z" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 372.7,235.4 L 372.7,449.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:4;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><g><path d="m 391.6,656.7 a 57.4,57.4 0 1 1 -114.8,0 57.4,57.4 0 1 1 114.8,0 z" transform="matrix(1.3,0,0,1.3,-74,-209.2)" style="fill:#edbb00;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none;stroke-dashoffset:0"></path><g style="stroke-width:3.5;stroke-miterlimit:4;stroke-dasharray:none"><path d="M 329.4,608.2 C 320.5,640.9 314.9,673.1 340.8,688.6 C 358.9,699.4 371.1,677.3 374.5,668.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 302.7,701.8 C 317.8,701.1 325.7,699.9 335.4,685.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path></g><path d="M 373.9,669.3 C 389.1,660 402.6,664.5 408.9,687.9 C 423.7,682 438,693.4 441.7,704.9" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 409.2,687.9 C 398,715 368.4,727.6 326.9,731.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 373.9,670.5 C 364.6,661.9 350.2,652.1 371.1,627 C 362.2,615.7 359.8,604.7 371.4,594.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 450.3,675.4 C 436.7,651.2 404.9,617.8 371.1,626.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path></g></g><path d="M 266.3,461.9 L 266.3,462.2 L 252.3,462.2 L 252.3,489.3 L 252.3,504.7 L 252.3,534.8 L 267.4,534.8 L 267.4,504.7 L 289,504.7 L 289,489.3 L 267.4,489.3 L 267.4,477.5 L 304.6,477.5 L 304.6,461.9 L 266.3,461.9 z" style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:3.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"></path><path d="M 380.6,484.6 L 394.1,477.6 C 385.5,458.4 350.4,453 338.9,477.6 C 327,506.9 339.6,534.1 362.7,536.7 C 377.3,538.9 388.9,531.7 393.8,519 L 380.4,511.3 C 376.9,520.2 363.2,526.3 352.9,511.4 C 349.7,504.8 348.9,494.6 352.4,484.6 C 360.9,472.9 373.4,474.2 380.6,484.6 z" style="fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:0.2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"></path><path d="M 432.4,462.1 L 432.6,535.4 L 472.6,535.2 C 485.5,533.4 502.6,512.1 482.6,495.6 C 493.2,486.3 491.8,466.5 470.7,462.2 L 432.4,462.1 z M 447.7,476.5 L 467.6,476.5 C 476.3,479 473.7,487.4 467.9,488.8 L 447.7,488.8 L 447.7,476.5 z M 447.9,503.2 L 468.8,503.4 C 479.1,506.5 476.8,518.3 469.1,520.3 L 448,520.2 L 447.9,503.2 z" style="fill:#000000;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"></path></g></g></g></svg><div class="kp-resmi">Official FC Barcelona<br>Fansclub in Indonesia</div></div></div><div class="kp-bawah"><div class="kp-no">2182-0000-0000-0000</div><div class="kp-masa"><span class="kp-cap">Valid<br>thru</span><span class="kp-nilai">12/28</span></div><div class="kp-namabaris"><span class="kp-nama" data-en="Your Name">Nama Kamu</span><span class="kp-chip hijau"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg><span data-en="Active">Aktif</span></span></div></div></div></div></div></div>
     </div>
     <div class="tawaran-list">
       <div class="tw-item">
@@ -1702,7 +1857,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
     </div>
   </div>
 </section><section class="panel putih kata">
-  <img class="kata-foto" src="foto/tentang3.jpg" width="1000" height="1333" loading="lazy" alt="Anggota berkumpul di dalam ruangan bersama spanduk komunitas"><div class="container muncul"><div>
+  <img class="kata-foto" src="foto/kutipan.jpg" width="1000" height="1110" loading="lazy" alt="Anggota berkumpul di dalam ruangan bersama spanduk komunitas"><div class="container muncul"><div>
     <svg class="kata-tanda" width="46" height="34" viewBox="0 0 46 34" fill="currentColor" aria-hidden="true"><path d="M0 34V19C0 8 6 1 18 0v8c-5 1-8 4-8 9h8v17zM27 34V19C27 8 33 1 45 0v8c-5 1-8 4-8 9h8v17z"/></svg>
     <p class="kata-quote" data-en="Indobarça Bali is a place where we keep growing together, with plenty of sports events that suit everyone. And just as fun — the El Clásico watch party with IB Bali. You'll regret not joining!">Indobarça Bali adalah salah satu wadah untuk terus bisa bertumbuh bersama, karena menyediakan berbagai event olahraga yang pastinya cocok untuk semua kalangan. Dan tidak kalah serunya, ya Nobar El Clásico bareng IB Bali — nyesel kalau nggak gabung!</p>
     <div class="kata-who"><b>Usam</b> — Founder Indobarça Bali</div>
@@ -1712,6 +1867,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
     <div class="faq-head">
       
       <h2 data-en="Still Have Questions?">Masih Ada yang Ingin Ditanyakan?</h2>
+<div class="faq-tanya"><b data-en="Can't find your question here?">Pertanyaanmu belum ada di sini?</b><p data-en="Ask the IB Bali admin directly on WhatsApp.">Tanya langsung ke Admin IB Bali lewat WhatsApp.</p><a class="tbl putih" href="https://wa.me/6289683532476?text=Halo%20Admin%20IB%20Bali%2C%20saya%20mau%20bertanya." data-en-href="https://wa.me/6289683532476?text=Hi%20IB%20Bali%20Admin%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><span data-en="Ask the Admin">Tanya Admin</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="faq-list">
       <details class="faq-item">
@@ -1740,6 +1896,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
       </details>
     </div>
   </div>
+<script>if(matchMedia('(min-width:1151px) and (min-height:600px)').matches)document.querySelectorAll('.faq-item').forEach(function(d,i){d.name='faq';d.open=!i;});</script>
 </section><section class="panel gelap ajak">
   <div class="container muncul">
     <div class="ajak-photo"><span class="ajak-foto lensa"><img src="foto/ajak.jpg" width="2000" height="783" loading="lazy" alt="Anggota Indobarça Bali berfoto bersama di lapangan minisoccer Bali Sepak Bumi"></span>
@@ -1937,7 +2094,7 @@ h1,h2,.hk-judul{word-spacing:.09em;}
           return t && t > kini - MAAF;
         }).sort(function (a, b) {
           return Date.parse(a.utc) - Date.parse(b.utc);
-        }).slice(0, 5);
+        }).slice(0, 7);
         if (!daftar.length) { document.getElementById('hero-laga').hidden = true; return; }
         if (en()) daftar.forEach(function (p) { p.babak = String(p.babak || '').replace(/^(\d+) Besar$/, 'Round of $1').replace(/^Fase Liga/, 'League phase').replace(/^Perempat ?final/i, 'Quarter-final').replace(/^Semi ?final/i, 'Semi-final'); });
 

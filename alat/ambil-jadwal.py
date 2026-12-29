@@ -29,7 +29,7 @@ import urllib.request
 
 TIM = 81          # FC Barcelona
 LIGA = 'PD'       # Primera Division — termasuk paket gratis football-data.org
-JUMLAH = 5        # jumlah AKHIR yang ditulis ke jadwal.json
+JUMLAH = 7        # jumlah AKHIR yang ditulis ke jadwal.json
 CALON = 10        # kandidat internal sebelum digabung+diurut+dipotong ke JUMLAH
 AKAR = pathlib.Path(__file__).resolve().parent.parent
 TUJUAN = AKAR / 'jadwal.json'
