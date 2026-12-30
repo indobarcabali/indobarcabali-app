@@ -1486,8 +1486,8 @@ html:has(.laci[open]){overflow:hidden;}
 /* teks testimoni tidak menghalangi fotonya */
 .kata .container{pointer-events:none;} .kata .container>div{pointer-events:auto;}
 /* foto anggota: potongan dihitung dari lebar foto, jadi ruang di atas kepala sama di semua lebar layar */
-.k-foto>.lensa{height:auto; aspect-ratio:1/.86; max-height:228px;} .k-foto>.lensa>img{height:auto; margin-top:-44%;}
-@media (max-width:640px){.k-foto>.lensa{max-height:124px;}}
+.k-foto>.lensa{height:auto; min-height:0; aspect-ratio:1/.86;} /* tanpa max-height: Safari lalu ikut mengecilkan LEBAR dan foto tidak memenuhi kartu */ .k-foto>.lensa>img{height:auto; margin-top:-38%;}
+@media (max-width:640px){.k-foto>.lensa{height:124px; aspect-ratio:auto;}}
 
 /* pita atas solid, sewarna laci: saat laci dibuka kepala halaman tidak berubah */
 .minibar{background:var(--malam); -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:0; padding-bottom:1px;}
