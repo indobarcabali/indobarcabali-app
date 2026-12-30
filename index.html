@@ -31,8 +31,22 @@
 (function () {
   var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   var utama = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || /[?&]buka\b/.test(location.search);
-  if (utama && nav.type !== 'back_forward' && (!document.referrer || /[?&]buka\b/.test(location.search)) &&
+  if (utama && nav.type !== 'back_forward' && ((!document.referrer && nav.type !== 'reload') || /[?&]buka\b/.test(location.search)) &&
       Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('luncur');
+  else return;
+  new Image().src = '/aset/logo-besar.webp';
+  /* Pembuka penuh hanya pada bukaan pertama hari itu; selanjutnya singkat: lambang lalu langsung ekor, tanpa slogan. */
+  var uji = (/[?&]buka(=singkat)?/.exec(location.search) || 0), hari = new Date().toDateString(), singkat = !!uji[1];
+  if (!uji) try { singkat = localStorage.getItem('ib-pembuka') === hari; localStorage.setItem('ib-pembuka', hari); } catch (e) {}
+  if (singkat) document.documentElement.classList.add('singkat');
+  /* Android menampilkan ikonnya sendiri dulu: lambang 174 px di tengah layar penuh (diukur dari rekaman). Lambang pembuka
+     mulai di titik dan ukuran yang sama lalu mengecil, jadi terlihat satu lambang. 96 = dua kali bilah tiga tombol (48). */
+  if (/Android/.test(navigator.userAgent)) {
+    var akar = document.documentElement, bilah = screen.height - innerHeight;
+    akar.classList.add('ikon');
+    akar.style.setProperty('--besar', 174 / (.28 * Math.min(innerWidth, innerHeight)));
+    akar.style.setProperty('--geser', (bilah > 75 && bilah < 130 ? (96 - bilah) / 2 : -9.5) + 'px');
+  }
 })();
 /* Dipasang di <head>, bukan di akhir <body>: kelasnya harus sudah menempel
    sebelum peramban menggambar apa pun, kalau tidak isi halaman sempat
@@ -357,8 +371,9 @@ if ('serviceWorker' in navigator) {
   /* Logo (28vmin) + slogan satu baris = satu kelompok di tengah layar. Slogan turun dari tepi bawah logo; tepi atasnya gradasi, bukan garis potong. */
   .buka-teks{position:absolute;left:0;right:0;top:calc(50lvh + 7.5vmin);padding-top:3.5vmin;overflow:hidden;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 3.5vmin);mask-image:linear-gradient(transparent,#000 3.5vmin);}
   .buka-teks span{display:block;font:600 5vmin/1.5 'Familjen Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#fff;transform:translateY(-11.2vmin);}
-  .buka-logo,.buka-teks span{transition:translate 1s cubic-bezier(.7,0,.25,1),transform 1s cubic-bezier(.7,0,.25,1);}   /* ease-in: berangkat pelan, mendarat lembut; keduanya selesai bersamaan */
-  html.buka-judul .buka-logo{translate:0 -6.5vmin;} html.buka-judul .buka-teks span{transform:none;}
+  .buka-logo,.buka-teks span{transition:translate 1s cubic-bezier(.7,0,.25,1),scale 1s cubic-bezier(.7,0,.25,1),transform 1s cubic-bezier(.7,0,.25,1);}   /* ease-in: berangkat pelan, mendarat lembut; keduanya selesai bersamaan */
+  .buka .buka-logo{background-image:url(aset/logo-besar.webp);} html.ikon .buka-logo{opacity:1;animation:none;translate:0 var(--geser);scale:var(--besar);}
+  html.buka-judul .buka-logo{translate:0 -6.5vmin;scale:1;} html.buka-judul .buka-teks span{transform:none;}
 
   .tirai{
     position:fixed; inset:0; z-index:100; background:#0A0E22;
@@ -1739,17 +1754,21 @@ function ekorLambang(lap, isi) {
 (function () {
   var akar = document.documentElement, buka = document.getElementById('buka');
   if (!akar.classList.contains('luncur')) return buka.remove();
-  var logo = new Image(); logo.src = 'aset/logo.png';
+  var logo = new Image(); logo.src = '/aset/logo-besar.webp';
   function nanti(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function siap(janji, batas) { return Promise.race([Promise.resolve(janji).catch(function () {}), nanti(batas)]); }
   siap(logo.decode(), 1200).then(function () {
     akar.classList.add('buka-mulai');
-    return Promise.all([nanti(900), siap(document.fonts.load("600 20px 'Familjen Grotesk'"), 1500)]);
-  }).then(function () { akar.classList.add('buka-judul'); return nanti(2200); }).then(function tunggu() {
+    var ikon = akar.classList.contains('ikon');
+    if (akar.classList.contains('singkat')) return nanti(ikon ? 150 : 450);
+    return Promise.all([nanti(ikon ? 650 : 900), siap(document.fonts.load("600 20px 'Familjen Grotesk'"), 1500)]).then(function () {
+      akar.classList.add('buka-judul'); return nanti(1650);   // 1 dtk gerak + 0,65 dtk diam; slogan terbaca sekitar 1,2 dtk
+    });
+  }).then(function tunggu() {
     if (akar.classList.contains('memuat')) return requestAnimationFrame(tunggu);
     akar.classList.add('buka-jalan');
     ekorLambang(buka.querySelector('.lap'), buka.querySelector('.buka-dasar'));
-    setTimeout(function () { akar.classList.remove('luncur', 'buka-mulai', 'buka-judul', 'buka-jalan'); buka.remove(); }, 1410);
+    setTimeout(function () { akar.classList.remove('luncur', 'ikon', 'singkat', 'buka-mulai', 'buka-judul', 'buka-jalan'); buka.remove(); }, 1410);
   });
 })();
 </script>
