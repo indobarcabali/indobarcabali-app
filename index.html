@@ -372,7 +372,11 @@ if ('serviceWorker' in navigator) {
   .buka-teks{position:absolute;left:0;right:0;top:calc(50lvh + 7.5vmin);padding-top:3.5vmin;overflow:hidden;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 3.5vmin);mask-image:linear-gradient(transparent,#000 3.5vmin);}
   .buka-teks span{display:block;font:600 5vmin/1.5 'Familjen Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#fff;transform:translateY(-11.2vmin);}
   .buka-logo,.buka-teks span{transition:translate 1s cubic-bezier(.7,0,.25,1),scale 1s cubic-bezier(.7,0,.25,1),transform 1s cubic-bezier(.7,0,.25,1);}   /* ease-in: berangkat pelan, mendarat lembut; keduanya selesai bersamaan */
-  .buka .buka-logo{background-image:url(aset/logo-besar.webp);} html.ikon .buka-logo{opacity:1;animation:none;translate:0 var(--geser);scale:tan(atan2(174px,28vmin));}   /* dihitung CSS: saat aplikasi baru dibuka, innerWidth di skrip bisa belum siap */
+  .buka .buka-logo{background:none;} .buka-logo::after{content:'';position:absolute;inset:0;border-radius:50%;background:url(aset/logo-besar.webp) center/cover;}
+  /* Android: kotak garnet di belakang lambang, sama dengan ikon yang baru saja ditampilkan Android (208,6 : 174 px), lalu menutup jadi lambang bulat. */
+  html.ikon .buka-logo::before{content:'';position:absolute;inset:-9.95%;border-radius:41%;background:linear-gradient(135deg,#8D0026,#560124,#8D0026);transition:transform .6s cubic-bezier(.7,0,.25,1),border-radius .6s cubic-bezier(.7,0,.25,1);}
+  html.singkat.buka-mulai .buka-logo::before{transition-delay:.15s;} html.buka-judul .buka-logo::before,html.singkat.buka-mulai .buka-logo::before{transform:scale(.82);border-radius:50%;}
+  html.ikon .buka-logo{opacity:1;animation:none;translate:0 var(--geser);scale:tan(atan2(174px,28vmin));}   /* dihitung CSS: saat aplikasi baru dibuka, innerWidth di skrip bisa belum siap */
   html.ikon:not(.buka-judul) .buka-logo{transition:none;}
   html.buka-judul .buka-logo{translate:0 -6.5vmin;scale:1;} html.buka-judul .buka-teks span{transform:none;}
 
@@ -1732,16 +1736,16 @@ html.tunda .store.dekat .store-poster::after{animation:foto-masuk .45s ease;}
    lambang; sisinya diteruskan lurus ke atas supaya layar tinggi tetap tertutup. */
 function ekorLambang(lap, isi) {
   var L = lap.clientWidth, T = lap.clientHeight, s = L / 580, aman = parseFloat(getComputedStyle(lap).paddingTop) || 0;   // aman = tinggi poni iPhone
-  var tebal = 38 * s + aman, puncak = Math.max(tebal, .21 * L), mulai = .52, total = 1.35, jauh = T + 180 * s;
+  var intip = Math.min(.26 * L, .24 * T), pita = Math.min(intip, .21 * L), mulai = .85, total = 1.8, jauh = T + 180 * s;   // intip: lengkungan bawah lambang terlihat, tanpa menutupi logo di laptop
   function garis(ujung) {
     return 'M700,-9999 L700,550.3 C707.8,779.9 530,834.7 427.9,840.4 L373,885.3 L318.5,841.1 C136.3,825.3 40,729.2 46,550.9 L46,-9999 Z'
       .replace(/(-?[\d.]+),(-?[\d.]+)/g, function (m, x, y) { return ((x - 373) * s + L / 2).toFixed(1) + ',' + ((y - 885.3) * s + ujung).toFixed(1); });
   }
-  function maju(t) { var u = Math.min(1, Math.max(0, (t - mulai) / .8)); return u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; }
+  function maju(t) { var u = Math.min(1, Math.max(0, (t - mulai) / .95)); return u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); }
   function jendela(t) { return jauh * maju(t); }                                               // ujung layar berikutnya
   function ekor(t) {                                                                          // ujung ekor garnet, selalu di depan
-    if (t < .3) return tebal - 1.05 * tebal * Math.pow(1 - t / .3, 3);
-    return jendela(t) + tebal + (puncak - tebal) * Math.sin(Math.PI * maju(t));
+    if (t < .6) return (intip + aman) * (1 - 1.05 * Math.pow(1 - t / .6, 3));
+    return jendela(t) + aman + intip - (intip - pita) * maju(t);
   }
   function jalan(el, buat) {
     var k = [];
@@ -1764,15 +1768,15 @@ function ekorLambang(lap, isi) {
   siap(logo.decode(), 1200).then(function () {
     akar.classList.add('buka-mulai');
     var ikon = akar.classList.contains('ikon');
-    if (akar.classList.contains('singkat')) return nanti(ikon ? 150 : 450);
+    if (akar.classList.contains('singkat')) return nanti(350);
     return Promise.all([nanti(ikon ? 650 : 900), siap(document.fonts.load("600 20px 'Familjen Grotesk'"), 1500)]).then(function () {
-      akar.classList.add('buka-judul'); return nanti(1650);   // 1 dtk gerak + 0,65 dtk diam; slogan terbaca sekitar 1,2 dtk
+      akar.classList.add('buka-judul'); return nanti(1400);   // 1 dtk gerak + 0,4 dtk diam; slogan masih terbaca selama ekor mengintip
     });
   }).then(function tunggu() {
     if (akar.classList.contains('memuat')) return requestAnimationFrame(tunggu);
     akar.classList.add('buka-jalan');
     ekorLambang(buka.querySelector('.lap'), buka.querySelector('.buka-dasar'));
-    setTimeout(beres, 1410);
+    setTimeout(beres, 1860);
   }).catch(beres);
 })();
 </script>
