@@ -222,6 +222,16 @@
   /* Jalan keluar, muncul hanya bila aplikasi tak selesai dimuat dalam 12 detik.
      Tanpa ini, iframe yang gagal memuat menyisakan layar biru tanpa penjelasan
      dan tanpa cara keluar. */
+
+  /* Dari landing: landing meredup ke navy, baru layar loading muncul di tempatnya. Hanya opasitas, jadi sama di Safari dan Chrome.
+     Bukan bentuk lambang: di Safari potongan layar dan pitanya tidak selalu serempak, muncul serpihan. */
+  @view-transition{navigation:auto;}
+  @media (prefers-reduced-motion:reduce){@view-transition{navigation:none;}}
+  ::view-transition{background:#0A0E22;}
+  ::view-transition-old(*){animation:redup .3s ease-in both;mix-blend-mode:normal;}
+  ::view-transition-new(*){animation:redup .45s ease-out .28s both reverse;mix-blend-mode:normal;}
+  @keyframes redup{to{opacity:0;}}
+
   #darurat{
     position:fixed;bottom:calc(24px + env(safe-area-inset-bottom, 0px));left:0;right:0;
     z-index:3;text-align:center;font-family:system-ui,-apple-system,sans-serif;
@@ -244,7 +254,7 @@
     <!-- Penanda versi halaman pembungkus. Naikkan angkanya setiap kali berkas
          ini diubah: menjawab "yang tampil ini versi baru atau cache lama?".
          Diberi label dan diletakkan di bawah supaya anggota tidak bingung. -->
-    <div class="versi">versi halaman R20</div>
+    <div class="versi">versi halaman R21</div>
   </div>
 </div>
 

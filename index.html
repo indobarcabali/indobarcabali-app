@@ -26,6 +26,14 @@
 <link rel="preload" as="image" href="/foto/hero-hp.jpg" media="(max-width:480px)" fetchpriority="high">
 <link rel="preload" as="image" href="/foto/hero.jpg" media="(min-width:480.02px)" fetchpriority="high">
 <script>
+/* Dibuka dari layar utama: pembuka (logo, slogan, ekor lambang). ?buka memutarnya di peramban biasa untuk uji.
+   Hanya peluncuran baru; kembali dari /app atau muat ulang tidak mengulanginya. */
+(function () {
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  var utama = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || /[?&]buka\b/.test(location.search);
+  if (utama && nav.type !== 'back_forward' && (!document.referrer || /[?&]buka\b/.test(location.search)) &&
+      Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('luncur');
+})();
 /* Dipasang di <head>, bukan di akhir <body>: kelasnya harus sudah menempel
    sebelum peramban menggambar apa pun, kalau tidak isi halaman sempat
    terlihat lebih dulu dan selubungnya justru menambah kedipan. */
@@ -337,6 +345,20 @@ if ('serviceWorker' in navigator) {
   }
   html.memuat .selubung{opacity:1; visibility:visible; transition:none;}
   @media (prefers-reduced-motion:reduce){ .selubung{transition:none;} }
+
+  /* ===== Pembuka dari layar utama: ekor lambang garnet meluncur turun, landing terbuka di dalamnya ===== */
+  .buka{display:none;} html.luncur .selubung{display:none;} html.luncur .buka{display:block;position:fixed;left:0;right:0;top:0;height:100lvh;z-index:200;}
+  .buka-dasar{position:absolute;inset:0;background:#0A0E22;}
+  .buka-logo{position:absolute;left:50%;top:50%;width:28vmin;height:28vmin;margin:-14vmin 0 0 -14vmin;border-radius:50%;}
+  .lap{position:absolute;inset:0;overflow:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);} .lap i{position:absolute;inset:0;visibility:hidden;background:#A5123A;}
+
+  /* Pembuka: logo muncul di tengah, naik, slogan meluncur turun dari baliknya, lalu ekor lambang membuka landing. */
+  .buka-logo{top:50lvh;z-index:1;opacity:0;} html.buka-mulai .buka-logo{animation:logo-muncul .5s ease both;} @keyframes logo-muncul{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:none;}}
+  /* Logo (28vmin) + slogan satu baris = satu kelompok di tengah layar. Slogan turun dari tepi bawah logo; tepi atasnya gradasi, bukan garis potong. */
+  .buka-teks{position:absolute;left:0;right:0;top:calc(50lvh + 7.5vmin);padding-top:3.5vmin;overflow:hidden;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 3.5vmin);mask-image:linear-gradient(transparent,#000 3.5vmin);}
+  .buka-teks span{display:block;font:600 5vmin/1.5 'Familjen Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#fff;transform:translateY(-11.2vmin);}
+  .buka-logo,.buka-teks span{transition:translate 1s cubic-bezier(.7,0,.25,1),transform 1s cubic-bezier(.7,0,.25,1);}   /* ease-in: berangkat pelan, mendarat lembut; keduanya selesai bersamaan */
+  html.buka-judul .buka-logo{translate:0 -6.5vmin;} html.buka-judul .buka-teks span{transform:none;}
 
   .tirai{
     position:fixed; inset:0; z-index:100; background:#0A0E22;
@@ -1687,6 +1709,51 @@ html.tunda .store.dekat .store-poster::after{animation:foto-masuk .45s ease;}
 <body>
 
 <div class="selubung" aria-hidden="true"></div>
+<div class="buka" id="buka" aria-hidden="true"><div class="buka-dasar"><div class="buka-logo ib-logo"></div><div class="buka-teks"><span>Més Que Un Comunitat</span></div></div><div class="lap"><i></i></div></div>
+<script>
+/* Meniru intro video FC Barcelona: ekor mengintip, diam sebentar, lalu meluncur; landing terbuka di dalam lambang kedua
+   yang menyusul. Ukuran ikut LEBAR layar (580 satuan lambang), jadi sebanding di HP dan laptop. Hanya bagian bawah
+   lambang; sisinya diteruskan lurus ke atas supaya layar tinggi tetap tertutup. */
+function ekorLambang(lap, isi) {
+  var L = lap.clientWidth, T = lap.clientHeight, s = L / 580, aman = parseFloat(getComputedStyle(lap).paddingTop) || 0;   // aman = tinggi poni iPhone
+  var tebal = 38 * s + aman, puncak = Math.max(tebal, .21 * L), mulai = .52, total = 1.35, jauh = T + 180 * s;
+  function garis(ujung) {
+    return 'M700,-9999 L700,550.3 C707.8,779.9 530,834.7 427.9,840.4 L373,885.3 L318.5,841.1 C136.3,825.3 40,729.2 46,550.9 L46,-9999 Z'
+      .replace(/(-?[\d.]+),(-?[\d.]+)/g, function (m, x, y) { return ((x - 373) * s + L / 2).toFixed(1) + ',' + ((y - 885.3) * s + ujung).toFixed(1); });
+  }
+  function maju(t) { var u = Math.min(1, Math.max(0, (t - mulai) / .8)); return u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2; }
+  function jendela(t) { return jauh * maju(t); }                                               // ujung layar berikutnya
+  function ekor(t) {                                                                          // ujung ekor garnet, selalu di depan
+    if (t < .3) return tebal - 1.05 * tebal * Math.pow(1 - t / .3, 3);
+    return jendela(t) + tebal + (puncak - tebal) * Math.sin(Math.PI * maju(t));
+  }
+  function jalan(el, buat) {
+    var k = [];
+    for (var i = 0, n = Math.round(total * 60); i <= n; i++) k.push({ visibility: 'visible', clipPath: buat(i / 60) });
+    return el.animate(k, { duration: total * 1000, fill: 'both' });
+  }
+  var layar = 'M-9,-9 L' + (L + 9) + ',-9 L' + (L + 9) + ',' + (T + 9) + ' L-9,' + (T + 9) + ' Z ';
+  jalan(isi, function (t) { return "path(evenodd, '" + layar + garis(jendela(t)) + "')"; });
+  jalan(lap.querySelector('i'), function (t) { return "path(evenodd, '" + garis(ekor(t)) + ' ' + garis(jendela(t)) + "')"; });
+}
+(function () {
+  var akar = document.documentElement, buka = document.getElementById('buka');
+  if (!akar.classList.contains('luncur')) return buka.remove();
+  var logo = new Image(); logo.src = 'aset/logo.png';
+  function nanti(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function siap(janji, batas) { return Promise.race([Promise.resolve(janji).catch(function () {}), nanti(batas)]); }
+  siap(logo.decode(), 1200).then(function () {
+    akar.classList.add('buka-mulai');
+    return Promise.all([nanti(900), siap(document.fonts.load("600 20px 'Familjen Grotesk'"), 1500)]);
+  }).then(function () { akar.classList.add('buka-judul'); return nanti(2200); }).then(function tunggu() {
+    if (akar.classList.contains('memuat')) return requestAnimationFrame(tunggu);
+    akar.classList.add('buka-jalan');
+    ekorLambang(buka.querySelector('.lap'), buka.querySelector('.buka-dasar'));
+    setTimeout(function () { akar.classList.remove('luncur', 'buka-mulai', 'buka-judul', 'buka-jalan'); buka.remove(); }, 1410);
+  });
+})();
+</script>
+
 <div class="tirai" id="tirai" aria-hidden="true"></div>
 <div class="tarik" id="tarik" aria-hidden="true">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -2455,6 +2522,8 @@ html.tunda .store.dekat .store-poster::after{animation:foto-masuk .45s ease;}
 
   // ============ Perpindahan halus ke aplikasi ============
   var tirai = document.getElementById('tirai');
+  var jamTirai, ditandai = [];
+  function tandai(el, nama) { el.style.viewTransitionName = nama; ditandai.push(el); }
   var keApp = /\/\/[^/]*indobarcabali\.id\/app(\/|$|\?|#)/;
   if (tirai) {
     document.querySelectorAll('a[href]').forEach(function (a) {
@@ -2467,14 +2536,23 @@ html.tunda .store.dekat .store-poster::after{animation:foto-masuk .45s ease;}
         // menahan klik lalu pindah lewat JavaScript 240ms kemudian. Di aplikasi
         // layar utama iOS, perpindahan tertunda itu tak lagi dihitung sebagai
         // ketukan pengguna dan /app terbuka di lembar Safari (tombol Done).
-        tirai.classList.add('on');
+        // Peramban dengan transisi lintas halaman: animasinya diatur /app.
+        // Tirai gelap hanya untuk peramban lama, atau bila /app lambat datang.
+        if (!('onpagereveal' in window)) return tirai.classList.add('on');
+        tandai(document.getElementById('minibar'), 'none');   // menyatu dengan halamannya
+        jamTirai = setTimeout(function () { tirai.classList.add('on'); }, 700);
       });
     });
     // Menekan tombol kembali dari aplikasi bisa memulihkan halaman ini dari
     // cache dengan tirai MASIH menutup — layar akan gelap total dan terlihat
     // seperti halaman gagal dimuat. Karena itu tirainya selalu dibuka lagi
     // setiap halaman ditampilkan, bukan cuma saat dimuat pertama kali.
-    window.addEventListener('pageshow', function () { tirai.classList.remove('on'); });
+    window.addEventListener('pageshow', function () {
+      clearTimeout(jamTirai); tirai.classList.remove('on');
+      ditandai.splice(0).forEach(function (el) { el.style.viewTransitionName = ''; });
+    });
+    // /app diunduh lebih dulu saat halaman menganggur, supaya ketukan langsung berpindah.
+    window.addEventListener('load', function () { setTimeout(function () { fetch('/app/').catch(function () {}); }, 1500); });
   }
 
   // ============ Pantulan & tarik untuk muat ulang ============
