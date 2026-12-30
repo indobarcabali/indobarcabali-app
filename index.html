@@ -32,7 +32,8 @@
   var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   var utama = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || /[?&]buka\b/.test(location.search);
   if (utama && nav.type !== 'back_forward' && ((!document.referrer && nav.type !== 'reload') || /[?&]buka\b/.test(location.search)) &&
-      Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('luncur');
+      Element.prototype.animate && window.CSS && CSS.supports('scale', 'tan(atan2(1px,1px))') &&   // peramban lama: tanpa pembuka, langsung landing
+      !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('luncur');
   else return;
   new Image().src = '/aset/logo-besar.webp';
   /* Pembuka penuh hanya pada bukaan pertama hari itu; selanjutnya singkat: lambang lalu langsung ekor, tanpa slogan. */
@@ -44,8 +45,7 @@
   if (/Android/.test(navigator.userAgent)) {
     var akar = document.documentElement, bilah = screen.height - innerHeight;
     akar.classList.add('ikon');
-    akar.style.setProperty('--besar', 174 / (.28 * Math.min(innerWidth, innerHeight)));
-    akar.style.setProperty('--geser', (bilah > 75 && bilah < 130 ? (96 - bilah) / 2 : -9.5) + 'px');
+    akar.style.setProperty('--geser', (bilah > 80 && bilah < 130 ? (96 - bilah) / 2 : -9.5) + 'px');
   }
 })();
 /* Dipasang di <head>, bukan di akhir <body>: kelasnya harus sudah menempel
@@ -361,7 +361,7 @@ if ('serviceWorker' in navigator) {
   @media (prefers-reduced-motion:reduce){ .selubung{transition:none;} }
 
   /* ===== Pembuka dari layar utama: ekor lambang garnet meluncur turun, landing terbuka di dalamnya ===== */
-  .buka{display:none;} html.luncur .selubung{display:none;} html.luncur .buka{display:block;position:fixed;left:0;right:0;top:0;height:100lvh;z-index:200;}
+  .buka{display:none;touch-action:none;} html.luncur .selubung{display:none;} html.luncur .buka{display:block;position:fixed;left:0;right:0;top:0;height:100lvh;z-index:200;}
   .buka-dasar{position:absolute;inset:0;background:#0A0E22;}
   .buka-logo{position:absolute;left:50%;top:50%;width:28vmin;height:28vmin;margin:-14vmin 0 0 -14vmin;border-radius:50%;}
   .lap{position:absolute;inset:0;overflow:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);} .lap i{position:absolute;inset:0;visibility:hidden;background:#A5123A;}
@@ -372,7 +372,8 @@ if ('serviceWorker' in navigator) {
   .buka-teks{position:absolute;left:0;right:0;top:calc(50lvh + 7.5vmin);padding-top:3.5vmin;overflow:hidden;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 3.5vmin);mask-image:linear-gradient(transparent,#000 3.5vmin);}
   .buka-teks span{display:block;font:600 5vmin/1.5 'Familjen Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:#fff;transform:translateY(-11.2vmin);}
   .buka-logo,.buka-teks span{transition:translate 1s cubic-bezier(.7,0,.25,1),scale 1s cubic-bezier(.7,0,.25,1),transform 1s cubic-bezier(.7,0,.25,1);}   /* ease-in: berangkat pelan, mendarat lembut; keduanya selesai bersamaan */
-  .buka .buka-logo{background-image:url(aset/logo-besar.webp);} html.ikon .buka-logo{opacity:1;animation:none;translate:0 var(--geser);scale:var(--besar);}
+  .buka .buka-logo{background-image:url(aset/logo-besar.webp);} html.ikon .buka-logo{opacity:1;animation:none;translate:0 var(--geser);scale:tan(atan2(174px,28vmin));}   /* dihitung CSS: saat aplikasi baru dibuka, innerWidth di skrip bisa belum siap */
+  html.ikon:not(.buka-judul) .buka-logo{transition:none;}
   html.buka-judul .buka-logo{translate:0 -6.5vmin;scale:1;} html.buka-judul .buka-teks span{transform:none;}
 
   .tirai{
@@ -1757,6 +1758,9 @@ function ekorLambang(lap, isi) {
   var logo = new Image(); logo.src = '/aset/logo-besar.webp';
   function nanti(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function siap(janji, batas) { return Promise.race([Promise.resolve(janji).catch(function () {}), nanti(batas)]); }
+  // Apa pun yang gagal, landing tetap terbuka: dibereskan saat galat, dan paling lambat 7 detik.
+  function beres() { akar.classList.remove('luncur', 'ikon', 'singkat', 'buka-mulai', 'buka-judul', 'buka-jalan'); buka.remove(); }
+  setTimeout(beres, 7000);
   siap(logo.decode(), 1200).then(function () {
     akar.classList.add('buka-mulai');
     var ikon = akar.classList.contains('ikon');
@@ -1768,8 +1772,8 @@ function ekorLambang(lap, isi) {
     if (akar.classList.contains('memuat')) return requestAnimationFrame(tunggu);
     akar.classList.add('buka-jalan');
     ekorLambang(buka.querySelector('.lap'), buka.querySelector('.buka-dasar'));
-    setTimeout(function () { akar.classList.remove('luncur', 'ikon', 'singkat', 'buka-mulai', 'buka-judul', 'buka-jalan'); buka.remove(); }, 1410);
-  });
+    setTimeout(beres, 1410);
+  }).catch(beres);
 })();
 </script>
 
