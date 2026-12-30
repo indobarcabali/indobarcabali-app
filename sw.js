@@ -16,7 +16,7 @@
 
    Menaikkan VERSI memaksa seluruh isi tersimpan dibuang dan diambil ulang.
 */
-const VERSI = 'ib-46';
+const VERSI = 'ib-47';
 const INTI = 'inti-' + VERSI;   // kerangka: yang dibutuhkan layar pertama
 const ISI = 'isi-' + VERSI;     // foto dan lambang yang menyusul belakangan
 
@@ -29,7 +29,6 @@ const KERANGKA = [
   '/aset/fg.woff2',
   '/aset/jakarta.woff2',
   '/aset/logo.png',
-  '/aset/logo-besar.webp',
   '/foto/hero-hp.jpg',
 ];
 
