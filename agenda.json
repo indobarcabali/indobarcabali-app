@@ -1,5 +1,5 @@
 {
- "diperbarui": "2027-01-02T01:16:31",
+ "diperbarui": "2027-01-02T07:28:07",
  "agenda": [
   {
    "judul": "Futsal Fun Match",
@@ -24,13 +24,13 @@
    "lokasi": "Bali Sepak Bumi 3.0",
    "biaya": 0,
    "kuota": 0,
-   "terdaftar": 0,
+   "terdaftar": 2,
    "sisaKuota": null
   },
   {
    "judul": "Friendly Minisoccer - IB Bali vs Sahabat FFB",
    "kategori": "Minisoccer",
-   "status": "Open",
+   "status": "Coming Soon",
    "tanggal": "2027-01-30",
    "jamMulai": "19:00",
    "jamSelesai": "21:00",
