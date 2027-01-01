@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-31T13:59:47",
+ "diperbarui": "2027-01-02T01:16:31",
  "agenda": [
   {
    "judul": "Futsal Fun Match",
@@ -15,9 +15,22 @@
    "sisaKuota": null
   },
   {
+   "judul": "Internal Minisoccer",
+   "kategori": "Minisoccer",
+   "status": "Open",
+   "tanggal": "2027-01-14",
+   "jamMulai": "19:45",
+   "jamSelesai": "22:00",
+   "lokasi": "Bali Sepak Bumi 3.0",
+   "biaya": 0,
+   "kuota": 0,
+   "terdaftar": 0,
+   "sisaKuota": null
+  },
+  {
    "judul": "Friendly Minisoccer - IB Bali vs Sahabat FFB",
    "kategori": "Minisoccer",
-   "status": "Coming Soon",
+   "status": "Open",
    "tanggal": "2027-01-30",
    "jamMulai": "19:00",
    "jamSelesai": "21:00",
@@ -28,13 +41,13 @@
    "sisaKuota": null
   },
   {
-   "judul": "Supercopa de Indobarça Bali 2027 - Special 15th Anniversary",
+   "judul": "Supercopa de Indobarça Bali - Special 15th Anniversary",
    "kategori": "Minisoccer",
    "status": "Coming Soon",
-   "tanggal": "2027-02-05",
+   "tanggal": "2027-04-02",
    "jamMulai": "",
    "jamSelesai": "",
-   "lokasi": "",
+   "lokasi": "Lap. Bali Sepak Bumi 1.0",
    "biaya": 0,
    "kuota": 0,
    "terdaftar": 0,
