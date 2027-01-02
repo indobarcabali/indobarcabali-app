@@ -717,7 +717,7 @@ if ('serviceWorker' in navigator) {
   /* <24 jam lagi: pil berubah merah. Sedang berlangsung: merah paling terang
      di file ini (var(--red), bukan --red-700) — satu-satunya keadaan yang
      memang layak paling menonjol dari semua warna di kartu ini. */
-  .jh-mundur.mendesak{background:var(--red-700);}
+  .jh-mundur.mendesak{background:var(--garnet);}
   .jh-mundur.langsung{background:var(--red);}
   @media (prefers-reduced-motion:reduce){ .jh-mundur{transition:background .3s ease;} }
   .jh-jam{
@@ -1251,6 +1251,8 @@ section+section::before{content:none;}
 /* pembuka */
 .hero-photo{height:min(92vh,800px);}
 .hero-photo::after{background:linear-gradient(0deg,var(--malam) 0,rgba(10,14,34,.82) 22%,rgba(10,14,34,.3) 52%,rgba(10,14,34,.05) 70%,rgba(10,14,34,.55) 100%);}
+/* Laptop: paragraf duduk di kanan bawah, di atas wajah orang; gelapkan di belakangnya saja. */
+@media (min-width:1025px){.hero-photo::after{background:radial-gradient(ellipse 46% 62% at 88% 78%,rgba(10,14,34,.86) 0,rgba(10,14,34,.62) 52%,transparent 100%),linear-gradient(0deg,var(--malam) 0,rgba(10,14,34,.82) 22%,rgba(10,14,34,.3) 52%,rgba(10,14,34,.05) 70%,rgba(10,14,34,.55) 100%);}}
 .hero-inner{padding:40px var(--sisi) calc(56px + var(--r)); width:100%; max-width:calc(1360px + 2*var(--sisi)); margin:0 auto; box-sizing:border-box;}
 .hero-text{max-width:none; margin:0; text-align:left; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:0 48px; align-items:end;}
 .hero-text h1{font-size:clamp(50px,9vw,124px); font-weight:500; letter-spacing:-.045em; line-height:.98; grid-row:1/3;}
@@ -2114,7 +2116,7 @@ function ekorLambang(lap, isi) {
       </div>
     </div>
     <div class="foot-legal">
-      <span>© 2026 Indobarça Bali</span>
+      <span>© 2027 Indobarça Bali</span>
       <span>Mes Que Un Comunitat</span>
     </div>
   </div>
