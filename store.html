@@ -59,17 +59,14 @@
   .btn-primary:hover{filter:brightness(1.08);}
   .btn-kuning{background:var(--yellow); color:var(--navy-900);}
 
-  /* ===== Running text kuning di bawah header — pola toko klub besar,
-     isi & aset milik IB sendiri. Isinya diulang dua kali lalu digeser -50%,
-     jadi putarannya menyambung tanpa jeda. ===== */
+  /* ===== Pita informasi: satu kalimat diam, berganti dengan fade. Semua
+     kalimat ditumpuk di kotak grid yang sama, jadi tingginya tidak meloncat.
+     Yang lama hilang dulu (.15s), baru yang baru muncul (.25s). ===== */
   .pita-jalan[hidden]{display:none;}
-  .pita-jalan{background:var(--yellow); color:var(--navy-900); overflow:hidden; height:34px; display:flex; align-items:center;}
-  .pj-isi{display:flex; width:max-content; animation:jalan 32s linear infinite;}
-  .pita-jalan:hover .pj-isi{animation-play-state:paused;}
-  .pj-isi span{white-space:nowrap; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;}
-  .pj-isi b{display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--red); margin:0 14px; vertical-align:.22em;}   /* titik pemisah kecil, digambar CSS (glyph ● terlalu besar & beda tiap font) */
-  @keyframes jalan{to{transform:translateX(-50%);}}
-  @media (prefers-reduced-motion:reduce){ .pj-isi{animation:none;} }
+  .pita-jalan{background:var(--yellow); color:var(--navy-900); min-height:34px; display:grid; align-items:center;}
+  .pj-isi{display:grid; padding:8px 16px;}
+  .pj-isi span{grid-area:1/1; text-align:center; text-wrap:balance; line-height:1.35; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; opacity:0; visibility:hidden; transition:opacity .15s ease-in, visibility 0s .15s;}
+  .pj-isi .kini{opacity:1; visibility:visible; transition:opacity .25s ease-out .15s, visibility 0s .15s;}
   /* Mode layar utama iOS (black-translucent): halaman dimulai di piksel paling
      atas, tepat di bawah jam dan sinyal. Ruang aman dipasang di BODY, supaya
      header (elemen paling atas) tidak naik ke bawah jam. Penutup tetap menjaga isi yang digulir tidak lewat di balik
@@ -432,7 +429,7 @@
   footer{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));}
 /* ===== STORE: ikut gaya landing baru ===== */
 :root{--garnet:#A5123A; --red:#A5123A; --navy-900:#0A0E22; --navy:#1A2142; --bg:#fff; --line:#DDE1EB;}
-.pita-jalan{background:var(--garnet); color:#fff;} .pj-isi b{background:rgba(255,255,255,.6);} .pj-isi span{font-weight:600; letter-spacing:.04em;}
+.pita-jalan{background:var(--garnet); color:#fff;} .pj-isi span{font-weight:600; letter-spacing:.04em;}
 .hk-label{color:rgba(255,255,255,.8); letter-spacing:0; text-transform:none; font-size:14px; font-weight:600;}
 .hk-judul{font-weight:500; text-transform:none; letter-spacing:-.045em;}
 .permukaan{border-radius:0 0 28px 28px; padding-bottom:72px;}
@@ -1378,19 +1375,26 @@ var PRODUK = [];
       });
   });
 
-  /* ----- Running text: satu salinan = semua pesan, diulang sampai selebar
-     layar; salinan kedua (aria-hidden) menyambung putarannya. Kecepatan
-     tetap ±50 px/detik, berapa pun panjang teksnya. ----- */
+  /* ----- Pita informasi: tiap kalimat diam 5 detik. Sesudah satu putaran
+     berhenti di kalimat soal membership (kalau tidak ada: kalimat terakhir),
+     supaya tidak mengganggu orang yang sedang melihat produk. ----- */
+  var jamUmum;
   var tulisUmum = function () {
-    var pita = document.querySelector('.pita-jalan'), isi = document.getElementById('umum');
-    pita.hidden = !PENGUMUMAN.length;
+    clearInterval(jamUmum);
+    document.querySelector('.pita-jalan').hidden = !PENGUMUMAN.length;
     if (!PENGUMUMAN.length) return;
-    var satu = PENGUMUMAN.map(function (u) { return esc(u[en() ? 'en' : 'id']); }).join('<b aria-hidden="true"></b>') + '<b aria-hidden="true"></b>';
-    isi.innerHTML = '<span>' + satu + '</span>';
-    for (var n = 0; isi.offsetWidth < innerWidth && n < 20; n++) isi.insertAdjacentHTML('beforeend', '<span aria-hidden="true">' + satu + '</span>');
-    var lebarSalinan = isi.offsetWidth;
-    isi.insertAdjacentHTML('beforeend', isi.innerHTML.replace(/<span>/g, '<span aria-hidden="true">'));
-    isi.style.animationDuration = Math.max(8, lebarSalinan / 50) + 's';
+    var isi = document.getElementById('umum'), n = PENGUMUMAN.length, ke = 0;
+    isi.innerHTML = PENGUMUMAN.map(function (u) { return '<span>' + esc(u[en() ? 'en' : 'id']) + '</span>'; }).join('');
+    var akhir = PENGUMUMAN.findIndex(function (u) { return /member/i.test(u.id); });
+    if (akhir < 0) akhir = n - 1;
+    var tampil = function (i) { [].forEach.call(isi.children, function (s, k) { s.className = k === i ? 'kini' : ''; }); };
+    if (n < 2 || matchMedia('(prefers-reduced-motion:reduce)').matches) return tampil(akhir);
+    tampil(0);
+    jamUmum = setInterval(function () {
+      ke++;
+      tampil(ke < n ? ke : akhir);
+      if (ke >= n || (ke === n - 1 && akhir === ke)) clearInterval(jamUmum);
+    }, 5000);
   };
   var tulisWA = function () {
     var waTanya = 'https://wa.me/' + WA_STORE + '?text=' + encodeURIComponent(en() ? 'Hi IB Bali Store, I have a question.' : 'Halo IB Bali Store, saya mau tanya.');
